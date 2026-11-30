@@ -3191,6 +3191,77 @@
       "resolved": true,
       "fixedAt": "2026-11-27T19:20:00-05:00",
       "fixNote": "F1 today ① d/s0 改写：rose 2.61% 写明分母 26,046.90，回撤另起一句（four-session rebound +6.78%、still 14.41% below the 10/6 record）；F2 today ② 标题 Everything Rose → All 11 Sectors Rose（同链 s5/d 已点名 crypto 例外）；F3 today ③ n1 在 fact 里标明 Bloomberg 4.93%/+8bp 与 Treasury par 4.94%/+9bp 的 1bp 口径差；F4 mtd ② 统一为 SPY 基准 3.66（title/s0/d 三处）；同类顺手修 today ② s3（对比 SPY 1.62% 却写 lagged the index）为 lagged SPY；lint 新增 §24 同句两个基准、§25 rose X% off a Y% drawdown。"
+    },
+    {
+      "date": "2026-11-30",
+      "reviewedAt": "2026-11-30T18:50:00-05:00",
+      "reviewedCommit": "a9c9442",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "取数",
+              "symptom": "today ③ s2 与 HEAT.today 的 DXY 写「rose 0.74% to 104.44」/「+0.74」；dayPct 基于 data/2026-11-27 的 dxy.today=103.67，但 11/27 Yahoo DX-Y.NYB 日线定稿为 104.01，按 104.436/104.01−1 应为 +0.41%（用 Yahoo 11/30 104.42 为 +0.40%）。103.67 恰等于 Yahoo 11/25 收盘，是 11/27 fetch 取到的旧 bar。",
+              "evidence": "Yahoo DX-Y.NYB 日线：11/25 103.67、11/27 104.01、11/30 104.42；data/2026-11-27 dxy.today=103.67；data/2026-11-30 dxy.prev=103.67；Reuters 11/30 20:49 GMT「dollar index rose 0.33% to 104.39」也指向 prev≈104.05，而非 103.67。受影响字段：HEAT.today DXY +0.74、today ③ s2「rose 0.74%」。MTD/QTD/YTD 的 2.51/2.94/6.26 基于 101.88/101.45/98.28，不受影响。",
+              "rule": "每日写快照前重拉上一交易日 DX-Y.NYB 日线定稿并写入 data/<prev>；prev 必须等于上一交易日 Yahoo 日线 close（本次 11/27=104.01），发现旧值时回写 data/2026-11-27 与 11/27 快照的 DXY/HEAT，并重算今日 dayPct、HEAT 与链文（本次 +0.41%），foot 注明修订。"
+            },
+            {
+              "id": "F2",
+              "severity": "major",
+              "category": "引用",
+              "symptom": "「worst November since 2008」是 today h/d/c1/c4 与 mtd h/d/c1/s4 的核心历史断言，但 today ⑤ n7 挂的 CNBC live 页全文 0 次「2008」，mtd n10 的 Investopedia 页也只写 third consecutive month；快照里没有任何 URL 能背书该句。",
+              "evidence": "抓取 https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html（n7）后 grep「2008」=0，该页只有「third straight monthly loss」；Investopedia 11302026 页 grep「2008」=0，只有「third consecutive month of declines」。事实本身由 TheStreet 11/30（「worst November since 2008」）、Motley Fool/Yahoo 11/30、Opening Bell 11/30 支持。",
+              "rule": "写「worst November since 2008」必须在 today 与 mtd 各挂一条页内含该句的静态源（TheStreet 11/30 或 Motley Fool/Yahoo 11/30）；CNBC live 页 0 次 2008，不能作背书；定稿前对 h/d/c1/mtd h/d/c1 逐个 grep 2008 并确认每条都有对应 news.u。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① n0 的 fact 写「Anthropic shares jumped nearly 16% after CEO Dario Amodei said the company delayed pretraining of its next model by at least six weeks...」，但所挂 CNBC live 页只有「Anthropic shares popped nearly 16%」与「delay of the latest frontier model release」，全文 0 次「pretraining」「six weeks」「Amodei」；六周细节无源。",
+              "evidence": "cnbc.html grep pretraining/six weeks/Amodei = 0；事实见 Amodei essay https://darioamodei.com/post/we-must-pace-the-frontier-part-2 与 TechCrunch 2026/11/30「Anthropic delays its next AI model...」；可改挂这两条之一。",
+              "rule": "news.fact 的因果细节必须在 news.u 页内可检索；「pretraining/six weeks/Amodei」不在 CNBC live 页，改挂 Amodei essay 或 TechCrunch/CNBC 单篇，并保持 15.86% 的 Yahoo 收盘 fact 不变。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "「the S&P closed 6.07% below its 10/6 record」出现在 today c1 / ① s5 / ⑤ s0 / mtd c1 共 4 处；1 − 7,344.72998046875/7,818.93 = 6.0647%，保留两位应为 6.06%，不是 6.07%。",
+              "evidence": "Yahoo ^GSPC 7,344.73 与 10/6 7,818.93 现算；6.0647% 四舍五入到 2 位 = 6.06%。",
+              "rule": "百分比用未取整收盘现算后保留 2 位（6.0647→6.06）；改后 grep「6.07」在全文应为 0 处（若另有 6.07 的真实值需逐条确认）。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "qtd c4「The rotation: eight of 11 sectors are higher, led by staples and utilities」沿用了 11/27 的排名；今日 XLY +10.52% 已高于 XLU +10.45%，第二领涨是 consumer discretionary，utilities 第三。同档 ① s1 的排序（staples +13.16、consumer discretionary +10.52、utilities +10.45）才是对的。",
+              "evidence": "HEAT.qtd：XLP +13.16、XLY +10.52、XLU +10.45；11/27 qtd c4 当时 XLU +10.88 > XLY +10.23，今日被反超。",
+              "rule": "写「led by X and Y」前对同档 HEAT 11 项降序取前二；本次写 staples +13.16% 与 consumer discretionary +10.52%（utilities 第三），不得沿用前一日的 staples+utilities。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd c4「The calendar: the 12/8-9 FOMC is the next gate」漏掉更早的 12/4 November payrolls（today c4 自己写「payrolls on 12/4, then the 12/8-9 FOMC」）；12/4 才是下一个 gate。",
+              "evidence": "today c4 与 ⑤ s4 均写 12/4 payrolls；FOMC 12/8-9；12/4 < 12/8。",
+              "rule": "窗口档写「next gate」前把本档出现的全部日期排序；有 12/4 payrolls 就不能把 12/8-9 FOMC 写成 next，改为「payrolls 12/4, then the 12/8-9 FOMC」。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "mtd c1 点名 consumer discretionary/staples/real estate/financials/utilities，qtd c1 点名 health/real estate/financials/materials，但本档 news 只有 XLE/XLK/XLC（mtd）与 XLK/XLP/XLY/XLU/XLI/XLC（qtd）的 ETF close fact；缺 XLY/XLP/XLRE/XLF/XLU 与 XLV/XLRE/XLF/XLB。",
+              "evidence": "mtd news n4-n6 仅 XLE/XLK/XLC；qtd news n4-n9 仅 XLK/XLP/XLU/XLY/XLC/XLI；c1 的板块数字在 HEAT 有值，但链内无同板块 ETF fact 可验算（LESSONS 2026-11-25 F10 同型）。",
+              "rule": "定稿前对窗口档每条 c1/c4/step 的板块名与 news 里的 ETF 代码求差集；差集非空就补同板块 Yahoo close fact 或删掉该板块数字。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
