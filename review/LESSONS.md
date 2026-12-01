@@ -48,6 +48,7 @@
 
 | 2026-11-25 | 取数 | FX 面板 11/24 收盘被次日重拉值整体改写（USD/CAD 1.42694→1.43653、USD/JPY 159.224→159.009、USD/EUR 0.9117→0.91675、USD/CNY 6.6543→6.6643、CAD/CNY 4.6723→4.63897），同一交易日在两份文件里有两个收盘且未说明 | FX 的 DATE bar 在 19:00 ET 后才定稿：次日 fetch 必须用重拉值覆盖前一日同点五对，并在 foot 注明「FX 11/24 closes revised to final bars (…五对值)」；不得让同一交易日的两个收盘并存而不加说明 |
 | 2026-11-27 | 引用 | today ③ n1 引 Bloomberg「10Y advanced eight basis points to 4.93%」，与同档 kpi/tbl/HEAT 的 Treasury par 4.94%/+9bp 差 1bp/1bp，同档没有一句说明这是两个口径 | 引用通讯社收益率与本站 Treasury par 不一致时，在该 fact 里同句写明两个口径与差值（「Bloomberg 4.93%, +8bp; the Treasury par curve used here 4.94%, +9bp — a 1bp convention gap」）或删掉该条；同一档不得让两个未标注口径的 10Y 值并置 |
+| 2026-11-30 | 取数 | today ③ s2 与 HEAT.today 的 DXY 写 +0.74%，用了 11/27 旧值 103.67（=Yahoo 11/25 收盘）；11/27 Yahoo 日线定稿为 104.01，11/30 正确日环比 = 104.436/104.01−1 = +0.41%；11/27 快照四档 DXY 与 ytd c4 同错（1.76/2.19/5.48） | 每日写快照前重拉上一交易日 DX-Y.NYB 日线定稿并回写 data/<prev> 与 prev 快照的 DXY（HEAT 四档 + 链文 + ytd c4 + foot）；prev 必须等于上一交易日 Yahoo close（本次 11/27=104.01）；改后重算今日 dayPct/HEAT/链文，foot 注明修订 |
 
 ## 取数前提
 
@@ -235,6 +236,12 @@
 | 2026-11-25 | 引用 | today ① s0「keeping a December hike fully priced」不在本链任何 news.fact 里，且强于来源的「reiterated expectations for interest rate hikes in December and January」 | step 的每个断言必须能在本链 news.fact 找到同义句：把「fully priced」改为来源原话「reiterated expectations for December and January hikes」，并同步 c4 的同一断言 |
 | 2026-11-27 | 数字 | mtd ② s0 列 SPY −3.63% 后写「3.76 points better than the index」：按 SPY 应为 3.66，3.76 是对 S&P（−3.73）的差；today ② s3 同型（对比 SPY 1.62% 却写 lagged the index by 0.40） | 「N points better/worse than X」的 X 必须与句中列出的那个基准同物：用 SPY 就写「3.66 points better than SPY」（0.03−(−3.63)），用 S&P 就写「3.76 points better than the S&P 500」且不再列 SPY%；标题/d/steps 三处同值，换基准时三处一起换 `[lint：points better than the index 同句两个基准 → WARN]` |
 | 2026-11-27 | 数字 | today 主链 ① d/s0 把 11/20 的 −19.84% 回撤与 11/27 的 +2.61% 拼成一次动作（「rose 2.61% off a 19.84% drawdown」）：2.61% 的分母是 11/25 收盘 26,046.90，按 25,028.98 复算应为 +6.78%，差 1,044 点 | 写「rose n% to Y」必须同句给出 n% 的基期价/日期（26,726.39/1.0261=26,046.90）；一周前的回撤幅度另起一句写「the four-session rebound from the 11/20 low is +6.78%, still 14.41% below the 10/6 record」，不得与当日涨跌幅并置 `[lint：rose X% off a Y% drawdown → WARN]` |
+| 2026-11-30 | 引用 | 「worst November since 2008」出现在 today h/d/c1/c4 与 mtd h/d/c1/s4，但 today ⑤ n7 挂的 CNBC live 页全文 0 次「2008」，mtd 也无静态源 | 写「worst/best/most … since <年份>」必须在该档 news 找到页内含该年份的静态源（本次 today → Motley Fool via Yahoo 11/30，mtd → TheStreet 11/30）；CNBC live 页不能背书历史比较级；lint §19b 已检查 `[lint]` |
+| 2026-11-30 | 引用 | today ① n0 把「pretraining / six weeks / Amodei」塞进 CNBC live 页的 fact，该页三项均 0 命中（只有「popped nearly 16%」「delay of the latest frontier model release」） | 一条 fact 只写所挂页面能检索到的内容：拆成「shares jumped nearly 16%」（CNBC live）+「delayed pre-training by at least six weeks to January」（Business Times/Reuters 单篇）；因果细节改挂含该句的静态单篇，不用 live 页背细节 |
+| 2026-11-30 | 数字 | 「the S&P closed 6.07% below its 10/6 record」共 5 处（today c1、① s5、⑤ s0、mtd c1、mtd ① s3）；1 − 7,344.73/7,818.93 = 6.0647%，保留两位应为 6.06% | 距纪录百分比用未取整收盘现算后保留 2 位（6.0647→6.06）；改后 grep 旧值（本次 6.07）应为 0 处，四档 c1/c4/链/foot 一处不漏 |
+| 2026-11-30 | 逻辑 | qtd c4「led by staples and utilities」沿用 11/27 排名；今日 XLY +10.52% 已高于 XLU +10.45%，第二领涨是 consumer discretionary（同档 ① s1 已按正确顺序写） | 写「led by X and Y」前对同档 HEAT 11 项降序取前二并点名（staples +13.16%、consumer discretionary +10.52%）；c1 的枚举顺序也按同一排序，不得沿用前一日的排名 |
+| 2026-11-30 | 逻辑 | mtd c4「the 12/8-9 FOMC is the next gate」漏掉更早的 12/4 November payrolls（today c4 自己写「payrolls on 12/4, then the 12/8-9 FOMC」） | 窗口档写「next gate」前把本档出现的全部日期排序取最早（12/4 payrolls → 12/8-9 FOMC）；c4 与 today c4 的 gates 顺序必须一致 |
+| 2026-11-30 | schema | mtd c1 点名 consumer discretionary/staples/real estate/financials/utilities，qtd c1 点名 health/real estate/financials/materials，但本档 news 只有 XLE/XLK/XLC 与 XLK/XLP/XLY/XLU/XLI/XLC 的 ETF close fact | 定稿前对窗口档 c1/c4 的板块名与该档 news 的 ETF 代码求差集，非空即补同板块 Yahoo close fact（XLY/XLP/XLRE/XLF/XLU；XLV/XLRE/XLF/XLB）；lint §22b 已自动检查 `[lint]` |
 
 ## 链结构（主链 / 辅链）
 

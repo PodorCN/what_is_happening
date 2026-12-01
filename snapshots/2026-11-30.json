@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "updatedAt": "2026-11-30T22:10:00Z",
   "label": "2026-11-30 Monday close",
-  "foot": "Closing baseline (auto 2026-11-30): SPX 7,344.73 (+0.65% day / -3.10% MTD / -4.01% QTD / +7.29% YTD) · DJI 50,823.73 · IXIC 24,479.21 · 10Y 4.93% / 2Y 4.74% / 30Y 5.31% (Treasury daily par curve) · WTI 82.40 (Jan settle, -$0.68; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.44 (Feb settle, -$0.40; January expired at 95.66; Feb is the front month, while BZ=F now quotes March at 88.12, a roll artifact and not used; MTD base 107.24 = Jan 113.43 x 90.44/95.66, roll-adjusted; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66) · Gold 3,637.70 (Dec COMEX settle per Dow Jones/Reuters; GC=F now quotes February at 3,652.50, a roll artifact and not used; Dow Jones' front-month-continuous November change is -6.38%, while the Dec contract against its own 10/30 settle of 3,898.90 is -6.70%) · BTC 58,898.77 (4pm ET) · VIX 21.96. Sector and single-name returns computed from Yahoo closes; futures from Reuters/CNBC settlement reports; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53 = 60.85 x 90.44/95.66)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
+  "foot": "Closing baseline (auto 2026-11-30): SPX 7,344.73 (+0.65% day / -3.10% MTD / -4.01% QTD / +7.29% YTD) · DJI 50,823.73 · IXIC 24,479.21 · 10Y 4.93% / 2Y 4.74% / 30Y 5.31% (Treasury daily par curve) · WTI 82.40 (Jan settle, -$0.68; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.44 (Feb settle, -$0.40; January expired at 95.66; Feb is the front month, while BZ=F now quotes March at 88.12, a roll artifact and not used; MTD base 107.24 = Jan 113.43 x 90.44/95.66, roll-adjusted; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66) · Gold 3,637.70 (Dec COMEX settle per Dow Jones/Reuters; GC=F now quotes February at 3,652.50, a roll artifact and not used; Dow Jones' front-month-continuous November change is -6.38%, while the Dec contract against its own 10/30 settle of 3,898.90 is -6.70%) · BTC 58,898.77 (4pm ET) · VIX 21.96. DXY 11/27 close revised to 104.01 (Yahoo final bar; the 11/27 file had 103.67), so the 11/30 day change is +0.41%. Sector and single-name returns computed from Yahoo closes; futures from Reuters/CNBC settlement reports; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53 = 60.85 x 90.44/95.66)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
   "P": {
     "today": {
       "h": "Anthropic and Memory Chips Carried November's Last Session: Nasdaq +1.45%",
@@ -14,7 +14,7 @@
         "VIX 21.96 -7.77%",
         "Gold $3,638 -0.05%"
       ],
-      "c1": "<p>The S&amp;P 500 rose 0.65% to 7,344.73 and the Nasdaq Composite 1.45% to 24,479.21 on the last trading day of November, while the Dow added only 48.79 points, 0.10%, to 50,823.73. The buying was concentrated in AI: Anthropic jumped 15.86% to $106.45 after its chief executive said the company had delayed pre-training of its next model by at least six weeks, storage and memory names Micron +6.72% and Seagate +10.58% led, and the PHLX Semiconductor Index rose 2.74%. Nvidia added 1.37% to $152.55 after falling more than 2% early. The narrowness showed: five of 11 sectors rose, the equal-weight ETF fell 0.31%, and the Russell 2000 added 0.03%. The 2Y yield rose 5bp to 4.74% with a December hike fully priced, the 10Y fell 1bp to 4.93%, the dollar closed at a 20-month high and gold slipped. November still cost the S&amp;P 3.10% and the Nasdaq 3.77%, their worst November since 2008, and the S&amp;P closed 6.07% below its 10/6 record.</p>",
+      "c1": "<p>The S&amp;P 500 rose 0.65% to 7,344.73 and the Nasdaq Composite 1.45% to 24,479.21 on the last trading day of November, while the Dow added only 48.79 points, 0.10%, to 50,823.73. The buying was concentrated in AI: Anthropic jumped 15.86% to $106.45 after its chief executive said the company had delayed pre-training of its next model by at least six weeks, storage and memory names Micron +6.72% and Seagate +10.58% led, and the PHLX Semiconductor Index rose 2.74%. Nvidia added 1.37% to $152.55 after falling more than 2% early. The narrowness showed: five of 11 sectors rose, the equal-weight ETF fell 0.31%, and the Russell 2000 added 0.03%. The 2Y yield rose 5bp to 4.74% with a December hike fully priced, the 10Y fell 1bp to 4.93%, the dollar closed at a 20-month high and gold slipped. November still cost the S&amp;P 3.10% and the Nasdaq 3.77%, their worst November since 2008, and the S&amp;P closed 6.06% below its 10/6 record.</p>",
       "c4": "<ul class='play'><li>The trigger: Anthropic said it delayed pre-training of its next model by at least six weeks, and the stock jumped 15.86% after Friday's 11% gain.</li><li>The breadth: five of 11 sectors rose and the equal-weight ETF fell 0.31% while SPY gained 0.63%.</li><li>The rates: 2Y +5bp to 4.74%, 10Y -1bp to 4.93% and 30Y -2bp to 5.31%, a hawkish flattening.</li><li>The month: the S&amp;P lost 3.10% and the Nasdaq 3.77%, their worst November since 2008; the rebound has retaken 55.8% of the slide.</li><li>The gates: November payrolls on 12/4 (86,000 expected), then the 12/8-9 FOMC.</li></ul>",
       "kpi": [
         [
@@ -128,19 +128,25 @@
           "main": 1,
           "d": "The AI complex carried the session: Anthropic's 15.86% jump and a memory-chip bid lifted the Nasdaq 1.45%, while Nvidia's 1.37% gain and the 36.2% discount to its record show how much of the rebound is still repair, not leadership.",
           "steps": [
-            "Anthropic rose 15.86% to $106.45 after Chief Executive Dario Amodei said the company had delayed pre-training of its next frontier model by at least six weeks to shore up safety and alignment.",
+            "Anthropic rose 15.86% to $106.45 after Chief Executive Dario Amodei said the company had delayed pre-training of its next frontier model by at least six weeks to improve the model's security guardrails.",
             "Memory and storage led the chip complex: Micron +6.72% to $690.46, Seagate +10.58%, Western Digital +10.11% and the Roundhill Memory ETF +9%, with the iShares Semiconductor ETF +2.87% and the PHLX Semiconductor Index +2.74% to 9,438.71.",
             "Nvidia rose 1.37% to $152.55 after falling more than 2% early; the stock is 36.2% below its 10/6 record close of $239.24 and faces congressional testimony from Jensen Huang this week.",
             "The megacaps joined: Alphabet +7.35% to $295.16, Tesla +3.43% to $413.73 after the Wall Street Journal reported a potential all-stock merger with SpaceX, and Broadcom +3.83% to $324.30.",
             "The S&P 500 closed 0.65% higher at 7,344.73 and the Nasdaq Composite 1.45% at 24,479.21, with the Nasdaq 100 up 1.27% to 27,065.43.",
-            "The VIX fell 7.77% to 21.96, but the S&P's close was still 6.07% below its 10/6 record of 7,818.93."
+            "The VIX fell 7.77% to 21.96, but the S&P's close was still 6.06% below its 10/6 record of 7,818.93."
           ],
           "news": [
             {
               "time": "11/30",
-              "fact": "Anthropic shares jumped nearly 16% after CEO Dario Amodei said the company delayed pretraining of its next model by at least six weeks to shore up safety and alignment.",
+              "fact": "Anthropic shares jumped nearly 16% on 11/30.",
               "src": "CNBC",
               "u": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html"
+            },
+            {
+              "time": "11/30",
+              "fact": "CEO Dario Amodei said Anthropic had delayed the pre-training of its next model by at least six weeks, to January from November, to improve the model's security guardrails.",
+              "src": "The Business Times (Reuters)",
+              "u": "https://www.businesstimes.com.sg/international/anthropic-ceo-amodei-outlines-plan-put-speed-limit-ai-improving-itself"
             },
             {
               "time": "11/30 close",
@@ -348,7 +354,7 @@
           "steps": [
             "Treasury par yields: 2Y 4.74% (+5bp), 10Y 4.93% (-1bp) and 30Y 5.31% (-2bp); 2s10s flattened 6bp to 19bp and 2s30s 7bp to 57bp.",
             "Traders fully price at least a quarter-point Fed hike on 12/9, with only 3.9% odds of a 50bp move, according to CME FedWatch; the FOMC meets 12/8-9.",
-            "The dollar index rose 0.74% to 104.44, its highest close since March 26, 2025, and is 2.51% higher in November.",
+            "The dollar index rose 0.41% to 104.44, its highest close since March 26, 2025, and is 2.51% higher in November.",
             "December gold settled 0.05% lower at $3,637.70, its third straight monthly decline, while spot gold was 0.7% lower at $3,629.55 by 2:20 p.m. ET.",
             "The dollar and the front end did the work: gold is 16.20% lower this year and 31.6% below its 1/29 record settlement of $5,318.40."
           ],
@@ -367,7 +373,7 @@
             },
             {
               "time": "11/30 close",
-              "fact": "The dollar index closed at 104.44, up 0.74% from 103.67 and its highest close since March 26, 2025.",
+              "fact": "The dollar index closed at 104.44, up 0.41% from 104.01 and its highest close since March 26, 2025.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
             },
@@ -463,7 +469,7 @@
           "t": "⑤ What Held November Together",
           "d": "The month still ended 3.10% lower, but the S&P rebounded 6.29% from its 11/20 low, holiday spending was strong and CIBC called the bottom — the damage was cut, not erased.",
           "steps": [
-            "The S&P's 11/20 low was 6,910.39, 11.62% below its 10/6 record; Monday's close at 7,344.73 is 6.29% above that low and 6.07% below the record.",
+            "The S&P's 11/20 low was 6,910.39, 11.62% below its 10/6 record; Monday's close at 7,344.73 is 6.29% above that low and 6.06% below the record.",
             "The rebound has retaken 434.34 points, 55.8% of the 778.23-point slide from the 11/4 high of 7,688.62 to the 11/20 low.",
             "Holiday demand held: Mastercard SpendingPulse said Black Friday sales rose 5.8% from a year earlier, and the National Retail Federation expects holiday sales to grow 4.2%.",
             "CIBC Capital Markets said 'we believe the market bottom is in' in a 11/30 note and recommended at least half of new money be equitized.",
@@ -514,9 +520,9 @@
             },
             {
               "time": "11/30",
-              "fact": "The S&P 500 and Nasdaq posted their worst November since 2008.",
-              "src": "CNBC",
-              "u": "https://www.cnbc.com/2026/11/29/stock-market-today-live-updates.html"
+              "fact": "The S&P 500 and Nasdaq Composite posted their worst November performances since the 2008 financial crisis.",
+              "src": "The Motley Fool (Yahoo Finance)",
+              "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-30-215805349.html"
             }
           ]
         }
@@ -532,8 +538,8 @@
         "Brent $90.44 -15.67%",
         "Gold $3,638 -6.70%"
       ],
-      "c1": "<p>November is a 3.10% drawdown on the S&amp;P 500 from the 10/30 base of 7,580.07. The month's high was 7,688.62 on 11/4 and its low 6,910.39 on 11/20, a 10.12% slide; the rebound has recovered 434.34 points, 55.8% of it. Energy (-11.14%) and technology (-9.84%) are the two worst of the 11 sectors; communications +9.37%, consumer discretionary +4.26%, staples +2.00%, real estate +1.20%, financials +0.64% and utilities +0.30% are above the line. The Nasdaq is 3.77% lower for the month against the Dow's 1.83%, and the S&amp;P closed 6.07% below its 10/6 record of 7,818.93. It was the third consecutive monthly decline and the worst November since 2008.</p>",
-      "c4": "<ul class='play'><li>The shape: the 11/20 low was 8.83% below the base; the rebound has taken that to 3.10%.</li><li>The breadth: six of 11 sectors are above the 10/30 line.</li><li>The hedge: the VIX is 13.08% higher at 21.96; gold -6.70%, bitcoin -23.70% and WTI -20.32% all lost money, and the 10Y fell 1bp.</li><li>The rates: the 2Y rose 18bp while the 10Y fell 1bp, flattening 2s10s to 19bp from 38bp.</li><li>The calendar: the 12/8-9 FOMC is the next gate.</li></ul>",
+      "c1": "<p>November is a 3.10% drawdown on the S&amp;P 500 from the 10/30 base of 7,580.07. The month's high was 7,688.62 on 11/4 and its low 6,910.39 on 11/20, a 10.12% slide; the rebound has recovered 434.34 points, 55.8% of it. Energy (-11.14%) and technology (-9.84%) are the two worst of the 11 sectors; communications +9.37%, consumer discretionary +4.26%, staples +2.00%, real estate +1.20%, financials +0.64% and utilities +0.30% are above the line. The Nasdaq is 3.77% lower for the month against the Dow's 1.83%, and the S&amp;P closed 6.06% below its 10/6 record of 7,818.93. It was the third consecutive monthly decline and the worst November since 2008.</p>",
+      "c4": "<ul class='play'><li>The shape: the 11/20 low was 8.83% below the base; the rebound has taken that to 3.10%.</li><li>The breadth: six of 11 sectors are above the 10/30 line.</li><li>The hedge: the VIX is 13.08% higher at 21.96; gold -6.70%, bitcoin -23.70% and WTI -20.32% all lost money, and the 10Y fell 1bp.</li><li>The rates: the 2Y rose 18bp while the 10Y fell 1bp, flattening 2s10s to 19bp from 38bp.</li><li>The calendar: the November payrolls report on 12/4 comes before the 12/8-9 FOMC.</li></ul>",
       "kpi": [
         [
           "S&P",
@@ -653,7 +659,7 @@
             "The S&P 500 is 3.10% below its 10/30 base of 7,580.07, the Nasdaq 3.77% and the Dow 1.83%.",
             "The month's high was 7,688.62 on 11/4 and its low 6,910.39 on 11/20, a 10.12% slide; the rebound has recovered 434.34 points, 55.8% of it.",
             "Energy -11.14% (XLE $62.22) and technology -9.84% (XLK $161.85) are the two worst of the 11 sectors; communications +9.37% (XLC $109.26) is the best.",
-            "The S&P closed 6.07% below its 10/6 record of 7,818.93, while the Nasdaq is 11.3% below its record of 27,599.79.",
+            "The S&P closed 6.06% below its 10/6 record of 7,818.93, while the Nasdaq is 11.3% below its record of 27,599.79.",
             "The VIX is 13.08% higher at 21.96, and the S&P has now fallen for three consecutive months."
           ],
           "news": [
@@ -722,6 +728,42 @@
               "fact": "The S&P 500 fell in November for the third consecutive month.",
               "src": "Investopedia",
               "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-11302026-12288712"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "The S&P 500 fell 3.1% in November, its worst November since 2008 and its third straight monthly loss; the Nasdaq fell 3.8%, also its worst November since 2008.",
+              "src": "TheStreet",
+              "u": "https://pro.thestreet.com/market-commentary/stocks-build-on-best-week-since-april-2025-but-still-close-out-the-worst-november-since-2008"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLY closed at $120.29, up 4.26% from $115.38 on 10/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLY/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLP closed at $91.21, up 2.00% from $89.42 on 10/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLP/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLRE closed at $43.69, up 1.20% from $43.17 on 10/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLRE/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLF closed at $56.87, up 0.64% from $56.51 on 10/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLF/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLU closed at $43.56, up 0.30% from $43.43 on 10/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLU/history"
             }
           ]
         },
@@ -828,8 +870,8 @@
         "Brent $90.44 +1.21%",
         "Gold $3,638 -13.11%"
       ],
-      "c1": "<p>Q4 is a 4.01% drawdown on the S&amp;P 500 from the 9/30 base of 7,651.54 and an 8.87% drawdown on the Nasdaq, while the Dow is only 0.16% lower. The quarter's low was 6,910.39 on 11/20, 9.69% below the base; the rebound has recovered 434.34 points, 58.6% of that 741.15-point drawdown. Technology is 17.32% lower for the quarter, while staples +13.16%, utilities +10.45%, consumer discretionary +10.52%, health +8.84%, real estate +6.80%, financials +6.50% and materials +6.45% lead: eight of 11 sectors are higher. The 10Y fell 36bp over the same window, so the de-rating came with a bond bid rather than a rate shock.</p>",
-      "c4": "<ul class='play'><li>The shape: an AI de-rating inside an equity drawdown, with the Dow down only 0.16% against the Nasdaq's 8.87%.</li><li>The rates: 10Y -36bp, 30Y -33bp and 2Y -14bp; 2s10s flattened 22bp to 19bp.</li><li>The rotation: eight of 11 sectors are higher, led by staples and utilities.</li><li>The commodity side: gold -13.11%, bitcoin -29.51% and Brent +1.21% on a roll-adjusted basis.</li><li>The carry: the 2Y is still 127bp above its 2026 starting point even after this quarter's 14bp give-back.</li></ul>",
+      "c1": "<p>Q4 is a 4.01% drawdown on the S&amp;P 500 from the 9/30 base of 7,651.54 and an 8.87% drawdown on the Nasdaq, while the Dow is only 0.16% lower. The quarter's low was 6,910.39 on 11/20, 9.69% below the base; the rebound has recovered 434.34 points, 58.6% of that 741.15-point drawdown. Technology is 17.32% lower for the quarter, while staples +13.16%, consumer discretionary +10.52%, utilities +10.45%, health +8.84%, real estate +6.80%, financials +6.50% and materials +6.45% lead: eight of 11 sectors are higher. The 10Y fell 36bp over the same window, so the de-rating came with a bond bid rather than a rate shock.</p>",
+      "c4": "<ul class='play'><li>The shape: an AI de-rating inside an equity drawdown, with the Dow down only 0.16% against the Nasdaq's 8.87%.</li><li>The rates: 10Y -36bp, 30Y -33bp and 2Y -14bp; 2s10s flattened 22bp to 19bp.</li><li>The rotation: eight of 11 sectors are higher, led by staples and consumer discretionary.</li><li>The commodity side: gold -13.11%, bitcoin -29.51% and Brent +1.21% on a roll-adjusted basis.</li><li>The carry: the 2Y is still 127bp above its 2026 starting point even after this quarter's 14bp give-back.</li></ul>",
       "kpi": [
         [
           "S&P",
@@ -1061,6 +1103,30 @@
               "fact": "The S&P 500 closed at 6,910.39 on 11/20, 9.69% below the 9/30 base.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLV closed at $183.30, up 8.84% from $168.42 on 9/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLV/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLRE closed at $43.69, up 6.80% from $40.91 on 9/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLRE/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLF closed at $56.87, up 6.50% from $53.40 on 9/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLF/history"
+            },
+            {
+              "time": "11/30 close",
+              "fact": "XLB closed at $51.84, up 6.45% from $48.70 on 9/30.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/XLB/history"
             }
           ]
         },
@@ -1593,7 +1659,7 @@
           [
             "DXY",
             "104.44",
-            "+0.74"
+            "+0.41"
           ],
           [
             "BTC",

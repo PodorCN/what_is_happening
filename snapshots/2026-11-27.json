@@ -2,7 +2,7 @@
  "date": "2026-11-27",
  "updatedAt": "2026-11-27T22:30:00Z",
  "label": "2026-11-27 Friday close",
- "foot": "Closing baseline (auto 2026-11-27): SPX 7,297.49 (+1.60% day / -3.73% MTD / -4.63% QTD / +6.60% YTD) · DJI 50,774.94 · IXIC 24,129.50 · 10Y 4.94% / 2Y 4.69% / 30Y 5.33% (Treasury daily par curve) · WTI 83.08 (Jan settle, -$0.60; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98, roll-adjusted) · Brent 95.44 (Jan settle, -$1.13 from Thursday's 96.57; US markets were shut on 11/26 but ICE Brent settled that day at 96.57; QTD base 94.52 = 9/30 Dec 98.03 x 113.43/117.64, roll-adjusted) · Gold 3,639.60 (Dec COMEX settle per Dow Jones; the site's 11/25 value 3,538.20 was its 13:28-13:30 ET VWAP vs the official 3,535.80, so the site's day change is +2.87% vs Dow Jones' +2.94%; GC=F now quotes February at 3,668.50, a roll artifact and not used) · BTC 59,684.11 (4pm ET) · VIX 23.81. Sector and single-name returns computed from Yahoo closes; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
+ "foot": "Closing baseline (auto 2026-11-27): SPX 7,297.49 (+1.60% day / -3.73% MTD / -4.63% QTD / +6.60% YTD) · DJI 50,774.94 · IXIC 24,129.50 · 10Y 4.94% / 2Y 4.69% / 30Y 5.33% (Treasury daily par curve) · WTI 83.08 (Jan settle, -$0.60; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98, roll-adjusted) · Brent 95.44 (Jan settle, -$1.13 from Thursday's 96.57; US markets were shut on 11/26 but ICE Brent settled that day at 96.57; QTD base 94.52 = 9/30 Dec 98.03 x 113.43/117.64, roll-adjusted) · Gold 3,639.60 (Dec COMEX settle per Dow Jones; the site's 11/25 value 3,538.20 was its 13:28-13:30 ET VWAP vs the official 3,535.80, so the site's day change is +2.87% vs Dow Jones' +2.94%; GC=F now quotes February at 3,668.50, a roll artifact and not used) · BTC 59,684.11 (4pm ET) · VIX 23.81. DXY 104.01 (Yahoo final bar; revised on 11/30 from the 11/27 file's 103.67; day +0.29%). Sector and single-name returns computed from Yahoo closes; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
  "P": {
   "today": {
    "h": "The AI Trade Unwound Its Bear-Market Discount: S&P +1.60%, Nasdaq +2.31%",
@@ -323,11 +323,11 @@
      "steps": [
       "Treasury par yields rose across the curve: 2Y 4.69% (+8bp), 10Y 4.94% (+9bp) and 30Y 5.33% (+9bp).",
       "The move was parallel — 2s10s held at 25bp and 2s30s at 64bp — so there was no curve trade behind it.",
-      "The dollar barely moved: DXY closed at 103.67, down 0.03%, and the Bloomberg dollar spot index was little changed.",
+      "The dollar edged higher: DXY closed at 104.01, up 0.29%, and the Bloomberg dollar spot index was little changed.",
       "Traders are almost fully pricing a Federal Reserve rate hike in December after stronger third-quarter growth and hotter October inflation.",
       "Bonds closed at 2 p.m. ET, an hour after the 1 p.m. equity close."
      ],
-     "d": "The bond market paid for the equity rally: yields rose 8-9bp in a parallel move, the dollar was unchanged, and a December hike is almost fully priced, so duration hedged nothing.",
+     "d": "The bond market paid for the equity rally: yields rose 8-9bp in a parallel move, the dollar edged higher, and a December hike is almost fully priced, so duration hedged nothing.",
      "news": [
       {
        "time": "11/27",
@@ -343,7 +343,7 @@
       },
       {
        "time": "11/27 close",
-       "fact": "The dollar index closed at 103.67, down 0.03% from 103.71.",
+       "fact": "The dollar index closed at 104.01, up 0.29% from 103.71.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
       },
@@ -694,7 +694,7 @@
      "steps": [
       "The VIX is 22.61% higher at 23.81.",
       "Gold is 6.65% lower at $3,639.60 on the December contract and bitcoin 22.69% lower at $59,684.11.",
-      "The dollar index is 1.76% higher at 103.67, so the month's commodity slide came with a firmer dollar.",
+      "The dollar index is 2.09% higher at 104.01, so the month's commodity slide came with a firmer dollar.",
       "The 2Y rose 13bp to 4.69% while the 10Y ended unchanged at 4.94%, flattening 2s10s to 25bp from 38bp."
      ],
      "d": "November paid for volatility and little else: gold and bitcoin failed as hedges, the 10Y round-tripped to its 10/30 level, and the curve flattened as the front end repriced hikes.",
@@ -719,7 +719,7 @@
       },
       {
        "time": "11/27 close",
-       "fact": "The dollar index closed at 103.67, up 1.76% from 101.88 on 10/30.",
+       "fact": "The dollar index closed at 104.01, up 2.09% from 101.88 on 10/30.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
       },
@@ -1012,7 +1012,7 @@
      "steps": [
       "Gold is 13.07% lower at $3,639.60 on the December contract and bitcoin 28.57% lower at $59,684.11.",
       "Brent is 0.97% higher on a roll-adjusted basis at $95.44; December crude settled at $117.64 on 10/30 before the January contract took over.",
-      "The dollar index is 2.19% higher at 103.67."
+      "The dollar index is 2.52% higher at 104.01."
      ],
      "d": "Q4's second de-rating extended the first nine months: gold and bitcoin fell further, crude finally went flat, and the dollar rose.",
      "news": [
@@ -1042,7 +1042,7 @@
       },
       {
        "time": "11/27 close",
-       "fact": "The dollar index closed at 103.67, up 2.19% from 101.45 on 9/30.",
+       "fact": "The dollar index closed at 104.01, up 2.52% from 101.45 on 9/30.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
       }
@@ -1061,7 +1061,7 @@
     "Gold $3,640 -16.16%"
    ],
    "c1": "<p>2026 has round-tripped: the S&amp;P is 6.60% above its 12/31 base of 6,845.50 after being 14.22% higher at the 10/6 record of 7,818.93, so it kept 46% of that peak gain. The Nasdaq is 3.82% higher and the Dow 5.64%. Ten of 11 sectors are positive, led by energy +37.93%, staples +19.31% and health +18.99%; communications -8.70% is the only sector down. Technology +11.24% still beats the index but no longer leads. The 10Y sits 76bp above its 12/31 level of 4.18%, the 2Y 122bp higher, and 2s10s has flattened 46bp to 25bp.</p>",
-   "c4": "<ul class='play'><li>The engines: energy +37.93%, staples +19.31% and health +18.99% lead 10 positive sectors.</li><li>The AI tell: technology +11.24% still beats the S&amp;P's 6.60%, but the Nasdaq is up only 3.82%.</li><li>The rates: 10Y +76bp, 30Y +49bp and 2Y +122bp; 2s10s flattened 46bp to 25bp.</li><li>The stores of value: gold -16.16%, bitcoin -31.80% and the dollar +5.48%.</li><li>The commodity side: Brent +56.84% and WTI +44.69% lead the gains among tracked assets.</li></ul>",
+   "c4": "<ul class='play'><li>The engines: energy +37.93%, staples +19.31% and health +18.99% lead 10 positive sectors.</li><li>The AI tell: technology +11.24% still beats the S&amp;P's 6.60%, but the Nasdaq is up only 3.82%.</li><li>The rates: 10Y +76bp, 30Y +49bp and 2Y +122bp; 2s10s flattened 46bp to 25bp.</li><li>The stores of value: gold -16.16%, bitcoin -31.80% and the dollar +5.83%.</li><li>The commodity side: Brent +56.84% and WTI +44.69% lead the gains among tracked assets.</li></ul>",
    "kpi": [
     [
      "S&P",
@@ -1476,8 +1476,8 @@
      ],
      [
       "DXY",
-      "103.67",
-      "-0.03"
+      "104.01",
+      "+0.29"
      ],
      [
       "BTC",
@@ -1618,8 +1618,8 @@
      ],
      [
       "DXY",
-      "103.67",
-      "+1.76"
+      "104.01",
+      "+2.09"
      ],
      [
       "BTC",
@@ -1760,8 +1760,8 @@
      ],
      [
       "DXY",
-      "103.67",
-      "+2.19"
+      "104.01",
+      "+2.52"
      ],
      [
       "BTC",
@@ -1902,8 +1902,8 @@
      ],
      [
       "DXY",
-      "103.67",
-      "+5.48"
+      "104.01",
+      "+5.83"
      ],
      [
       "BTC",

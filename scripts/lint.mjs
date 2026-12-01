@@ -368,6 +368,26 @@ for (const tier of ["today", ...WIN]) {
   }
 }
 
+// ---------- 19b. 「worst/best … since <年份>」必须在该档 news 里能找到该年份（review 2026-11-30 F2）----------
+const SINCE_YEAR = /\b(?:worst|best|most|highest|lowest|biggest|largest|fastest|smallest|fewest|strongest|weakest)\b[^.]{0,50}\bsince\s+(20\d{2})\b/g;
+for (const tier of ["today", ...WIN]) {
+  const p = snap.P[tier];
+  if (!p) continue;
+  const allFacts = (p.chains || []).flatMap(c => (c.news || []).map(n => String(n.fact || ""))).join(" \n ");
+  for (const k of ["h", "d", "c1", "c4"]) {
+    for (const m of String(p[k] || "").replace(/<[^>]+>/g, "").matchAll(new RegExp(SINCE_YEAR, "g")))
+      if (!allFacts.includes(m[1]))
+        W(`${tier}.${k}`, `「${cut(m[0], 60)}」——该档 news 里没有 "${m[1]}"，年份比较级无出处；换挂页内含该年份的静态来源或删掉比较级`);
+  }
+  for (const [ci, c] of (p.chains || []).entries()) {
+    const facts = (c.news || []).map(n => String(n.fact || "")).join(" \n ");
+    for (const txt of [c.t || "", c.d || "", ...(c.steps || [])].map(s => String(s).replace(/<[^>]+>/g, "")))
+      for (const m of txt.matchAll(new RegExp(SINCE_YEAR, "g")))
+        if (!facts.includes(m[1]))
+          W(`${tier}.chains.${ci}`, `「${cut(m[0], 60)}」——该链 news 里没有 "${m[1]}"，年份比较级无出处；换挂页内含该年份的静态来源或删掉比较级`);
+  }
+}
+
 // ---------- 20. 文中 2s10s 水平必须等于 HEAT 的 10Y − 2Y（review 2026-11-13 F3）----------
 for (const tier of ["today", ...WIN]) {
   const lvl = {};
@@ -439,6 +459,23 @@ for (const tier of ["today", ...WIN])
     if (missing.size)
       W(`${tier}.chains.${ci}`, `step 写了 ${[...missing].join("、")} 的数字，但本链 news 没有对应 ETF close fact——把 fact 移到本链或补一条`);
   }
+
+// ---------- 22b. 档级 c1/c4 点名的板块数字必须在该档 news 有同板块 ETF close fact（review 2026-11-30 F7）----------
+for (const tier of ["today", ...WIN]) {
+  const p = snap.P[tier];
+  if (!p) continue;
+  const facts = (p.chains || []).flatMap(c => (c.news || []).map(n => String(n.fact || ""))).join(" ");
+  const missing = new Set();
+  for (const k of ["c1", "c4"]) {
+    const txt = String(p[k] || "").replace(/<[^>]+>/g, " ");
+    for (const [name, etf] of SECTOR_ETF) {
+      if (!new RegExp(`\\b${name}\\b[^.;]{0,50}?[+\\-−]?\\d`, "i").test(txt)) continue;
+      if (!new RegExp(`\\b${etf}\\b`).test(facts)) missing.add(`${name}→${etf}`);
+    }
+  }
+  if (missing.size)
+    W(`${tier}.c1/c4`, `c1/c4 点名 ${[...missing].join("、")} 的数字，但该档 news 没有对应 ETF close fact——补同板块 Yahoo close fact 或删掉该板块数字`);
+}
 
 // ---------- 23. Treasury CSV 路径年份必须与 fact 年份一致（review 2026-11-23 F11 / 2026-11-24 F4）----------
 const TR_URL = /daily-treasury-rates\.csv\/(\d{4})\/all\?[^"]*field_tdr_date_value=(\d{4})/;
