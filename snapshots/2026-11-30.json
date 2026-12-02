@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "updatedAt": "2026-11-30T22:10:00Z",
   "label": "2026-11-30 Monday close",
-  "foot": "Closing baseline (auto 2026-11-30): SPX 7,344.73 (+0.65% day / -3.10% MTD / -4.01% QTD / +7.29% YTD) · DJI 50,823.73 · IXIC 24,479.21 · 10Y 4.93% / 2Y 4.74% / 30Y 5.31% (Treasury daily par curve) · WTI 82.40 (Jan settle, -$0.68; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.44 (Feb settle, -$0.40; January expired at 95.66; Feb is the front month, while BZ=F now quotes March at 88.12, a roll artifact and not used; MTD base 107.24 = Jan 113.43 x 90.44/95.66, roll-adjusted; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66) · Gold 3,637.70 (Dec COMEX settle per Dow Jones/Reuters; GC=F now quotes February at 3,652.50, a roll artifact and not used; Dow Jones' front-month-continuous November change is -6.38%, while the Dec contract against its own 10/30 settle of 3,898.90 is -6.70%) · BTC 58,898.77 (4pm ET) · VIX 21.96. DXY 11/27 close revised to 104.01 (Yahoo final bar; the 11/27 file had 103.67), so the 11/30 day change is +0.41%. Sector and single-name returns computed from Yahoo closes; futures from Reuters/CNBC settlement reports; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53 = 60.85 x 90.44/95.66)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
+  "foot": "Closing baseline (auto 2026-11-30): SPX 7,344.73 (+0.65% day / -3.10% MTD / -4.01% QTD / +7.29% YTD) · DJI 50,823.73 · IXIC 24,479.21 · 10Y 4.93% / 2Y 4.74% / 30Y 5.31% (Treasury daily par curve) · WTI 82.40 (Jan settle, -$0.68; MTD base 103.41 = 10/30 Dec 104.12 x 83.41/83.98, roll-adjusted; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.44 (Feb settle, -$0.40; January expired at 95.66; Feb is the front month, while BZ=F now quotes March at 88.12, a roll artifact and not used; MTD base 107.24 = Jan 113.43 x 90.44/95.66, roll-adjusted; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66) · Gold 3,637.70 (Dec COMEX settle per Dow Jones/Reuters; GC=F now quotes February at 3,652.50, a roll artifact and not used; Dow Jones' front-month-continuous November change is -6.38%, while the Dec contract against its own 10/30 settle of 3,898.90 is -6.70%) · BTC 58,898.77 (4pm ET) · VIX 21.96. DXY 11/27 close revised to 104.01 (Yahoo final bar; the 11/27 file had 103.67), so the 11/30 day change is +0.41%. Sector and single-name returns computed from Yahoo closes; futures from Reuters/CNBC settlement reports; FX quotes are ~17:00 ET and may be revised to the London bar. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53 = 60.85 x 90.44/95.66)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (fut)/BTC $83553.85/VIX 16.34. FX 11/30 closes revised to Yahoo final bars (USD/CAD 1.4275->1.4252; USD/JPY 159.581->159.56; USD/EUR 0.9185->0.9146; USD/CNY 6.6418->6.6640; CAD/CNY 4.6612->4.6755). For information only - not investment advice.",
   "P": {
     "today": {
       "h": "Anthropic and Memory Chips Carried November's Last Session: Nasdaq +1.45%",
@@ -3060,7 +3060,7 @@
           ],
           [
             "2026-11-30",
-            1.4275
+            1.42525
           ]
         ]
       },
@@ -4019,7 +4019,7 @@
           ],
           [
             "2026-11-30",
-            159.581
+            159.561
           ]
         ]
       },
@@ -4979,7 +4979,7 @@
           ],
           [
             "2026-11-30",
-            0.9185
+            0.91464
           ]
         ]
       },
@@ -5938,7 +5938,7 @@
           ],
           [
             "2026-11-30",
-            6.6418
+            6.664
           ]
         ]
       },
@@ -6897,7 +6897,7 @@
           ],
           [
             "2026-11-30",
-            4.6612
+            4.675491
           ]
         ]
       }

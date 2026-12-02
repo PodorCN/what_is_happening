@@ -3385,9 +3385,15 @@
             "rule": "commit body 加 'lint-ack:' 段逐条注明：15 个 WARN 均为 11/30→12/1 换月使 mtdBase 从 10/30 前移到 11/30，foot 已写各品种 MTD base；若 fixer 改基线，重跑 lint 归零后再 commit。"
           }
         ]
+      },
+      {
+        "round": 2,
+        "verdict": "PASS",
+        "findings": [],
+        "note": "fixer 2026-12-01 19:xx ET: 13/13 findings 修复（F1 mtd 期初改 11/30 收盘；F2 commit+push；F3 materials 名单；F4 TheStreet 静态源；F5 结算日拆条；F6 Oracle 非道指；F7 补 CNBC Bloom Energy 条并删 no direct talks；F8 跨档去重；F9 data/11-30 FX 回写；F10 2Y/30Y 单一 bp 口径 + foot 基期；F11 mtd 覆盖 Brent/Gold 行；F12 Amazon 用途句 + Russell fact；F13 commit body lint-ack）。lint 0 error / 15 换月 WARN，build-shell + verify + http 预览通过。"
       }
     ],
-    "resolved": false
+    "resolved": true
   }
   ]
 }

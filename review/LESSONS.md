@@ -49,6 +49,10 @@
 | 2026-11-25 | 取数 | FX 面板 11/24 收盘被次日重拉值整体改写（USD/CAD 1.42694→1.43653、USD/JPY 159.224→159.009、USD/EUR 0.9117→0.91675、USD/CNY 6.6543→6.6643、CAD/CNY 4.6723→4.63897），同一交易日在两份文件里有两个收盘且未说明 | FX 的 DATE bar 在 19:00 ET 后才定稿：次日 fetch 必须用重拉值覆盖前一日同点五对，并在 foot 注明「FX 11/24 closes revised to final bars (…五对值)」；不得让同一交易日的两个收盘并存而不加说明 |
 | 2026-11-27 | 引用 | today ③ n1 引 Bloomberg「10Y advanced eight basis points to 4.93%」，与同档 kpi/tbl/HEAT 的 Treasury par 4.94%/+9bp 差 1bp/1bp，同档没有一句说明这是两个口径 | 引用通讯社收益率与本站 Treasury par 不一致时，在该 fact 里同句写明两个口径与差值（「Bloomberg 4.93%, +8bp; the Treasury par curve used here 4.94%, +9bp — a 1bp convention gap」）或删掉该条；同一档不得让两个未标注口径的 10Y 值并置 |
 | 2026-11-30 | 取数 | today ③ s2 与 HEAT.today 的 DXY 写 +0.74%，用了 11/27 旧值 103.67（=Yahoo 11/25 收盘）；11/27 Yahoo 日线定稿为 104.01，11/30 正确日环比 = 104.436/104.01−1 = +0.41%；11/27 快照四档 DXY 与 ytd c4 同错（1.76/2.19/5.48） | 每日写快照前重拉上一交易日 DX-Y.NYB 日线定稿并回写 data/<prev> 与 prev 快照的 DXY（HEAT 四档 + 链文 + ytd c4 + foot）；prev 必须等于上一交易日 Yahoo close（本次 11/27=104.01）；改后重算今日 dayPct/HEAT/链文，foot 注明修订 |
+| 2026-12-01 | 逻辑 | 窗口档 5 处「begins/starts December at X」用的是 12/1 收盘（S&P 距纪录 5.30%、VIX 19.26、2Y 4.85%、DXY 104.75、Gold 3,600.40），与同档 tbl 期初（7,344.73 / 4.74% / 104.436 / 3,637.70）直接冲突 | 窗口档写「begins/starts the month at X」时 X 必须取上月最后交易日收盘，并与同档 tbl 期初列逐项核对；要写当日值就改成「closed the first session at X」（本次改 6.06% / 11.31% / 21.96 / 4.74% / 104.436 / 3,637.70） |
+| 2026-12-01 | 取数 | 11/30 FX 定稿只改快照没回写 data/2026-11-30.json（data 仍是 1.4275/159.581/0.9185/6.6418/4.6612，快照已是 1.42525/159.561/0.91464/6.664/4.675491），data/12-01 的 prev 因此与 data/11-30 自相矛盾 | FX 定稿修订必须三处同步：snapshots/<prev>.json 的 FX series、data/<prev>.json 的 fx.pairs.series 与 closes.<pair>.today（并重算 computed 四档）；改后断言 data/<prev>.fx 末点 == snapshot 同点 == data/<DATE>.closes.prev |
+| 2026-12-01 | 数字 | today ② n4 写 2Y「closed at 4.851%, up 0.116」（11.6bp，CNBC 用 4.735 作前收），同链 step/kpi/HEAT 写 +11bp（基期 4.74 = Treasury par），同档两个 bp 值且基期口径未注明 | 同一期限的当日 bp 全文件只留一个值：以 Treasury 前收为基期就写 +11bp，引用页的 0.116 必须删掉或注明其自用基期；foot 写明「prior-day base = Treasury par <prev> / today = <source> close」 |
+
 
 ## 取数前提
 
@@ -287,6 +291,15 @@
 | 2026-11-20 | 引用 | 三条 news 在同链无 step 支撑：① n3（NVDA 125.53/−14.01）在 ① 无 NVDA step、② n4（SOX 8,408.59/−10.73）在 ② 无 SOX step、③ n6（VIX 35.89）在 ③ 无 VIX step（2026-11-03 同型复发） | 每条 news 必须能在同链某个 step 找到同主语（同数值更佳）：找不到就移到有该 step 的链或删掉；本次 NVDA 补进 ① s1、SOX 归 ① s2、VIX 补进 ② s4，顺带把 mtd ③ 的 XLY 补进 s2、ytd ① 的 XLE/XLP-XLK 移到 ③ s1；定稿前逐链列出 news 主语与 steps 主语求交，空集即改 |
 | 2026-11-24 | 逻辑 | qtd c4「The bill: the 2Y still carries 116bp of 2026 tightening expectations into the December FOMC」把 YTD 的 116bp 放进 QTD playbook，而 QTD 2Y 实为 −25bp，与同档「The Quarter's Rate Relief」方向相反（2026-11-19 同型复发） | 「bill / cost」只能用于窗口净变动为正的期限；QTD 2Y −25bp 不得写 bill，改写为「the carry: the 2Y is still 116bp above its 2026 starting point even after this quarter's 25bp give-back — the year's bill, not the quarter's」，并与同档「Rate Relief」同向 |
 | 2026-11-27 | 逻辑 | today ② 标题「Everything Rose」与同链 s5（Bitcoin −0.75%、ether −1.83%）、d（crypto sat it out）相反 | 链标题的全体量词（everything/all/every）必须覆盖同链 steps 的每一项资产：有例外就改成限定主语（「All 11 Sectors Rose, but the Average Stock Lagged」），不得先用 everything、再在末段写 the exception |
+| 2026-12-01 | 逻辑 | ytd ① s2 把 materials +14.00% 列入「ahead of technology +14.98%」，d 又写「four sectors are ahead of technology」；同档 c1/d 只列 energy/health/staples 三个 | 写「X、Y、Z 跑赢 A」前把同档 HEAT 每一项与基准逐一比较，只把 > 基准的放进该句；定稿后把该句名单与同档 c1/d 名单求差集，差集必须为空 |
+| 2026-12-01 | 逻辑 | today ④ s3 把 Oracle（−1.10%）列进「Dow's decliners」，ORCL 不是道指成分（同句只有 MSFT、AAPL 是成分股） | 写「Dow's decliners/leaders」后并列的每个名字先核 DJIA 成分表，非成分股改写为另起一句「while X fell y%」（成分表需人工核，暂无 lint 规则） |
+| 2026-12-01 | 引用 | today ① s3 的「SpaceX's Texas data-center power plan」与 c4 的「Semafor said no direct talks」在本链 12 条 news 里找不到：SpaceX 事实在 CNBC 页内有、Semafor 句在该页 0 次 | step/c4 里的每个「专名+动作/原因」都要能在本链某条 news.fact 找到同义句：页面里有就补一条 news（本次补 CNBC Bloom Energy 4.3GW 条），页面里没有就删掉该分句（本次删「no direct talks」，改回「Semafor reported only that Trump raised the idea」） |
+| 2026-12-01 | schema | 跨档重复 fact：today ⑤ n5/n6 与 mtd ① n3/n4 同 URL 近逐字（S&P/Nasdaq 收盘与距 10/6 纪录）、today ① n10 与 mtd ③ n4 的 Marvell 指引句逐字相同（同 Bloomberg URL） | 定稿前跨档跑「同 u + difflib >0.85」比对：同一句只留主场档；窗口档改成窗口口径（mtd ① 写 11/30 距纪录 6.06%/11.31%，S&P/Nasdaq 当日收盘与距离留给 today ⑤），重复条目直接删 |
+| 2026-12-01 | schema | mtd tbl 的 Brent 行（+4.81%）在 mtd 三条链 0 次出现，Gold 行只有 YTD 口径的提及，月内变动无人解释 | tbl 每行至少被同档一条链的 step 覆盖：每日定稿前把 tbl 六行逐行点名对链，缺的补一句窗口口径 step（「Brent's February contract settled 4.81% higher at $94.79」）并挂当日结算 fact |
+| 2026-12-01 | 引用 | mtd ③ s5「to fund AI spending」不在 n5 的 fact 里（fact 只写到发三年期可转债）；ytd ① s3 的「Russell 2000 +11.45%」在 ytd news 无对应 fact，data 也无 Russell 序列 | step 的每个修饰语/指数数字都要有本链 fact：用途句补进来源原句（SWI 页确有「funding to cover massive spending on AI」）；缺序列的指数补一条 Yahoo close fact（^RUT 2,766.06 / +11.45%，2025 收 2,481.91）或从 step 删掉该数字 |
+| 2026-12-01 | 引用 | mtd ① n0 的「worst November since 2008」又挂回 Yahoo markets/live 滚动页；11/30 已按 review 要求改用 TheStreet 静态稿，本日回退（LESSONS 2026-11-30 第 2 条同型复发） | 沿用「worst/best … since <年份>」时直接抄上一交易日已核过的静态源，不换回 live/markets-live 页；换源前先在该页 grep 年份字符串（本次抄 11/30 的 TheStreet pro.thestreet.com 稿） |
+| 2026-12-01 | 引用 | qtd ③ n4 一条 fact 同时写 10/30 与 11/30 两个结算日，u 却是 11/30 CNBC live 页，10/30 的 117.64/113.43 无页内背书（11/19 F3 / 11/24 F5 同型复发） | 一条 news 只写一个交易日的结算：跨日锚点拆成两条、各挂当日结算稿（10/30 → CNBC/Reuters 10/30 稿，11/30 → Reuters/CNA 11/30 稿），不得合并进同一条 fact |
+
 
 ## 交付与上线
 
@@ -294,6 +307,9 @@
 |---|---|---|---|
 | 2026-11-09 | 渲染 | 交付未完成：snapshots/2026-11-09.json 与 data/2026-11-09.json 仍 untracked，index.html、snapshots/index.json 未提交，最新 commit 仍是 11/06；live*.html、scratch/ 调试残留未清理 | 收尾固定顺序：build-shell → verify → git add snapshots/<DATE>.json data/<DATE>.json snapshots/index.json index.html → git commit -m "wrap(<DATE>): …" → git push origin main → git log --oneline -2 确认；live*.html 与 scratch/ 先删掉，不得入库；工具预算不足时优先 commit/push，再写文案 |
 | 2026-11-20 | schema | snapshots/2026-11-20.json 的 label 写成「2026-11-20 周五收盘」，是 39 份快照里唯一含中文的一份，其余全部为「YYYY-MM-DD Weekday close」 | label 固定写「YYYY-MM-DD <Weekday> close」（英文），星期用 `date -d` 核；提交前 `grep -P '[\x{4e00}-\x{9fff}]' snapshots/<DATE>.json` 确认 label 无汉字 |
+| 2026-12-01 | 渲染 | 12/1 快照与 data 仍 untracked、index.html / snapshots/index.json 只在工作区，origin/main 停在 11/30（线上仍展示 11/30），仓库根另留 9 个 scratch_* 调试文件（F2 同型复发） | 收尾固定顺序：lint 0 error → build-shell → verify → 删 scratch_*.mjs/scratch_*.json → git add snapshots/<DATE>.json snapshots/index.json data/<DATE>.json index.html → commit（body 带 lint-ack）→ push origin main → git log --oneline -2 确认 |
+| 2026-12-01 | schema | lint 对 12/1 报 15 个换月 WARN，writer 未 commit 因而没有 agent.md 要求的 commit body lint-ack，reviewer 只能逐条记 finding | commit body 的 `lint-ack:` 段逐条注明保留理由（本次 15 个 WARN 均为 11/30→12/1 换月使 mtdBase 从 10/30 前移到 11/30，foot 已写各品种 MTD base）；若改基线则重跑 lint 归零后再 commit |
+
 
 
 ## 待补充
