@@ -52,6 +52,8 @@
 | 2026-12-01 | 逻辑 | 窗口档 5 处「begins/starts December at X」用的是 12/1 收盘（S&P 距纪录 5.30%、VIX 19.26、2Y 4.85%、DXY 104.75、Gold 3,600.40），与同档 tbl 期初（7,344.73 / 4.74% / 104.436 / 3,637.70）直接冲突 | 窗口档写「begins/starts the month at X」时 X 必须取上月最后交易日收盘，并与同档 tbl 期初列逐项核对；要写当日值就改成「closed the first session at X」（本次改 6.06% / 11.31% / 21.96 / 4.74% / 104.436 / 3,637.70） |
 | 2026-12-01 | 取数 | 11/30 FX 定稿只改快照没回写 data/2026-11-30.json（data 仍是 1.4275/159.581/0.9185/6.6418/4.6612，快照已是 1.42525/159.561/0.91464/6.664/4.675491），data/12-01 的 prev 因此与 data/11-30 自相矛盾 | FX 定稿修订必须三处同步：snapshots/<prev>.json 的 FX series、data/<prev>.json 的 fx.pairs.series 与 closes.<pair>.today（并重算 computed 四档）；改后断言 data/<prev>.fx 末点 == snapshot 同点 == data/<DATE>.closes.prev |
 | 2026-12-01 | 数字 | today ② n4 写 2Y「closed at 4.851%, up 0.116」（11.6bp，CNBC 用 4.735 作前收），同链 step/kpi/HEAT 写 +11bp（基期 4.74 = Treasury par），同档两个 bp 值且基期口径未注明 | 同一期限的当日 bp 全文件只留一个值：以 Treasury 前收为基期就写 +11bp，引用页的 0.116 必须删掉或注明其自用基期；foot 写明「prior-day base = Treasury par <prev> / today = <source> close」 |
+| 2026-12-02 | 取数 | 12/2 快照 FX 序列把 12/1 五对收盘整体改写（USD/JPY 160.788→159.611、USD/CAD 1.4269→1.42812、USD/EUR 0.9206→0.91887、USD/CNY 6.6628→6.664、CAD/CNY 4.6678→4.665997），但 12/1 快照/data 仍是旧值，同一交易日两个收盘并存；12/2 foot 也未列修订值 | 次日 fetch 发现上一交易日 FX bar 被 Yahoo 修订时，必须回写 snapshots/<prev>.json 的 FX.series 与 data/<prev>.json 的 fx.pairs.series + closes/computed，并在当日 foot 列出五对修订值；改后断言 data/<prev> 末点 == 快照同点 == data/<DATE>.closes.prev（同型：2026-11-25、2026-12-01） |
+| 2026-12-02 | 数字 | FX CAD/CNY 12/2 收 4.6818，与同页 USD/CAD 1.4232、USD/CNY 6.6505 隐含的 4.6729 差 0.19%，与 Yahoo CADCNY=X 日线 4.6642 差 0.38%；面板日变动 +0.34% 按两条腿应为 +0.14% | 交叉盘落盘前用两条腿现算（CAD/CNY = USD/CNY ÷ USD/CAD），与抓取值差 >0.1% 就用推导值或重取；FX 面板 day% 必须与同页两条腿自洽（fetch.mjs 已改为按腿重建 cadcny series/closes/computed） |
 
 
 ## 取数前提
@@ -246,6 +248,17 @@
 | 2026-11-30 | 逻辑 | qtd c4「led by staples and utilities」沿用 11/27 排名；今日 XLY +10.52% 已高于 XLU +10.45%，第二领涨是 consumer discretionary（同档 ① s1 已按正确顺序写） | 写「led by X and Y」前对同档 HEAT 11 项降序取前二并点名（staples +13.16%、consumer discretionary +10.52%）；c1 的枚举顺序也按同一排序，不得沿用前一日的排名 |
 | 2026-11-30 | 逻辑 | mtd c4「the 12/8-9 FOMC is the next gate」漏掉更早的 12/4 November payrolls（today c4 自己写「payrolls on 12/4, then the 12/8-9 FOMC」） | 窗口档写「next gate」前把本档出现的全部日期排序取最早（12/4 payrolls → 12/8-9 FOMC）；c4 与 today c4 的 gates 顺序必须一致 |
 | 2026-11-30 | schema | mtd c1 点名 consumer discretionary/staples/real estate/financials/utilities，qtd c1 点名 health/real estate/financials/materials，但本档 news 只有 XLE/XLK/XLC 与 XLK/XLP/XLY/XLU/XLI/XLC 的 ETF close fact | 定稿前对窗口档 c1/c4 的板块名与该档 news 的 ETF 代码求差集，非空即补同板块 Yahoo close fact（XLY/XLP/XLRE/XLF/XLU；XLV/XLRE/XLF/XLB）；lint §22b 已自动检查 `[lint]` |
+| 2026-12-02 | 数字 | today ④ s4 写 spot gold +1.3% 至 $3,651.22「outpacing the futures settle」，同链期货结算为 +1.43%/$3,651.90，现货涨幅与价位都更低 | 写现货 vs 期货的比较级前先并列两个百分比与价位：1.3% vs 1.43% 只能写 just behind / in line with，不得写 outpacing；比较级两侧的数字必须同句可核 |
+| 2026-12-02 | 引用 | qtd ② n3 与 ytd ② n3 的 Treasury CSV 两条路径（2026/2025）均返回 404，无法背书 9/30 与 12/31/2025 的 par yields | news.u 落盘前逐个 GET：404 立即换可打开的静态页（Treasury Daily Treasury Rates TextView 带 field_tdr_date_value_month=YYYYMM）；不得把已知打不开的 URL 写进 news |
+| 2026-12-02 | 引用 | today c1 的「Advancers led decliners 2.4-to-1」与 ⑤ s2 的新高新低数字都挂 Kitco 15:05 ET 的 Reuters 盘中稿（该页 S&P +0.19% 7,418.40 与收盘 -0.04% 7,401.26 矛盾），收盘广度没有收盘源 | 收盘广度/新高新低必须取自 16:00 ET 后的收盘稿；盘中 wire 的数字只能带「at 3:05 p.m. ET / intraday」标签，或改用收盘稿重取后再写 |
+| 2026-12-02 | 逻辑 | today ③ 标题「The 5% Ceiling Holds」与同链 10Y 收 5.08%（above 5%）、盘中触 5.09% 相反；c4 也写「Respect the 5% ceiling」 | 链标题/playbook 的阈值词必须与同链数字同向：收益率在 5% 上方写「The 5% Floor Holds」或「Above 5% Again」；ceiling 只能用于尚未突破的上方关口（本次 c4 改为 5.10%） |
+| 2026-12-02 | 数字 | today ② s1 写 Amgen +3.38%（收盘现算），同链 n1 引 Reuters 盘中稿写「Amgen up 3.1%」且未标 intraday | 同一链内同一名字的当日涨幅只留收盘现算值；引用 wire 盘中值必须加「intraday」或换成收盘句 |
+| 2026-12-02 | 逻辑 | mtd c1「The second belonged to everything else」与当日 4 个下跌板块（Tech -0.89、Materials -0.27、ConsDisc -0.04、Comms -0.29）矛盾 | 全体量词（everything/all）必须覆盖同档 HEAT 每一项；有 4 个下跌就写「the rest of the tape」或点名上涨板块，不用 everything else |
+| 2026-12-02 | 逻辑 | qtd 主链标题「Q4 Is a Tech Drawdown, and the Other Nine Sectors Are Still Up」漏掉第二个下跌板块：11 档里 Tech -16.18 与 Comms -0.36 两档下跌，实际是 nine of 11 up | 标题的「other nine」必须与同档 HEAT 的下跌数对账：11 档里 2 档下跌时写「Nine of 11」或「the Other Eight」，不能漏掉第二个下跌板块 |
+| 2026-12-02 | 逻辑 | mtd ③ d 写「The month's verdicts land between 12/3 and 12/9」，但同链 s3（Salesforce 12/2 after close）与 s5（Marvell/Okta/MongoDB 12/1 after close）都在区间外 | d 的时间范围必须覆盖同链每个 step 的日期：范围写 12/1-12/9，或把已发生项移到「already delivered」句 |
+| 2026-12-02 | 引用 | today ③ n0 写「after trading as high as 5.09%」并挂 CNBC treasury 页；该页全文 0 次「5.09」，5.091 高点只在 n1 的 Investing.com fact | 一条 fact 只能写 u 页面内能检索到的句子：把 5.09 拆到 Investing.com 的 fact，或删掉该分句 |
+| 2026-12-02 | 逻辑 | today ③ d 写「the front end took the selling」，但三点变动是 2Y +2bp、10Y +2bp、30Y +1bp，2s10s 持平 21bp，属平行上移 | 写「front end took the selling」前比较三点变动：差值 ≤1bp 且 2s10s 不变时写「a parallel 2bp rise」；只有 2Y 明显大于长端才归因前端 |
+| 2026-12-02 | 引用 | today ⑤ s5 的「longest winning streak since May 2025」只挂 WSJ live coverage（401、滚动页），没有可打开的日终/静态源背书该历史比较级 | 写「longest/best/worst since <年月>」必须挂页内含该年份的可打开静态/日终稿；live/滚动页不能背书历史比较级，找不到就删掉比较级（本次改挂含该句的静态收盘稿 MLQ.ai，转引 CNBC） |
 
 ## 链结构（主链 / 辅链）
 
@@ -299,6 +312,7 @@
 | 2026-12-01 | 引用 | mtd ③ s5「to fund AI spending」不在 n5 的 fact 里（fact 只写到发三年期可转债）；ytd ① s3 的「Russell 2000 +11.45%」在 ytd news 无对应 fact，data 也无 Russell 序列 | step 的每个修饰语/指数数字都要有本链 fact：用途句补进来源原句（SWI 页确有「funding to cover massive spending on AI」）；缺序列的指数补一条 Yahoo close fact（^RUT 2,766.06 / +11.45%，2025 收 2,481.91）或从 step 删掉该数字 |
 | 2026-12-01 | 引用 | mtd ① n0 的「worst November since 2008」又挂回 Yahoo markets/live 滚动页；11/30 已按 review 要求改用 TheStreet 静态稿，本日回退（LESSONS 2026-11-30 第 2 条同型复发） | 沿用「worst/best … since <年份>」时直接抄上一交易日已核过的静态源，不换回 live/markets-live 页；换源前先在该页 grep 年份字符串（本次抄 11/30 的 TheStreet pro.thestreet.com 稿） |
 | 2026-12-01 | 引用 | qtd ③ n4 一条 fact 同时写 10/30 与 11/30 两个结算日，u 却是 11/30 CNBC live 页，10/30 的 117.64/113.43 无页内背书（11/19 F3 / 11/24 F5 同型复发） | 一条 news 只写一个交易日的结算：跨日锚点拆成两条、各挂当日结算稿（10/30 → CNBC/Reuters 10/30 稿，11/30 → Reuters/CNA 11/30 稿），不得合并进同一条 fact |
+| 2026-12-02 | 逻辑 | Dow 的「seventh straight gain」在主链 ① d、① s3 与辅链 ⑤ s5 各写一次，⑤ 的唯一增量是「longest winning streak since May 2025」，前半句是复述 | 主链已给的 streak 计数不在辅链复述；辅链只写增量（longest since May 2025），删掉「That seventh Dow gain is」这类重复句 |
 
 
 ## 交付与上线

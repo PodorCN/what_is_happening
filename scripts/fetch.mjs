@@ -225,6 +225,24 @@ async function main() {
       out.closes[p.id] = null;
     }
   }
+  // 交叉盘由两条腿现算（review 2026-12-02 F6）：Yahoo CADCNY=X 的当日 bar 偶尔偏离 USD/CNY ÷ USD/CAD >0.1%，
+  // 直接采用会让 FX 面板的日环比与同页两条腿自相矛盾。CAD/CNY 一律按同日的 USD/CNY ÷ USD/CAD 重建。
+  const cadLeg = out.fx.pairs.usdcad?.series, cnyLeg = out.fx.pairs.usdcny?.series;
+  if (cadLeg?.length && cnyLeg?.length) {
+    const cadByDate = new Map(cadLeg);
+    const cross = cnyLeg.filter(([d]) => cadByDate.has(d)).map(([d, c]) => [d, +(c / cadByDate.get(d)).toFixed(6)]);
+    if (cross.length > 1 && cross[cross.length - 1][0] === date) {
+      const t = cross[cross.length - 1][1], prev = cross[cross.length - 2][1];
+      const m = lastOnOrBefore(cross, mtdBase), q = lastOnOrBefore(cross, qtdBase), y = lastOnOrBefore(cross, ytd);
+      out.fx.pairs.cadcny = { ...(out.fx.pairs.cadcny || FX_PAIRS.find((p) => p.id === "cadcny")), series: cross };
+      out.closes.cadcny = { today: t, prev, mtdBase: m, qtdBase: q, ytdBase: y };
+      out.computed.cadcny = {
+        dayPct: prev ? +pct(t, prev).toFixed(2) : null,
+        mtdPct: +pct(t, m).toFixed(2), qtdPct: +pct(t, q).toFixed(2), ytdPct: +pct(t, y).toFixed(2),
+      };
+      console.log("cadcny derived from usdcny/usdcad", `today=${t} day=${out.computed.cadcny.dayPct}%`);
+    }
+  }
   mkdirSync("data", { recursive: true });
   writeFileSync(`data/${date}.json`, JSON.stringify(out, null, 2));
   console.log(`\nwrote data/${date}.json`);

@@ -2817,117 +2817,116 @@
       "fixedAt": "2026-11-20T19:20:00-05:00",
       "fixNote": "F1 today.d 改为只让 S&P 称 correction 并给出 Dow −9.76%；F2 删 ① 的 SEC sentence/news，① s1 改为 NVDA −14.01%/125.53 的传导句；F3 11/19 today.c4 2.19%→1.51%、mtd.c4 −6.12%→−5.47%；F4 mtd ③ s3 改为「只有 staples 是防御，communications 是月内另一个上涨但年内最差 −15.03%」；F5 mtd ③ d 改为「megacaps 贡献大部分跌幅，但 small caps −8.18% vs S&P −8.83%，broad market 未能幸免」；F7 today ③ d 改「three staples plus J&J」；F8 label →「2026-11-20 Friday close」；F9 ytd ① n1 URL ^IXIC→^GSPC；F10 ① 补 NVDA 进 s1、SOX close 归 ① n4、VIX 补进 ② s4 并把 news 移到 ②；F11 gold ⑤ n0 改「$171.00 lower … prior settlement of $3,685.50」，foot 注明 11/19 修订。F6 驳回理由见 round 2 note。"
     },
-  {
-    "date": "2026-11-23",
-    "reviewedAt": "2026-11-23T18:45:11-05:00",
-    "reviewedCommit": "4a33ae7",
-    "verdict": "REVISE",
-    "rounds": [
-      {
-        "round": 1,
-        "verdict": "REVISE",
-        "findings": [
-          {
-            "id": "F1",
-            "severity": "major",
-            "category": "数字",
-            "symptom": "mtd ③ s3「The Nasdaq is 5.30% lower at 24,089.56, 1.10 points worse than the S&P」：5.30−4.52 = 0.78pp；1.10 是 Nasdaq 对 Dow 的差（5.30−4.20）。正确应写 0.78 points（或把比较对象改为 Dow）。",
-            "evidence": "同档 tbl：S&P −4.52%、Dow −4.20%、Nasdaq −5.30%；data.computed.ixic.mtdPct −5.30 / spx.mtdPct −4.52。",
-            "rule": "写「X points worse/better than Y」前用同档 tbl 两行百分比相减；句中同时出现 S&P/Dow/Nasdaq 时逐个配对，不得把对 Dow 的差写给 S&P。"
-          },
-          {
-            "id": "F2",
-            "severity": "major",
-            "category": "引用",
-            "symptom": "today ④ n1 的 fact 把来源的「2-year to 30-year gap about 62bp vs 68bp pre-market」写成「the 2s10s gap was about 62bp versus about 68bp」；同链 s2 写 2s10s 收在 29bp（Treasury 4.92−4.63），62bp 是 2s30s 口径，期限与数字双错。",
-            "evidence": "所引 Investing.com（Yahoo 转载）原文：「The 2-year to 30-year gap is about 62 bp, versus about 68 bp pre-market」；Treasury 11/23 CSV 10Y 4.92 / 2Y 4.63 → 2s10s 29bp；2s30s = 5.29−4.63 = 66bp。",
-            "rule": "引用曲线价差必须连同期限对一起抄（2-year to 30-year ≠ 2s10s）；同链 2s10s 只用 Treasury 收盘现算值 29bp，2s30s 另写并标明口径。"
-          },
-          {
-            "id": "F3",
-            "severity": "major",
-            "category": "数字",
-            "symptom": "qtd ③ s4「Energy is only 2.65% lower for the quarter despite a 21.21% drop this month」把 Brent 的月跌幅 21.21% 安在能源板块上：XLE 月内 −14.50%，−2.65% 是 XLE 的 QTD。",
-            "evidence": "HEAT.mtd Energy −14.50；HEAT.qtd Energy −2.65；mtd ① s4 与 mtd c4 的 21.21% 明确属于 Brent；XLE 59.87/70.02−1 = −14.50%。",
-            "rule": "同一句里板块与商品不可互换：写「Energy … despite」必须用 XLE 的 −14.50%；要引用 Brent 就写「Brent 21.21% lower this month」。"
-          },
-          {
-            "id": "F4",
-            "severity": "minor",
-            "category": "逻辑",
-            "symptom": "mtd ② n3 fact「The month ends with the 2Y at 4.63%, the 10Y at 4.92% and the 30Y at 5.29%」：11/23 只是倒数第 4 个交易日（11/24、11/25、11/27 仍在，11/26 休市），不是月末。",
-            "evidence": "mtd labels 末点 11/23；NYSE 日历 11/26 感恩节休市、11/27 提前收；LESSONS 2026-10-29「月末最后两个交易日禁用 ends the month」。",
-            "rule": "「ends the month / 月度收官」只留给月末最后一个交易日；此前写「with three sessions left」或「month-to-date」。"
-          },
-          {
-            "id": "F5",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "单标的 Yahoo /quote/<SYM>/history 页被用来背书多个标的的数字，共 7 条：mtd ① n5（XLC 页含 XLY）、mtd ③ n3（^DJI 页含 Nasdaq）、qtd ① n0（^GSPC 页含 Nasdaq）、ytd ① n0（^GSPC 页含 Dow/Nasdaq）、ytd ① n5（XLP 页含 XLV）、ytd ③ n2（XLRE 页含 XLI）、ytd ③ n3（XLF 页含 XLU）。",
-            "evidence": "Yahoo 单标的 history 页只展示 URL 中 symbol 的序列，第二标的数字在该页不可检索（LESSONS 2026-10-29 同型）；已用 Yahoo 日线核对，上述数字本身全部正确。",
-            "rule": "一条 fact 只写 URL 里那个 symbol 的数字；并列 N 个标的就拆成 N 条 news，各挂自己的 /quote/<SYM>/history。"
-          },
-          {
-            "id": "F6",
-            "severity": "minor",
-            "category": "schema",
-            "symptom": "板块 ETF 的 news 挂在与 step 不对应的链上/缺失：ytd ① n4-n6（XLE/XLP/XLV/XLK）所在的 ① 没有任何板块 step，而引用 staples/health/tech 的 ytd ③ s1 本链无对应 fact；qtd ① n3-n4（XLK/XLP）同病，引用它们的 qtd ③ s0/s1/s3/s4 无 XLP/XLK/XLF/XLRE/XLB/XLE fact；today ② s2 的 Tech +8.97/ConsDisc +3.97/Industrials +3.90/RealEstate +1.04 在 today 全档没有任何 XLK/XLY/XLI/XLRE close fact。",
-            "evidence": "逐链 grep：ytd ① steps 仅 S&P/Nasdaq/Dow/gold/BTC；qtd ① steps 无板块句；today ② news 只有 RSP/SPY/XLE/XLP/ANT/CRWD/RUT。LESSONS 2026-11-12「steps 每个板块数字都要有同板块 ETF close fact」与 2026-11-20 F10「news 须在同链 step 找到同主语」同型复发。",
-            "rule": "每个板块数字的 ETF close fact 必须挂在使用该数字的同一链；定稿前对每条链做「步骤板块名集合 − news 板块名集合」检查，差集非空就移动 fact 或补一条。"
-          },
-          {
-            "id": "F7",
-            "severity": "minor",
-            "category": "逻辑",
-            "symptom": "ytd ③ s5「The 45.90-point spread is wider than the quarter's 29.18-point spread, so the year's dispersion built in Q4」比较的是两对不同板块（year: Energy−Comms 45.90；Q4: Staples−Tech 29.18），不能据此推出 Q4 扩大了年度分化；同一对 Energy−Comms 在 9/30 已是 43.28，Q4 只扩大 2.62 点。",
-            "evidence": "XLE 9/30 61.50 / 2025 年底 44.71 → +37.55%；XLC 110.97/117.72−1 = −5.73%；9/30 spread 43.28 → 今日 45.90。QTD max spread = XLP +12.13 − XLK −17.05 = 29.18。",
-            "rule": "比较两个窗口的 spread 必须用同一对板块：写「Energy−Comms 从 9/30 的 43.28 扩到 45.90」；不同板块对只能并列，不得用「so … built in Q4」下结论。"
-          },
-          {
-            "id": "F8",
-            "severity": "minor",
-            "category": "数字",
-            "symptom": "today d「the equal-weight index lagged by 2.12 points」：2.12 是 RSP +2.59 vs SPY +4.71；对 S&P 500 指数（+4.73）应为 2.14。",
-            "evidence": "today ② s0 明确 2.12 = SPY 4.71 − RSP 2.59；tbl/kpi S&P +4.73。",
-            "rule": "d 里写差值必须同句点名比较对象（SPY 或 S&P 500），并与同链 step 用同一对象、同一数值；差 0.01pp 即统一。"
-          },
-          {
-            "id": "F9",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "today ② n5 把「Anthropic priced its IPO at $83」的 time 标成 11/20；本站 11/19 快照已记录「priced … at $83 a share, opened at $111.50」。",
-            "evidence": "snapshots/2026-11-19.json today.c1；CNBC 11/23 稿「gained 17% in its debut on Thursday」= 首日 11/19。",
-            "rule": "news.time 写事件发生日：IPO 定价写 11/19（定价/首日），不写 11/20 复盘文章日期。"
-          },
-          {
-            "id": "F10",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "qtd ① n7 把「roll-adjusted 9/30 base of $94.52」挂在 11/23 的 Reuters via CNA 油价稿上；该页只有 89.37 / 80.17，0 处 94.52/113.43。",
-            "evidence": "curl 该 CNA 页 grep：94.52 = 0、113.43 = 0、5.45 = 0；94.52 是 data.closes.brent.qtdBase（roll-adjusted 计算值）。",
-            "rule": "计算出来的基期/派生百分比不挂在行情新闻 URL 上：留在 data/foot 或另挂含该数的静态页；news.u 只背书页内实际出现的数字。"
-          },
-          {
-            "id": "F11",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "ytd ② n0 用 2026 年 Treasury CSV 背书 12/31/25 的 4.18%/3.47%/4.84%；该 CSV 最早一行是 01/02/2026，没有 12/31/2025。",
-            "evidence": "下载 field_tdr_date_value=2026 的 CSV：grep 12/31/2025 = 0，首行 01/02/2026；数值本身与 LESSONS 2026-10-20 的 Treasury 口径一致。",
-            "rule": "跨年锚点改挂 field_tdr_date_value=2025 的 CSV（或 2025-12-31 当日 Treasury 页）；年份必须与 URL 的 field_tdr_date_value 一致。"
-          }
-        ]
-      }
-    ,
-      {
-        "round": 2,
-        "verdict": "PASS",
-        "findings": []
-      }
-    ],
-    "resolved": true,
-    "fixedAt": "2026-11-23T19:25:00-05:00",
-    "fixNote": "F1 mtd ③ s3 1.10→0.78；F2 ④ n1 改为 2-year to 30-year gap（来源原口径）；F3 qtd ③ s4 21.21%→XLE 月跌 14.50%；F4 mtd ② n3「month ends」→「with three trading days left」；F5 7 条多标的 Yahoo fact 拆成单标的 news；F6 qtd/ytd 板块 ETF fact 移挂 ③、today ② 与 qtd ③ 补齐缺失 ETF fact；F7 ytd ③ s5 改为同一对 Energy−Comms 43.28→45.90；F8 today d 2.12→2.14（对 S&P 500）；F9 n5 time 11/20→11/18 after bell（CNBC 原文定价周三盘后，reviewer 的 11/19 是首日）；F10 删除挂 CNA 的 94.52 派生基期 fact，保留 foot；F11 ytd ② n0 URL 改 /2025/ + field_tdr_date_value=2025。lint 新增 §21 单标的页多标的、§22 链内板块 ETF fact 检查。"
-  },
+    {
+      "date": "2026-11-23",
+      "reviewedAt": "2026-11-23T18:45:11-05:00",
+      "reviewedCommit": "4a33ae7",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "数字",
+              "symptom": "mtd ③ s3「The Nasdaq is 5.30% lower at 24,089.56, 1.10 points worse than the S&P」：5.30−4.52 = 0.78pp；1.10 是 Nasdaq 对 Dow 的差（5.30−4.20）。正确应写 0.78 points（或把比较对象改为 Dow）。",
+              "evidence": "同档 tbl：S&P −4.52%、Dow −4.20%、Nasdaq −5.30%；data.computed.ixic.mtdPct −5.30 / spx.mtdPct −4.52。",
+              "rule": "写「X points worse/better than Y」前用同档 tbl 两行百分比相减；句中同时出现 S&P/Dow/Nasdaq 时逐个配对，不得把对 Dow 的差写给 S&P。"
+            },
+            {
+              "id": "F2",
+              "severity": "major",
+              "category": "引用",
+              "symptom": "today ④ n1 的 fact 把来源的「2-year to 30-year gap about 62bp vs 68bp pre-market」写成「the 2s10s gap was about 62bp versus about 68bp」；同链 s2 写 2s10s 收在 29bp（Treasury 4.92−4.63），62bp 是 2s30s 口径，期限与数字双错。",
+              "evidence": "所引 Investing.com（Yahoo 转载）原文：「The 2-year to 30-year gap is about 62 bp, versus about 68 bp pre-market」；Treasury 11/23 CSV 10Y 4.92 / 2Y 4.63 → 2s10s 29bp；2s30s = 5.29−4.63 = 66bp。",
+              "rule": "引用曲线价差必须连同期限对一起抄（2-year to 30-year ≠ 2s10s）；同链 2s10s 只用 Treasury 收盘现算值 29bp，2s30s 另写并标明口径。"
+            },
+            {
+              "id": "F3",
+              "severity": "major",
+              "category": "数字",
+              "symptom": "qtd ③ s4「Energy is only 2.65% lower for the quarter despite a 21.21% drop this month」把 Brent 的月跌幅 21.21% 安在能源板块上：XLE 月内 −14.50%，−2.65% 是 XLE 的 QTD。",
+              "evidence": "HEAT.mtd Energy −14.50；HEAT.qtd Energy −2.65；mtd ① s4 与 mtd c4 的 21.21% 明确属于 Brent；XLE 59.87/70.02−1 = −14.50%。",
+              "rule": "同一句里板块与商品不可互换：写「Energy … despite」必须用 XLE 的 −14.50%；要引用 Brent 就写「Brent 21.21% lower this month」。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ② n3 fact「The month ends with the 2Y at 4.63%, the 10Y at 4.92% and the 30Y at 5.29%」：11/23 只是倒数第 4 个交易日（11/24、11/25、11/27 仍在，11/26 休市），不是月末。",
+              "evidence": "mtd labels 末点 11/23；NYSE 日历 11/26 感恩节休市、11/27 提前收；LESSONS 2026-10-29「月末最后两个交易日禁用 ends the month」。",
+              "rule": "「ends the month / 月度收官」只留给月末最后一个交易日；此前写「with three sessions left」或「month-to-date」。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "单标的 Yahoo /quote/<SYM>/history 页被用来背书多个标的的数字，共 7 条：mtd ① n5（XLC 页含 XLY）、mtd ③ n3（^DJI 页含 Nasdaq）、qtd ① n0（^GSPC 页含 Nasdaq）、ytd ① n0（^GSPC 页含 Dow/Nasdaq）、ytd ① n5（XLP 页含 XLV）、ytd ③ n2（XLRE 页含 XLI）、ytd ③ n3（XLF 页含 XLU）。",
+              "evidence": "Yahoo 单标的 history 页只展示 URL 中 symbol 的序列，第二标的数字在该页不可检索（LESSONS 2026-10-29 同型）；已用 Yahoo 日线核对，上述数字本身全部正确。",
+              "rule": "一条 fact 只写 URL 里那个 symbol 的数字；并列 N 个标的就拆成 N 条 news，各挂自己的 /quote/<SYM>/history。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "板块 ETF 的 news 挂在与 step 不对应的链上/缺失：ytd ① n4-n6（XLE/XLP/XLV/XLK）所在的 ① 没有任何板块 step，而引用 staples/health/tech 的 ytd ③ s1 本链无对应 fact；qtd ① n3-n4（XLK/XLP）同病，引用它们的 qtd ③ s0/s1/s3/s4 无 XLP/XLK/XLF/XLRE/XLB/XLE fact；today ② s2 的 Tech +8.97/ConsDisc +3.97/Industrials +3.90/RealEstate +1.04 在 today 全档没有任何 XLK/XLY/XLI/XLRE close fact。",
+              "evidence": "逐链 grep：ytd ① steps 仅 S&P/Nasdaq/Dow/gold/BTC；qtd ① steps 无板块句；today ② news 只有 RSP/SPY/XLE/XLP/ANT/CRWD/RUT。LESSONS 2026-11-12「steps 每个板块数字都要有同板块 ETF close fact」与 2026-11-20 F10「news 须在同链 step 找到同主语」同型复发。",
+              "rule": "每个板块数字的 ETF close fact 必须挂在使用该数字的同一链；定稿前对每条链做「步骤板块名集合 − news 板块名集合」检查，差集非空就移动 fact 或补一条。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "ytd ③ s5「The 45.90-point spread is wider than the quarter's 29.18-point spread, so the year's dispersion built in Q4」比较的是两对不同板块（year: Energy−Comms 45.90；Q4: Staples−Tech 29.18），不能据此推出 Q4 扩大了年度分化；同一对 Energy−Comms 在 9/30 已是 43.28，Q4 只扩大 2.62 点。",
+              "evidence": "XLE 9/30 61.50 / 2025 年底 44.71 → +37.55%；XLC 110.97/117.72−1 = −5.73%；9/30 spread 43.28 → 今日 45.90。QTD max spread = XLP +12.13 − XLK −17.05 = 29.18。",
+              "rule": "比较两个窗口的 spread 必须用同一对板块：写「Energy−Comms 从 9/30 的 43.28 扩到 45.90」；不同板块对只能并列，不得用「so … built in Q4」下结论。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today d「the equal-weight index lagged by 2.12 points」：2.12 是 RSP +2.59 vs SPY +4.71；对 S&P 500 指数（+4.73）应为 2.14。",
+              "evidence": "today ② s0 明确 2.12 = SPY 4.71 − RSP 2.59；tbl/kpi S&P +4.73。",
+              "rule": "d 里写差值必须同句点名比较对象（SPY 或 S&P 500），并与同链 step 用同一对象、同一数值；差 0.01pp 即统一。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ② n5 把「Anthropic priced its IPO at $83」的 time 标成 11/20；本站 11/19 快照已记录「priced … at $83 a share, opened at $111.50」。",
+              "evidence": "snapshots/2026-11-19.json today.c1；CNBC 11/23 稿「gained 17% in its debut on Thursday」= 首日 11/19。",
+              "rule": "news.time 写事件发生日：IPO 定价写 11/19（定价/首日），不写 11/20 复盘文章日期。"
+            },
+            {
+              "id": "F10",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "qtd ① n7 把「roll-adjusted 9/30 base of $94.52」挂在 11/23 的 Reuters via CNA 油价稿上；该页只有 89.37 / 80.17，0 处 94.52/113.43。",
+              "evidence": "curl 该 CNA 页 grep：94.52 = 0、113.43 = 0、5.45 = 0；94.52 是 data.closes.brent.qtdBase（roll-adjusted 计算值）。",
+              "rule": "计算出来的基期/派生百分比不挂在行情新闻 URL 上：留在 data/foot 或另挂含该数的静态页；news.u 只背书页内实际出现的数字。"
+            },
+            {
+              "id": "F11",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "ytd ② n0 用 2026 年 Treasury CSV 背书 12/31/25 的 4.18%/3.47%/4.84%；该 CSV 最早一行是 01/02/2026，没有 12/31/2025。",
+              "evidence": "下载 field_tdr_date_value=2026 的 CSV：grep 12/31/2025 = 0，首行 01/02/2026；数值本身与 LESSONS 2026-10-20 的 Treasury 口径一致。",
+              "rule": "跨年锚点改挂 field_tdr_date_value=2025 的 CSV（或 2025-12-31 当日 Treasury 页）；年份必须与 URL 的 field_tdr_date_value 一致。"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
+        }
+      ],
+      "resolved": true,
+      "fixedAt": "2026-11-23T19:25:00-05:00",
+      "fixNote": "F1 mtd ③ s3 1.10→0.78；F2 ④ n1 改为 2-year to 30-year gap（来源原口径）；F3 qtd ③ s4 21.21%→XLE 月跌 14.50%；F4 mtd ② n3「month ends」→「with three trading days left」；F5 7 条多标的 Yahoo fact 拆成单标的 news；F6 qtd/ytd 板块 ETF fact 移挂 ③、today ② 与 qtd ③ 补齐缺失 ETF fact；F7 ytd ③ s5 改为同一对 Energy−Comms 43.28→45.90；F8 today d 2.12→2.14（对 S&P 500）；F9 n5 time 11/20→11/18 after bell（CNBC 原文定价周三盘后，reviewer 的 11/19 是首日）；F10 删除挂 CNA 的 94.52 派生基期 fact，保留 foot；F11 ytd ② n0 URL 改 /2025/ + field_tdr_date_value=2025。lint 新增 §21 单标的页多标的、§22 链内板块 ETF fact 检查。"
+    },
     {
       "date": "2026-11-24",
       "reviewedAt": "2026-11-24T18:44:06-05:00",
@@ -3270,131 +3269,131 @@
       "fixedAt": "2026-11-30T19:25:00-05:00",
       "fixNote": "F1 DXY 11/27 close 103.67→104.01（Yahoo 定稿），回写 data/11-27 与 11/27 快照四档 HEAT/链文/ytd c4/foot，11/30 prev/dayPct→+0.41%；F2 today ⑤ n7 改挂 Motley Fool/Yahoo、mtd ① 补 TheStreet 源；F3 today ① n0 拆分，六周/pretraining 改挂 Business Times (Reuters)；F4 6.07→6.06 五处；F5 qtd c4 改为 staples + consumer discretionary，c1 排序同步；F6 mtd c4 改为 12/4 payrolls → 12/8-9 FOMC；F7 mtd/qtd 补 XLY/XLP/XLRE/XLF/XLU、XLV/XLRE/XLF/XLB 的 Yahoo close fact。lint 新增 §19b（since 年份必须有源）与 §22b（c1/c4 板块数字必须有 ETF fact）。"
     },
-  {
-    "date": "2026-12-01",
-    "reviewedAt": "2026-12-01T18:40:00-05:00",
-    "reviewedCommit": null,
-    "verdict": "REVISE",
-    "rounds": [
-      {
-        "round": 1,
-        "verdict": "REVISE",
-        "findings": [
-          {
-            "id": "F1",
-            "severity": "major",
-            "category": "逻辑",
-            "symptom": "mtd ① s2/s3 与 ② s0/s4/s5 把 12/1 收盘当成 12 月期初：'The index begins December 5.30% below its 10/6 record'（11/30 收盘 7,344.73 对 7,818.93 应为 6.06%）、'The VIX begins the month at 19.26, down from 21.96'（19.26 是 12/1 收盘）、'The 2Y begins December at 4.85%'（期初 4.74%）、'The dollar index starts the month at 104.75'（期初 104.436）、'Gold begins December at $3,600.40'（同档 tbl 期初 $3,637.70）。",
-            "evidence": "同档 mtd tbl 期初列为 7,344.73 / 4.93% / $3,637.70；11/30 快照 today 收盘 VIX 21.96、DXY 104.436、2Y 4.74%、Gold 3,637.70；5.30%/10.14%/19.26/4.85/104.75/3,600.40 全是 12/1 的收盘值（data/2026-12-01 computed 与 HEAT 一致）。",
-            "rule": "窗口档写 'begins/starts the month at X' 时 X 必须取上月最后交易日收盘（本次 S&P 7,344.73、2Y 4.74%、DXY 104.436、Gold 3,637.70、VIX 21.96），并与同档 tbl 期初列逐项核对；要写 12/1 的值就改成 'one session into December, X is …'。"
-          },
-          {
-            "id": "F2",
-            "severity": "major",
-            "category": "渲染",
-            "symptom": "12/1 快照与 data 未 commit/push：snapshots/2026-12-01.json、data/2026-12-01.json 为 untracked，index.html / snapshots/index.json / snapshots/2026-11-30.json 仅工作区修改；origin/main 最新仍是 dbaf5ef（11/30），线上仍展示 11/30。writer 自述'尚未 commit/push'。",
-            "evidence": "git status --short：?? snapshots/2026-12-01.json、?? data/2026-12-01.json、M index.html、M snapshots/index.json、M snapshots/2026-11-30.json；git log --oneline -3 → HEAD=dbaf5ef fix(2026-11-30)…；仓库根另有 scratch_*.mjs / scratch_sect.json 共 9 个未跟踪调试文件。",
-            "rule": "收尾固定顺序：lint 0 error → build-shell → verify → git add snapshots/<DATE>.json data/<DATE>.json snapshots/index.json index.html（改过前一日则一并 add）→ commit 'wrap(<DATE>): …'（body 加 lint-ack）→ push origin main → git log --oneline -2 确认；commit 前删掉 scratch_*.mjs / scratch_*.json。"
-          },
-          {
-            "id": "F3",
-            "severity": "minor",
-            "category": "逻辑",
-            "symptom": "ytd ① s2 把 materials +14.00% 列入 'are ahead of it too'（it = technology +14.98%）：14.00 < 14.98，materials 只跑赢指数（+8.16%），没跑赢 technology；同档 c1 与 d 都只列 energy/health/staples 三个跑赢 technology 的板块。",
-            "evidence": "同档 HEAT.ytd：Tech +14.98、Materials +14.00；ytd c1 'energy +41.11%, health +16.79% and staples +16.53% are ahead of technology's +14.98%'；ytd d 同。",
-            "rule": "写 'X、Y、Z 跑赢 A' 前，把同档 HEAT 每个板块与该基准逐一比较，只把 >14.98 的 energy/health/staples 放进该句；materials 只能写 'ahead of the index'。定稿后把该句名单与同档 c1/d 的名单求差集，差集必须为空。"
-          },
-          {
-            "id": "F4",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "mtd ① n0 用 Yahoo 'markets/live/stock-market-today-monday-november-30…' 滚动页背书 'worst November since 2008'；11/30 复审 F2 已要求该断言改用 TheStreet 11/30（mtd）与 Motley Fool via Yahoo 11/30（today）静态稿，11/30 文件已照做，12/1 又退回 live 页。",
-            "evidence": "snapshots/2026-11-30.json mtd ① n0 = TheStreet pro.thestreet.com/market-commentary/…；snapshots/2026-12-01.json mtd ① n0 = finance.yahoo.com/markets/live/…；LESSONS 2026-11-30 第 2 条。",
-            "rule": "沿用 'worst/best … since <年份>' 时直接抄上一交易日已核过的静态源（mtd → TheStreet 11/30；today → Motley Fool via Yahoo 11/30），不要换回 live / markets-live 页；换源前先在该页 grep 年份字符串。"
-          },
-          {
-            "id": "F5",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "qtd ③ n4 一条 fact 同时写 10/30 与 11/30 两个结算日：'December Brent settled at $117.64 on 10/30 and January at $113.43; January expired on 11/30 at $95.66 and February settled at $90.44'，u 却是 CNBC 11/30 live 页；10/30 的 117.64/113.43 无法由该页背书。",
-            "evidence": "LESSONS 2026-11-19 F3 / 2026-11-24 F5：换月锚点须挂 10/30 当日结算稿；本链 5 条 news 无 10/30 的源。",
-            "rule": "一条 news 只写一个交易日的结算：10/30 的 117.64/113.43 单列一条并挂 10/30 结算稿，11/30 的 95.66/90.44 另列一条挂当日稿；跨日锚点不得合并进同一条 fact。"
-          },
-          {
-            "id": "F6",
-            "severity": "minor",
-            "category": "逻辑",
-            "symptom": "today ④ s3 'Microsoft … paced the Dow's decliners, with Apple -0.79% … and Oracle -1.10% to $109.23' 把 Oracle 放进道指下跌名单；ORCL 不是道指 30 成分。",
-            "evidence": "ORCL 属 S&P 500 / Nasdaq-100，不在 DJIA；同句只有 MSFT 与 AAPL 是道指成分。",
-            "rule": "写 'Dow's decliners/leaders' 后并列的每个名字先核 DJIA 成分表；非成分股移出该句或改写为 'with Apple … while Oracle fell 1.10%'。"
-          },
-          {
-            "id": "F7",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "today ① s3 写 'Bloom Energy led the index on SpaceX's Texas data-center power plan'，本链 12 条 news 无一提及 SpaceX/Texas；today c4 写 'Semafor said no direct talks have been held'，① n0 的 Semafor 句只写 Trump raised the idea，无 'no direct talks'。",
-            "evidence": "today ① news 全文 grep SpaceX = 0；n5 只写 'demand for data-center power and servers drew buyers'；n0 无 'no direct talks'。",
-            "rule": "step/c4 里的每个 '专名+动作/原因' 必须能在本链 news.fact 找到同义句：SpaceX 计划补一条含该句的链接，补不到就改成 n5 的 'data-center power demand'；'no direct talks' 同样补源或删。"
-          },
-          {
-            "id": "F8",
-            "severity": "minor",
-            "category": "schema",
-            "symptom": "跨档重复 fact：today ⑤ n5/n6 与 mtd ① n3/n4 是同一 URL 的近逐字句（S&P/Nasdaq 收于 7,404.20/24,800.05、距 10/6 纪录 5.30%/10.14%）；today ① n10 与 mtd ③ n4 的 Marvell guidance 句逐字相同、同一 Bloomberg URL。",
-            "evidence": "difflib 相似度 0.97（Nasdaq）/0.96（S&P）/0.86（Marvell），u 完全相同；LESSONS 2026-10-27 '同 URL + 同句的 fact 只留一处'。",
-            "rule": "定稿前跑跨档 fact 比对（同 u + 相似度 >0.85）：同一句只留在主场档。本日 S&P/Nasdaq 收盘与纪录距离留给 today ⑤，mtd ① 改成月内口径（期初距纪录 6.06%/10.54%）；Marvell guidance 只留 today ①。"
-          },
-          {
-            "id": "F9",
-            "severity": "minor",
-            "category": "取数",
-            "symptom": "昨日 FX 修订只改快照、没回写 data/2026-11-30.json：data 里五对的 closes.today 与 fx.pairs.series 末点仍是 1.4275/159.581/0.9185/6.6418/4.6612，而 11/30 快照 FX 序列已改为 1.42525/159.561/0.91464/6.664/4.675491，data/2026-12-01 的 prev 也用新值。",
-            "evidence": "data/2026-11-30.json fx.pairs.usdcad.series[-1] = ['2026-11-30', 1.4275]；snapshots/2026-11-30.json FX usdcad 2026-11-30 = 1.42525；git status 未修改 data/2026-11-30.json。",
-            "rule": "FX 定稿修订必须三处同步：snapshots/<prev>.json 的 FX series、data/<prev>.json 的 fx.pairs.series 与 closes.<pair>.today；改后断言 data/<prev>.fx 末点 == snapshot FX 同点 == data/<DATE>.closes.prev。"
-          },
-          {
-            "id": "F10",
-            "severity": "minor",
-            "category": "数字",
-            "symptom": "today ② n4 写 2Y 'closed at 4.851%, up 0.116 from the previous close'（11.6bp），同链 s2/kpi/HEAT 写 +11bp；且当日收益率用 CNBC-Tradeweb，期初 4.74/4.93/5.31 来自 Treasury par，foot 只注明今日源、未说明基期口径。",
-            "evidence": "n4 fact 'up 0.116'；mtd 期初 2Y 4.74（Treasury par，11/30 快照）；4.851−4.74=11.1bp，4.851−4.735=11.6bp。",
-            "rule": "同一期限的当日 bp 全文件只留一个值：用 Treasury 期初为基期就写 +11bp，并在 n4 的 fact 里同样写 '+0.111' 或删除 'up 0.116'；foot 注明 'prior-day base = Treasury par 11/30, today = CNBC-Tradeweb close'。"
-          },
-          {
-            "id": "F11",
-            "severity": "minor",
-            "category": "schema",
-            "symptom": "mtd tbl 的 Brent 行（$90.44→$94.79, +4.81%）在 mtd 三条链的 steps 里 0 次出现；Gold 行（−1.03%）只被 ② s5 以 YTD 口径提及（3,600.40 / −17.06%），月内变动无人解释。",
-            "evidence": "mtd ① 讲 November，② 讲 rates/gold-YTD，③ 讲 gates；grep mtd chains 'Brent'/'4.81' = 0。",
-            "rule": "tbl 每行至少被同档一条链的 step 覆盖：mtd ② 或 ③ 补一句 'Brent's February contract settled +4.81% at $94.79 and gold −1.03% at $3,600.40 on the first session'，并挂当日结算 fact。"
-          },
-          {
-            "id": "F12",
-            "severity": "minor",
-            "category": "引用",
-            "symptom": "mtd ③ s5 'to fund AI spending' 不在 n5（n5 只写 Amazon 拟发 130 亿美元三年期可转债，无用途）；ytd ① s3 的 'Russell 2000 +11.45%' 在 ytd ① news 无对应 fact，data 也没有 Russell 序列。",
-            "evidence": "n5 fact 无 'AI'；ytd ① 8 条 news 无 'Russell'；data/2026-12-01.json symbols 不含 rut。",
-            "rule": "步骤里每个修饰语/指数数字都要有本链 fact：Amazon 的用途补一句含 'AI spending' 的 Bloomberg 原句，补不到就删；Russell 补一条 ^RUT 的 Yahoo close fact（2,766.06，+11.45% YTD）或从 step 删除。"
-          },
-          {
-            "id": "F13",
-            "severity": "minor",
-            "category": "schema",
-            "symptom": "lint 对 2026-12-01 报 15 个 WARN（全部是换月导致的 mtdBase 前移），writer 未 commit，因而没有 agent.md 要求的 commit body lint-ack；按 §7 必查项 0 每条无 ack 的 WARN 都要记 finding。",
-            "evidence": "node scripts/lint.mjs 2026-12-01 → 0 error, 15 warning（spx/dji/ixic/tnx/wti/brent/gold/btc/dxy/vix 与五对 FX 的 mtdBase 变更）；git log 无 12/1 commit。",
-            "rule": "commit body 加 'lint-ack:' 段逐条注明：15 个 WARN 均为 11/30→12/1 换月使 mtdBase 从 10/30 前移到 11/30，foot 已写各品种 MTD base；若 fixer 改基线，重跑 lint 归零后再 commit。"
-          }
-        ]
-      },
-      {
-        "round": 2,
-        "verdict": "PASS",
-        "findings": [],
-        "note": "fixer 2026-12-01 19:xx ET: 13/13 findings 修复（F1 mtd 期初改 11/30 收盘；F2 commit+push；F3 materials 名单；F4 TheStreet 静态源；F5 结算日拆条；F6 Oracle 非道指；F7 补 CNBC Bloom Energy 条并删 no direct talks；F8 跨档去重；F9 data/11-30 FX 回写；F10 2Y/30Y 单一 bp 口径 + foot 基期；F11 mtd 覆盖 Brent/Gold 行；F12 Amazon 用途句 + Russell fact；F13 commit body lint-ack）。lint 0 error / 15 换月 WARN，build-shell + verify + http 预览通过。"
-      }
-    ],
-    "resolved": true
-  },
+    {
+      "date": "2026-12-01",
+      "reviewedAt": "2026-12-01T18:40:00-05:00",
+      "reviewedCommit": null,
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "逻辑",
+              "symptom": "mtd ① s2/s3 与 ② s0/s4/s5 把 12/1 收盘当成 12 月期初：'The index begins December 5.30% below its 10/6 record'（11/30 收盘 7,344.73 对 7,818.93 应为 6.06%）、'The VIX begins the month at 19.26, down from 21.96'（19.26 是 12/1 收盘）、'The 2Y begins December at 4.85%'（期初 4.74%）、'The dollar index starts the month at 104.75'（期初 104.436）、'Gold begins December at $3,600.40'（同档 tbl 期初 $3,637.70）。",
+              "evidence": "同档 mtd tbl 期初列为 7,344.73 / 4.93% / $3,637.70；11/30 快照 today 收盘 VIX 21.96、DXY 104.436、2Y 4.74%、Gold 3,637.70；5.30%/10.14%/19.26/4.85/104.75/3,600.40 全是 12/1 的收盘值（data/2026-12-01 computed 与 HEAT 一致）。",
+              "rule": "窗口档写 'begins/starts the month at X' 时 X 必须取上月最后交易日收盘（本次 S&P 7,344.73、2Y 4.74%、DXY 104.436、Gold 3,637.70、VIX 21.96），并与同档 tbl 期初列逐项核对；要写 12/1 的值就改成 'one session into December, X is …'。"
+            },
+            {
+              "id": "F2",
+              "severity": "major",
+              "category": "渲染",
+              "symptom": "12/1 快照与 data 未 commit/push：snapshots/2026-12-01.json、data/2026-12-01.json 为 untracked，index.html / snapshots/index.json / snapshots/2026-11-30.json 仅工作区修改；origin/main 最新仍是 dbaf5ef（11/30），线上仍展示 11/30。writer 自述'尚未 commit/push'。",
+              "evidence": "git status --short：?? snapshots/2026-12-01.json、?? data/2026-12-01.json、M index.html、M snapshots/index.json、M snapshots/2026-11-30.json；git log --oneline -3 → HEAD=dbaf5ef fix(2026-11-30)…；仓库根另有 scratch_*.mjs / scratch_sect.json 共 9 个未跟踪调试文件。",
+              "rule": "收尾固定顺序：lint 0 error → build-shell → verify → git add snapshots/<DATE>.json data/<DATE>.json snapshots/index.json index.html（改过前一日则一并 add）→ commit 'wrap(<DATE>): …'（body 加 lint-ack）→ push origin main → git log --oneline -2 确认；commit 前删掉 scratch_*.mjs / scratch_*.json。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "ytd ① s2 把 materials +14.00% 列入 'are ahead of it too'（it = technology +14.98%）：14.00 < 14.98，materials 只跑赢指数（+8.16%），没跑赢 technology；同档 c1 与 d 都只列 energy/health/staples 三个跑赢 technology 的板块。",
+              "evidence": "同档 HEAT.ytd：Tech +14.98、Materials +14.00；ytd c1 'energy +41.11%, health +16.79% and staples +16.53% are ahead of technology's +14.98%'；ytd d 同。",
+              "rule": "写 'X、Y、Z 跑赢 A' 前，把同档 HEAT 每个板块与该基准逐一比较，只把 >14.98 的 energy/health/staples 放进该句；materials 只能写 'ahead of the index'。定稿后把该句名单与同档 c1/d 的名单求差集，差集必须为空。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "mtd ① n0 用 Yahoo 'markets/live/stock-market-today-monday-november-30…' 滚动页背书 'worst November since 2008'；11/30 复审 F2 已要求该断言改用 TheStreet 11/30（mtd）与 Motley Fool via Yahoo 11/30（today）静态稿，11/30 文件已照做，12/1 又退回 live 页。",
+              "evidence": "snapshots/2026-11-30.json mtd ① n0 = TheStreet pro.thestreet.com/market-commentary/…；snapshots/2026-12-01.json mtd ① n0 = finance.yahoo.com/markets/live/…；LESSONS 2026-11-30 第 2 条。",
+              "rule": "沿用 'worst/best … since <年份>' 时直接抄上一交易日已核过的静态源（mtd → TheStreet 11/30；today → Motley Fool via Yahoo 11/30），不要换回 live / markets-live 页；换源前先在该页 grep 年份字符串。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "qtd ③ n4 一条 fact 同时写 10/30 与 11/30 两个结算日：'December Brent settled at $117.64 on 10/30 and January at $113.43; January expired on 11/30 at $95.66 and February settled at $90.44'，u 却是 CNBC 11/30 live 页；10/30 的 117.64/113.43 无法由该页背书。",
+              "evidence": "LESSONS 2026-11-19 F3 / 2026-11-24 F5：换月锚点须挂 10/30 当日结算稿；本链 5 条 news 无 10/30 的源。",
+              "rule": "一条 news 只写一个交易日的结算：10/30 的 117.64/113.43 单列一条并挂 10/30 结算稿，11/30 的 95.66/90.44 另列一条挂当日稿；跨日锚点不得合并进同一条 fact。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today ④ s3 'Microsoft … paced the Dow's decliners, with Apple -0.79% … and Oracle -1.10% to $109.23' 把 Oracle 放进道指下跌名单；ORCL 不是道指 30 成分。",
+              "evidence": "ORCL 属 S&P 500 / Nasdaq-100，不在 DJIA；同句只有 MSFT 与 AAPL 是道指成分。",
+              "rule": "写 'Dow's decliners/leaders' 后并列的每个名字先核 DJIA 成分表；非成分股移出该句或改写为 'with Apple … while Oracle fell 1.10%'。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① s3 写 'Bloom Energy led the index on SpaceX's Texas data-center power plan'，本链 12 条 news 无一提及 SpaceX/Texas；today c4 写 'Semafor said no direct talks have been held'，① n0 的 Semafor 句只写 Trump raised the idea，无 'no direct talks'。",
+              "evidence": "today ① news 全文 grep SpaceX = 0；n5 只写 'demand for data-center power and servers drew buyers'；n0 无 'no direct talks'。",
+              "rule": "step/c4 里的每个 '专名+动作/原因' 必须能在本链 news.fact 找到同义句：SpaceX 计划补一条含该句的链接，补不到就改成 n5 的 'data-center power demand'；'no direct talks' 同样补源或删。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "跨档重复 fact：today ⑤ n5/n6 与 mtd ① n3/n4 是同一 URL 的近逐字句（S&P/Nasdaq 收于 7,404.20/24,800.05、距 10/6 纪录 5.30%/10.14%）；today ① n10 与 mtd ③ n4 的 Marvell guidance 句逐字相同、同一 Bloomberg URL。",
+              "evidence": "difflib 相似度 0.97（Nasdaq）/0.96（S&P）/0.86（Marvell），u 完全相同；LESSONS 2026-10-27 '同 URL + 同句的 fact 只留一处'。",
+              "rule": "定稿前跑跨档 fact 比对（同 u + 相似度 >0.85）：同一句只留在主场档。本日 S&P/Nasdaq 收盘与纪录距离留给 today ⑤，mtd ① 改成月内口径（期初距纪录 6.06%/10.54%）；Marvell guidance 只留 today ①。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "取数",
+              "symptom": "昨日 FX 修订只改快照、没回写 data/2026-11-30.json：data 里五对的 closes.today 与 fx.pairs.series 末点仍是 1.4275/159.581/0.9185/6.6418/4.6612，而 11/30 快照 FX 序列已改为 1.42525/159.561/0.91464/6.664/4.675491，data/2026-12-01 的 prev 也用新值。",
+              "evidence": "data/2026-11-30.json fx.pairs.usdcad.series[-1] = ['2026-11-30', 1.4275]；snapshots/2026-11-30.json FX usdcad 2026-11-30 = 1.42525；git status 未修改 data/2026-11-30.json。",
+              "rule": "FX 定稿修订必须三处同步：snapshots/<prev>.json 的 FX series、data/<prev>.json 的 fx.pairs.series 与 closes.<pair>.today；改后断言 data/<prev>.fx 末点 == snapshot FX 同点 == data/<DATE>.closes.prev。"
+            },
+            {
+              "id": "F10",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today ② n4 写 2Y 'closed at 4.851%, up 0.116 from the previous close'（11.6bp），同链 s2/kpi/HEAT 写 +11bp；且当日收益率用 CNBC-Tradeweb，期初 4.74/4.93/5.31 来自 Treasury par，foot 只注明今日源、未说明基期口径。",
+              "evidence": "n4 fact 'up 0.116'；mtd 期初 2Y 4.74（Treasury par，11/30 快照）；4.851−4.74=11.1bp，4.851−4.735=11.6bp。",
+              "rule": "同一期限的当日 bp 全文件只留一个值：用 Treasury 期初为基期就写 +11bp，并在 n4 的 fact 里同样写 '+0.111' 或删除 'up 0.116'；foot 注明 'prior-day base = Treasury par 11/30, today = CNBC-Tradeweb close'。"
+            },
+            {
+              "id": "F11",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "mtd tbl 的 Brent 行（$90.44→$94.79, +4.81%）在 mtd 三条链的 steps 里 0 次出现；Gold 行（−1.03%）只被 ② s5 以 YTD 口径提及（3,600.40 / −17.06%），月内变动无人解释。",
+              "evidence": "mtd ① 讲 November，② 讲 rates/gold-YTD，③ 讲 gates；grep mtd chains 'Brent'/'4.81' = 0。",
+              "rule": "tbl 每行至少被同档一条链的 step 覆盖：mtd ② 或 ③ 补一句 'Brent's February contract settled +4.81% at $94.79 and gold −1.03% at $3,600.40 on the first session'，并挂当日结算 fact。"
+            },
+            {
+              "id": "F12",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "mtd ③ s5 'to fund AI spending' 不在 n5（n5 只写 Amazon 拟发 130 亿美元三年期可转债，无用途）；ytd ① s3 的 'Russell 2000 +11.45%' 在 ytd ① news 无对应 fact，data 也没有 Russell 序列。",
+              "evidence": "n5 fact 无 'AI'；ytd ① 8 条 news 无 'Russell'；data/2026-12-01.json symbols 不含 rut。",
+              "rule": "步骤里每个修饰语/指数数字都要有本链 fact：Amazon 的用途补一句含 'AI spending' 的 Bloomberg 原句，补不到就删；Russell 补一条 ^RUT 的 Yahoo close fact（2,766.06，+11.45% YTD）或从 step 删除。"
+            },
+            {
+              "id": "F13",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "lint 对 2026-12-01 报 15 个 WARN（全部是换月导致的 mtdBase 前移），writer 未 commit，因而没有 agent.md 要求的 commit body lint-ack；按 §7 必查项 0 每条无 ack 的 WARN 都要记 finding。",
+              "evidence": "node scripts/lint.mjs 2026-12-01 → 0 error, 15 warning（spx/dji/ixic/tnx/wti/brent/gold/btc/dxy/vix 与五对 FX 的 mtdBase 变更）；git log 无 12/1 commit。",
+              "rule": "commit body 加 'lint-ack:' 段逐条注明：15 个 WARN 均为 11/30→12/1 换月使 mtdBase 从 10/30 前移到 11/30，foot 已写各品种 MTD base；若 fixer 改基线，重跑 lint 归零后再 commit。"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": [],
+          "note": "fixer 2026-12-01 19:xx ET: 13/13 findings 修复（F1 mtd 期初改 11/30 收盘；F2 commit+push；F3 materials 名单；F4 TheStreet 静态源；F5 结算日拆条；F6 Oracle 非道指；F7 补 CNBC Bloom Energy 条并删 no direct talks；F8 跨档去重；F9 data/11-30 FX 回写；F10 2Y/30Y 单一 bp 口径 + foot 基期；F11 mtd 覆盖 Brent/Gold 行；F12 Amazon 用途句 + Russell fact；F13 commit body lint-ack）。lint 0 error / 15 换月 WARN，build-shell + verify + http 预览通过。"
+        }
+      ],
+      "resolved": true
+    },
     {
       "date": "2026-12-02",
       "reviewedAt": "2026-12-02T18:51:58-05:00",
@@ -3517,9 +3516,14 @@
               "rule": "写「longest/best/worst since <年月>」必须挂页内含该年份的静态源；live/滚动页不能背书历史比较级，找不到静态源就改写为「seventh straight gain」并删掉比较级。"
             }
           ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
         }
       ],
-      "resolved": false
+      "resolved": true
     }
   ]
 }
