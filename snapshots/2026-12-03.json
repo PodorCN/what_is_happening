@@ -6,7 +6,7 @@
   "P": {
     "today": {
       "h": "The Encryption Warning Broke Crypto and Paid Cyber",
-      "d": "A government warning that AI has weakened the cryptography under the internet split the market: bitcoin fell 9.18% to a two-year low and its proxies were sold, cybersecurity stocks and gold surged, and the S&P 500 closed 0.06% higher after an 0.8% intraday loss.",
+      "d": "A government warning that AI has weakened the cryptography under the internet split the market: bitcoin fell 9.18% after touching a two-year low and its proxies were sold, cybersecurity stocks and gold surged, and the S&P 500 closed 0.06% higher after an 0.8% intraday loss.",
       "badges": [
         "S&P 7,406 +0.06%",
         "Dow 51,157 -0.20%",
@@ -937,7 +937,7 @@
         7405.98
       ],
       "c1": "<p>Q4 is still a tech drawdown. The S&P 500 is <b>3.21%</b> below its 9/30 base at 7,405.98, the Nasdaq 7.77% lower, while the Dow is 0.49% higher. Technology is <b>-14.64%</b> and communications -2.11%; the other nine sectors are up, led by staples +13.77%, utilities +13.21% and consumer discretionary +10.96%.</p><p>Rates have been relief: the 10-year is 20bp lower at 5.09% and the 30-year 21bp lower at 5.43%. Oil is mixed — Brent +4.01% at $92.94, WTI -3.94% at $84.36 — while gold is 10.58% lower and bitcoin 35.72% lower.</p>",
-      "c4": "<ul class='play'><li><b>Nine of 11 sectors are up; the index is not.</b> The tech weight is the whole story, and until tech stabilizes the S&P stays below its Q4 base.</li><li><b>The rate relief is real but modest.</b> 20bp at the 10-year and 21bp at the 30-year did not offset a 14.64% tech drawdown.</li><li><b>Brent is the quarter's only working hedge.</b> Gold -10.58% and bitcoin -35.72% failed; Brent +4.01% worked.</li><li><b>The quarter ends with the 12/9 FOMC.</b> A 25bp hike is fully priced; the risk is the guidance for 2027, not the December move.</li></ul>",
+      "c4": "<ul class='play'><li><b>Nine of 11 sectors are up; the index is not.</b> The tech weight is the whole story, and until tech stabilizes the S&P stays below its Q4 base.</li><li><b>The rate relief is real but modest.</b> 20bp at the 10-year and 21bp at the 30-year did not offset a 14.64% tech drawdown.</li><li><b>Brent is the quarter's only working commodity hedge.</b> Gold -10.58% and bitcoin -35.72% failed; Brent +4.01% worked.</li><li><b>The quarter ends with the 12/9 FOMC.</b> A 25bp hike is fully priced; the risk is the guidance for 2027, not the December move.</li></ul>",
       "chains": [
         {
           "t": "① Q4 Is a Tech Drawdown, and Nine of 11 Sectors Are Still Up",
@@ -1061,7 +1061,7 @@
           ]
         },
         {
-          "t": "③ Oil Was the Quarter's Only Working Hedge",
+          "t": "③ The Quarter's Only Working Commodity Was Brent",
           "d": "Q4 rewarded the barrel that carries a war premium and punished the assets that carry no yield: Brent +4.01%, WTI -3.94%, gold -10.58%, bitcoin -35.72%.",
           "steps": [
             "Gold is 10.58% lower at $3,743.80 on the December contract and bitcoin 35.72% lower at $53,704.",
@@ -1295,7 +1295,7 @@
         7405.98
       ],
       "c1": "<p>2026 is still positive: the S&P 500 is <b>+8.19%</b> at 7,405.98, the Dow +6.44% and the Nasdaq +6.59%. Energy (+40.53%) leads the year, followed by staples +18.05%, health +17.91%, technology +16.06% and materials +15.11%. Communications is the only sector down, <b>-7.72%</b>; consumer discretionary is barely positive at +1.14%.</p><p>The rate bill was paid at the front end: the 2-year is 141bp higher at 4.88% and the 10-year 91bp higher at 5.09%, while the 30-year is up 59bp. Gold is 13.76% lower at $3,743.80 and bitcoin 38.63% lower at $53,704.</p>",
-      "c4": "<ul class='play'><li><b>Energy is the year's engine.</b> +40.53% against communications -7.72% is a 48.25-point spread, wider than the 43.28 on 9/30.</li><li><b>AI is still a positive, just not the leader.</b> Technology +16.06% is double the S&P's +8.19%, but it has given up the top spot to energy and staples.</li><li><b>The front end is the year's bill.</b> 141bp at the 2-year against 59bp at the 30-year: the Fed's hikes, not term premium, did the damage.</li><li><b>Gold and bitcoin both failed as 2026 hedges.</b> -13.76% and -38.63%; the only hedge that paid was oil.</li></ul>",
+      "c4": "<ul class='play'><li><b>Energy is the year's engine.</b> +40.53% against communications -7.72% is a 48.25-point spread, wider than the 43.28 on 9/30.</li><li><b>AI is still a positive, just not the leader.</b> Technology +16.06% is double the S&P's +8.19%, but it has given up the top spot to energy and staples.</li><li><b>The front end is the year's bill.</b> 141bp at the 2-year against 59bp at the 30-year: the Fed's hikes, not term premium, did the damage.</li><li><b>Gold and bitcoin both failed as 2026 hedges.</b> -13.76% and -38.63%; the only commodity hedge that paid was oil.</li></ul>",
       "chains": [
         {
           "t": "① Energy Leads the Year, and the S&P Is +8.19%",
