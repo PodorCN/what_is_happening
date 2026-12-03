@@ -3524,6 +3524,116 @@
         }
       ],
       "resolved": true
+    },
+    {
+      "date": "2026-12-03",
+      "reviewedAt": "2026-12-03T18:47:23-05:00",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "数字",
+              "symptom": "12/9 加息概率写成 100% / fully priced：today c1、today c4 第3条、today ③ s3（'quarter-point hike ... at 100%, according to CME data cited by CFO Dive'）、mtd c4 第2条、mtd ② s2、mtd ③ s1、qtd c4 第4条。正确值：12/3 收盘 CNBC live 写 'more than 91% probability ... quarter percentage point'；所挂 CFO Dive 文章 Published Nov. 30，且正文为 25bp 95.9% + 50bp 4.1%（100% 只是『至少加一次』，不是 25bp）。",
+              "evidence": "CNBC 2026/12/02 live（Updated Thu, Dec 3 2026 4:34 PM EST）'more than 91% ... quarter percentage point'；CFO Dive .../odds-fed-hike-benchmark-rate-dec9-100-.../ 'Published Nov. 30, 2026' + 'The probability ... quarter point is 95.9%, and 4.1% for a half-point increase'；12/1 Reuters 'Traders have almost fully priced in a rate hike'。",
+              "rule": "每日写快照前用当日 CME/收盘稿重取 12/9 概率并按期限分开写（25bp ≈ 91%）；<99% 不得写 fully priced/100%；引用非当日文章必须标 as of 日期，且数字取正文不取标题。"
+            },
+            {
+              "id": "F2",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today ③ s1 'above the 54.5 consensus'：Dow Jones consensus 是 54.7，54.5 是 10 月实际值（ISM 原文 'up 1.3 points from October's 54.5%'）。",
+              "evidence": "CNBC 12/3 live 'ahead of the Dow Jones consensus for 54.7'；PRNewswire ISM release '54.5 percent recorded in October'。",
+              "rule": "consensus 与上月实际值分开取：在同一篇当日预览/收盘稿找 'consensus/expected' 数字（本次 54.7），上月值只放在 from 从句。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today c1 与 ① s4 写 HACK 'more than 7%'：收盘 141.38 vs 128.72 = +9.83%，同页其他网络安全股均用收盘两位小数（PANW +14.17% 等），HACK 被低估 2.8pp。",
+              "evidence": "Yahoo HACK 12/2 128.72 → 12/3 141.38；CNBC 12/3 live 'The Amplify Cybersecurity ETF (HACK) popped almost 10%'；n12 Quartz 是盘中 'more than 7%'。",
+              "rule": "ETF 当日涨幅用收盘现算保留两位（HACK +9.83%）；引用盘中值必须标 intraday 或替换为收盘值。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① n1 写 'Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle'（八家），但所挂 Guardian bitcoin-market-value 页全文 'Amazon' 0 次、'eight' 0 次；n2 的 Prince/RSA/Elliptic/'we have time' 引语也不在该页（各 0 次）。",
+              "evidence": "浏览器全文检索该 Guardian URL；同日报社另一篇 'No longer a drill' 稿才列出完整八家名单；n2 引语需另找含该句的页面。",
+              "rule": "名单/引语类 fact 挂真正含该句的页面：八家名单 → Guardian 12/3 'No longer a drill' 稿；Prince 的 RSA 引语另找原页，找不到就删。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "窗口档复述 today 单日事件：mtd ③ s2（Salesforce Q4 guide + 4.93%）、s3（Huang 12/3 作证）、mtd ② s2（ISM 55.8）均与 today ② s4 / ② s2 / ③ s1 同数字；mtd ③ n2/n3 与 today ② n10/n5 同 URL 近逐字（CRM 两条 sim 1.00）。",
+              "evidence": "mtd ③ n2 vs today ② n10（同 finance.yahoo.com/quote/CRM/history；sim 1.00）；mtd ③ n3 vs today ② n5（同 Yahoo live URL）；mtd ② s2 vs today ③ s1。",
+              "rule": "窗口档只写窗口级计数/对比；today 已展开的单日事件不在 mtd/qtd/ytd 复述数字，已发生项写 'already delivered' 并删掉当日涨跌幅。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ③ s4 'The 10-year is 16bp higher since 11/30' 与 mtd ② s0 'The 10-year has added 16bp to 5.091%' 同档两链同一数字；mtd ③ n4 与 ② n0 同 URL 近逐字（sim 0.82）。",
+              "evidence": "mtd ② n0/s0 vs mtd ③ n4/s4 同为 US10Y 5.091% +16bp from 4.93。",
+              "rule": "同一期限的收盘价与变动全档只留主场链（②）一次；③ 只写 equity 结论，不重复 bp。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ③ s2 称 Salesforce 是 'the month's first software verdict'；12/1 after close 的 Marvell/Okta/MongoDB 才是本月第一批 tech earnings（12/2 快照 mtd ③ s5 原文），Salesforce 12/2 after close 是第二批。",
+              "evidence": "snapshots/2026-12-02.json mtd chains[2] s5 'Marvell, Okta and MongoDB reported after the 12/1 close, the month's first batch of tech earnings'；today mtd ③ s2。",
+              "rule": "写 'first/only' 前把本窗口已发生的同类事件按日期列全，取真正最早的一批并点名；本次写 'Salesforce, the second software verdict after 12/1's Marvell/Okta/MongoDB'。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "news.time 与事件日不符：ytd ① n11 P/E fact 标 12/3，所挂 Reuters 文章路径为 /2026-12-01/；today ③ n4 CFO Dive 标 12/3，页面 Published Nov. 30（与 F1 同源）。",
+              "evidence": "Reuters URL /business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/；CFO Dive 'Published Nov. 30, 2026'。",
+              "rule": "news.time 落盘前打开页面看 Published/事件日；跨日引用写文章日或事件日（二选一，但必须真实），不得写抓取日。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "qtd c4 第4条 'The quarter ends with the 12/9 FOMC'：Q4 到 12/31，12/9 之后还有 12/10-12/31 的交易日（约 15 个），FOMC 只是下一个 gate。",
+              "evidence": "qtd labels 末点 12/3；Q4 日历到 12/31；同档 c4 自己写 'the risk is the guidance for 2027'。",
+              "rule": "'ends the quarter/month' 只留给窗口最后一个交易日；此前写 'the next gate' 或 'the last major macro event'。"
+            },
+            {
+              "id": "F10",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "d 引用本链 steps 没有的对象：today ② d 'Semis and cybersecurity rallied'（本链无 cyber step，cyber 在 ① s4）；today ⑤ d 'The Dow's streak ended on Salesforce and the megacaps'（本链 steps 无 CRM/大型科技下跌）。",
+              "evidence": "today ② steps s0-s5、today ⑤ steps s0-s4。",
+              "rule": "d 的每个对象必须在同链 steps 出现；跨链内容要么补 step/news 要么从 d 删。"
+            },
+            {
+              "id": "F11",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "qtd ③ n3/n4 把自算的 roll-adjusted 基期（89.36/87.82）和派生百分比（+4.01/-3.94）挂在 Reuters 油价稿上；该页只有 92.94/84.36，0 处 89.36/87.82/4.01/3.94。",
+              "evidence": "thestate.com Reuters 页全文检索；data 的 qtdBase/qtdBaseNote 才是这些数的出处。",
+              "rule": "自算的换月回补基期只留在 data/foot，不挂行情新闻 URL；news.u 只背书页内出现的数字（本次 92.94/84.36）。"
+            },
+            {
+              "id": "F12",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today c1 在 'The split ran through technology' 后并列 Microsoft、Meta、Apple、Amazon；按 GICS，Meta 属通信服务（XLC）、Amazon 属可选消费（XLY），不在 tech（XLK）。",
+              "evidence": "today c1；同档 chain ② s3 已用 'megacap platforms' 的正确措辞；LESSONS 2026-11-04 同类（AMZN 被算进 technology）。",
+              "rule": "写 'technology' 名单前核 GICS：MSFT/AAPL 属 XLK，META 属 XLC，AMZN 属 XLY；跨板块就写 'megacap platforms' 或分开点名板块。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
