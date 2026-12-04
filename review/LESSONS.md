@@ -259,6 +259,14 @@
 | 2026-12-02 | 引用 | today ③ n0 写「after trading as high as 5.09%」并挂 CNBC treasury 页；该页全文 0 次「5.09」，5.091 高点只在 n1 的 Investing.com fact | 一条 fact 只能写 u 页面内能检索到的句子：把 5.09 拆到 Investing.com 的 fact，或删掉该分句 |
 | 2026-12-02 | 逻辑 | today ③ d 写「the front end took the selling」，但三点变动是 2Y +2bp、10Y +2bp、30Y +1bp，2s10s 持平 21bp，属平行上移 | 写「front end took the selling」前比较三点变动：差值 ≤1bp 且 2s10s 不变时写「a parallel 2bp rise」；只有 2Y 明显大于长端才归因前端 |
 | 2026-12-02 | 引用 | today ⑤ s5 的「longest winning streak since May 2025」只挂 WSJ live coverage（401、滚动页），没有可打开的日终/静态源背书该历史比较级 | 写「longest/best/worst since <年月>」必须挂页内含该年份的可打开静态/日终稿；live/滚动页不能背书历史比较级，找不到就删掉比较级（本次改挂含该句的静态收盘稿 MLQ.ai，转引 CNBC） |
+| 2026-12-03 | 数字 | 12/9 加息概率在 7 处写成 100% / fully priced；当日 CNBC 收盘为「more than 91% ... quarter percentage point」，所引 CFO Dive 是 11/30 旧文且正文 25bp 仅 95.9%（100% 只是「至少加一次」） | 每日写快照前用当日 CME/收盘稿重取 12/9 概率并按期限分开写（25bp ≈ 91%）；<99% 不得写 fully priced/100%；引用非当日文章必须标 as of 日期，且数字取正文不取标题 |
+| 2026-12-03 | 数字 | today ③ s1 写 ISM「above the 54.5 consensus」；Dow Jones 共识是 54.7，54.5 是 10 月实际值（ISM 原文「up 1.3 points from October's 54.5%」） | consensus 与上月实际值分开取：在同一篇当日预览/收盘稿找「consensus/expected」数字（本次 54.7），上月值只放在 from 从句 |
+| 2026-12-03 | 数字 | today c1 与 ① s4 写 HACK「more than 7%」；收盘 128.72→141.38 = +9.83%，同页其他网络安全股均用收盘两位小数，HACK 被低估 2.8pp | ETF 当日涨幅用收盘现算保留两位（HACK +9.83%）；引用盘中值必须标 intraday 或替换为收盘值 |
+| 2026-12-03 | 引用 | today ① n1 的八家名单（含 Amazon）与 n2 的 Prince/RSA/Elliptic 引语都不在所挂 Guardian bitcoin-market-value 页内（全文 Amazon 0 次、Prince 0 次）；八家名单在同日另一篇「No longer a drill」稿 | 名单/引语类 fact 挂真正含该句的页面：八家名单 → Guardian 12/3「No longer a drill」稿；Prince 的 RSA 引语另找原页，找不到就删 |
+| 2026-12-03 | 引用 | ytd ① n11 的 P/E fact 标 12/3，所挂 Reuters 文章路径为 /2026-12-01/；today ③ n4 的 CFO Dive 标 12/3，页面 Published Nov. 30 | news.time 落盘前打开页面看 Published/事件日；跨日引用写文章日或事件日（二选一，但必须真实），不得写抓取日 |
+| 2026-12-03 | 逻辑 | qtd c4 写「The quarter ends with the 12/9 FOMC」；Q4 到 12/31，12/9 之后还有约 15 个交易日，FOMC 只是下一个 gate | 「ends the quarter/month」只留给窗口最后一个交易日；此前写「the next gate」或「the last major macro event」 |
+| 2026-12-03 | 引用 | qtd ③ n3/n4 把自算的 roll-adjusted 基期 89.36/87.82 和派生百分比（+4.01/-3.94）挂在 Reuters 油价稿上；该页只有 92.94/84.36，0 处 89.36/87.82/4.01/3.94 | 自算的换月回补基期只留在 data/foot，不挂行情新闻 URL；news.u 只背书页内出现的数字（本次 92.94/84.36） |
+| 2026-12-03 | 逻辑 | today c1 在「The split ran through technology」后并列 Microsoft、Meta、Apple、Amazon；按 GICS，Meta 属通信服务（XLC）、Amazon 属可选消费（XLY），不在 tech（XLK） | 写「technology」名单前核 GICS：MSFT/AAPL 属 XLK，META 属 XLC，AMZN 属 XLY；跨板块就写「megacap platforms」或分开点名板块 |
 
 ## 链结构（主链 / 辅链）
 
@@ -313,7 +321,10 @@
 | 2026-12-01 | 引用 | mtd ① n0 的「worst November since 2008」又挂回 Yahoo markets/live 滚动页；11/30 已按 review 要求改用 TheStreet 静态稿，本日回退（LESSONS 2026-11-30 第 2 条同型复发） | 沿用「worst/best … since <年份>」时直接抄上一交易日已核过的静态源，不换回 live/markets-live 页；换源前先在该页 grep 年份字符串（本次抄 11/30 的 TheStreet pro.thestreet.com 稿） |
 | 2026-12-01 | 引用 | qtd ③ n4 一条 fact 同时写 10/30 与 11/30 两个结算日，u 却是 11/30 CNBC live 页，10/30 的 117.64/113.43 无页内背书（11/19 F3 / 11/24 F5 同型复发） | 一条 news 只写一个交易日的结算：跨日锚点拆成两条、各挂当日结算稿（10/30 → CNBC/Reuters 10/30 稿，11/30 → Reuters/CNA 11/30 稿），不得合并进同一条 fact |
 | 2026-12-02 | 逻辑 | Dow 的「seventh straight gain」在主链 ① d、① s3 与辅链 ⑤ s5 各写一次，⑤ 的唯一增量是「longest winning streak since May 2025」，前半句是复述 | 主链已给的 streak 计数不在辅链复述；辅链只写增量（longest since May 2025），删掉「That seventh Dow gain is」这类重复句 |
-
+| 2026-12-03 | 逻辑 | 窗口档复述 today 单日事件：mtd ③ s2（Salesforce Q4 guide + 4.93%）、s3（Huang 12/3 作证）、mtd ② s2（ISM 55.8）均与 today ② s4 / ② s2 / ③ s1 同数字；mtd ③ n2/n3 与 today ② n10/n5 同 URL 近逐字（CRM 两条 sim 1.00） | 窗口档只写窗口级计数/对比；today 已展开的单日事件不在 mtd/qtd/ytd 复述数字，已发生项写「already delivered」并删掉当日涨跌幅 |
+| 2026-12-03 | 逻辑 | mtd ③ s4「The 10-year is 16bp higher since 11/30」与 mtd ② s0「added 16bp to 5.091%」同档两链同一数字；mtd ③ n4 与 ② n0 同 URL 近逐字（sim 0.82） | 同一期限的收盘价与变动全档只留主场链（②）一次；③ 只写 equity 结论，不重复 bp |
+| 2026-12-03 | 逻辑 | mtd ③ s2 称 Salesforce 为「the month's first software verdict」；12/1 after close 的 Marvell/Okta/MongoDB 才是本月第一批 tech earnings，Salesforce 12/2 after close 是第二批 | 写「first/only」前把本窗口已发生的同类事件按日期列全，取真正最早的一批并点名；本次删掉「first」并改成已交付的定性句，注明 Salesforce 在 12/1 Marvell/Okta/MongoDB 之后 |
+| 2026-12-03 | 逻辑 | d 引用本链 steps 没有的对象：today ② d「Semis and cybersecurity rallied」（本链无 cyber step，cyber 在 ① s4）；today ⑤ d「The Dow's streak ended on Salesforce and the megacaps」（本链 steps 无 CRM/大型科技下跌） | d 的每个对象必须在同链 steps 出现；跨链内容要么补 step/news 要么从 d 删 |
 
 ## 交付与上线
 

@@ -3631,9 +3631,14 @@
               "rule": "写 'technology' 名单前核 GICS：MSFT/AAPL 属 XLK，META 属 XLC，AMZN 属 XLY；跨板块就写 'megacap platforms' 或分开点名板块。"
             }
           ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
         }
       ],
-      "resolved": false
+      "resolved": true
     }
   ]
 }

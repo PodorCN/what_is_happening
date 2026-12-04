@@ -122,8 +122,8 @@
         7401.26,
         7405.98
       ],
-      "c1": "<p>The U.S. government warned that AI-discovered flaws threaten the cryptography underpinning the internet, and the warning turned into a crypto rout. Bitcoin fell <b>9.18%</b> to $53,704 after touching $50,910, its lowest since August 2024; Strategy lost <b>15.49%</b>, Coinbase 9.92% and the iShares Bitcoin Trust 12.01%. The same warning was a sales pitch for security: Palo Alto Networks rose <b>14.17%</b>, CrowdStrike 13.53%, Cloudflare 13.23% and the Amplify Cybersecurity ETF more than 7%.</p><p>The split ran through technology. The PHLX Semiconductor Index rose <b>3.90%</b> to 10,002.29 as AMD gained 7.14% and Micron 5.78% on a Goldman Sachs upgrade, while Microsoft fell 1.98%, Meta 2.91%, Apple 1.17% and Amazon 1.41%. Nvidia ended 0.76% lower at $150.57 after CEO Jensen Huang told senators he believed chips had been smuggled into China. The Nasdaq rose <b>0.34%</b> to 24,773.02, the S&P 500 added <b>0.06%</b> to 7,405.98 after an 0.8% intraday loss, and the Dow fell 0.20% to 51,156.87, ending a seven-session streak.</p><p>Rates barely moved: the 10-year closed at <b>5.09%</b>, up 1bp, after ISM services beat at 55.8, and a 25bp hike on 12/9 is fully priced. Oil gave back its Hormuz bid — WTI settled 3.02% lower at $84.36 and Brent 2.51% lower at $92.94 on a fourth straight U.S. inventory build — while gold settled <b>2.52%</b> higher at $3,743.80.</p>",
-      "c4": "<ul class='play'><li><b>The encryption shock is a rotation, not a risk-off event.</b> Cyber and chips rallied while crypto and platforms fell; the VIX at 18.46 says the market priced a sector story, not a systemic one.</li><li><b>Own the security upgrade cycle, not the headline.</b> Palo Alto, CrowdStrike and Cloudflare all gained more than 13%; the spending is multi-year and the warning came from the government itself.</li><li><b>Respect 5.10% on the 10-year.</b> Yields held above 5% for a third session and a 12/9 hike is fully priced; Friday's payrolls (consensus +86,000) are the next test.</li><li><b>Oil's war premium is now a trading range.</b> Brent at $92.94 sits between the 12/1 low near $91.60 and the 12/2 high of $96.55 while inventories build.</li></ul>",
+      "c1": "<p>The U.S. government warned that AI-discovered flaws threaten the cryptography underpinning the internet, and the warning turned into a crypto rout. Bitcoin fell <b>9.18%</b> to $53,704 after touching $50,910, its lowest since August 2024; Strategy lost <b>15.49%</b>, Coinbase 9.92% and the iShares Bitcoin Trust 12.01%. The same warning was a sales pitch for security: Palo Alto Networks rose <b>14.17%</b>, CrowdStrike 13.53%, Cloudflare 13.23% and the Amplify Cybersecurity ETF <b>9.83%</b>.</p><p>The split ran through the megacaps. The PHLX Semiconductor Index rose <b>3.90%</b> to 10,002.29 as AMD gained 7.14% and Micron 5.78% on a Goldman Sachs upgrade, while Microsoft fell 1.98%, Meta 2.91%, Apple 1.17% and Amazon 1.41%. Nvidia ended 0.76% lower at $150.57 after CEO Jensen Huang told senators he believed chips had been smuggled into China. The Nasdaq rose <b>0.34%</b> to 24,773.02, the S&P 500 added <b>0.06%</b> to 7,405.98 after an 0.8% intraday loss, and the Dow fell 0.20% to 51,156.87, ending a seven-session streak.</p><p>Rates barely moved: the 10-year closed at <b>5.09%</b>, up 1bp, after ISM services beat at 55.8, and traders price a 25bp hike on 12/9 at more than 91%. Oil gave back its Hormuz bid — WTI settled 3.02% lower at $84.36 and Brent 2.51% lower at $92.94 on a fourth straight U.S. inventory build — while gold settled <b>2.52%</b> higher at $3,743.80.</p>",
+      "c4": "<ul class='play'><li><b>The encryption shock is a rotation, not a risk-off event.</b> Cyber and chips rallied while crypto and platforms fell; the VIX at 18.46 says the market priced a sector story, not a systemic one.</li><li><b>Own the security upgrade cycle, not the headline.</b> Palo Alto, CrowdStrike and Cloudflare all gained more than 13%; the spending is multi-year and the warning came from the government itself.</li><li><b>Respect 5.10% on the 10-year.</b> Yields held above 5% for a third session and a 12/9 quarter-point hike is priced at more than 91%; Friday's payrolls (consensus +86,000) are the next test.</li><li><b>Oil's war premium is now a trading range.</b> Brent at $92.94 sits between the 12/1 low near $91.60 and the 12/2 high of $96.55 while inventories build.</li></ul>",
       "chains": [
         {
           "t": "① The Encryption Warning Broke Crypto and Paid Cyber",
@@ -134,7 +134,7 @@
             "Eight tech companies — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle — backed the warning on 12/3 and urged a faster shift to post-quantum cryptography.",
             "Bitcoin fell 9.18% to $53,704 after touching $50,910, its lowest since August 2024; more than $2 billion of leveraged positions were liquidated, most of them longs.",
             "Crypto proxies led the declines: Strategy fell 15.49% to $70.96, Coinbase 9.92% to $97.38 and the iShares Bitcoin Trust 12.01% to $29.67.",
-            "Security was the hedge: Palo Alto Networks rose 14.17% to $461.91, CrowdStrike 13.53% to $271.62, Cloudflare 13.23% to $373.65 and the Amplify Cybersecurity ETF more than 7%.",
+            "Security was the hedge: Palo Alto Networks rose 14.17% to $461.91, CrowdStrike 13.53% to $271.62, Cloudflare 13.23% to $373.65 and the Amplify Cybersecurity ETF 9.83% to $141.38.",
             "Gold settled 2.52% higher at $3,743.80, its highest settlement since 11/17, as the crypto selling pushed money into hard assets."
           ],
           "news": [
@@ -148,13 +148,7 @@
               "time": "12/3",
               "fact": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed the government's guidance and urged organizations to accelerate the transition to post-quantum cryptography.",
               "src": "The Guardian",
-              "u": "https://www.theguardian.com/technology/2026/dec/03/bitcoin-market-value-drops-lowest-level-two-years-encryption-warnings"
-            },
-            {
-              "time": "12/3",
-              "fact": "Cloudflare CEO Matthew Prince said users should assume \"anything that uses RSA or Elliptic Curve cryptography\" is affected, then added that researchers had been responsible and \"we have time.\"",
-              "src": "The Guardian",
-              "u": "https://www.theguardian.com/technology/2026/dec/03/bitcoin-market-value-drops-lowest-level-two-years-encryption-warnings"
+              "u": "https://www.theguardian.com/technology/2026/dec/03/microsoft-google-apple-anthropic-open-ai-joint-statement-urge-to-switch-to-advanced-encryption"
             },
             {
               "time": "12/3",
@@ -212,9 +206,9 @@
             },
             {
               "time": "12/3",
-              "fact": "The Amplify Cybersecurity ETF (HACK) gained more than 7%.",
-              "src": "Quartz",
-              "u": "https://qz.com/stocks-decline-nvidia-ai-encryption-concerns-120326"
+              "fact": "The Amplify Cybersecurity ETF (HACK) closed at $141.38, up 9.83% from $128.72.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/HACK/history"
             },
             {
               "time": "12/3",
@@ -226,7 +220,7 @@
         },
         {
           "t": "② Chips Rallied, Platforms Paid",
-          "d": "Semis and cybersecurity rallied while the largest platforms and software were sold, a split that left the Nasdaq 0.34% higher even as the S&P 500 barely moved.",
+          "d": "Semis rallied while the largest platforms and software were sold, a split that left the Nasdaq 0.34% higher even as the S&P 500 barely moved.",
           "steps": [
             "The PHLX Semiconductor Index rose 3.90% to 10,002.29, back above 10,000.",
             "AMD gained 7.14% to $490.43 and Micron 5.78% to $761.10 after Goldman Sachs upgraded the memory maker to buy.",
@@ -318,12 +312,12 @@
         },
         {
           "t": "③ The 5% Floor Holds",
-          "d": "A strong services print kept the 10-year above 5% for a third session with a 12/9 hike fully priced, but the long end did not join and the curve barely moved.",
+          "d": "A strong services print kept the 10-year above 5% for a third session with a 12/9 quarter-point hike priced at more than 91%, but the long end did not join and the curve barely moved.",
           "steps": [
             "The 10-year Treasury yield closed at 5.091%, up 1bp, and the 2-year at 4.879%, up 1bp; the 30-year held at 5.426%.",
-            "ISM services rose to 55.8 in November from 54.5, above the 54.5 consensus; new orders jumped to 61.9.",
+            "ISM services rose to 55.8 in November from 54.5, above the 54.7 consensus; new orders jumped to 61.9.",
             "The prices-paid index fell to 68.5 from 73.0, below 70 for the first time in five months, but employment fell to 48.9 from 51.4.",
-            "Futures price a quarter-point hike at the 12/9 FOMC at 100%, according to CME data cited by CFO Dive.",
+            "Fed funds futures price a quarter-point hike at the 12/9 FOMC at more than 91%, according to CNBC.",
             "2s10s held at 21bp and 2s30s flattened 1bp to 55bp; the long end did not add to the move.",
             "Friday's November payrolls are consensus +86,000 with unemployment at 4.1%, the last major data before the FOMC."
           ],
@@ -354,9 +348,9 @@
             },
             {
               "time": "12/3",
-              "fact": "The odds are 100% that the Federal Reserve will hike the benchmark interest rate on Dec. 9, according to prices of futures contracts.",
-              "src": "CFO Dive",
-              "u": "https://www.cfodive.com/news/odds-fed-hike-benchmark-rate-dec9-100-futures-traders-inflation/875916/"
+              "fact": "Fed funds futures trading suggests a more than 91% probability that policymakers will lift rates by a quarter percentage point on 12/9.",
+              "src": "CNBC",
+              "u": "https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html"
             },
             {
               "time": "12/4",
@@ -430,7 +424,7 @@
         },
         {
           "t": "⑤ The Dow's Streak Ended, the Tape Held",
-          "d": "The Dow's streak ended on Salesforce and the megacaps, but an 0.8% intraday loss that became a gain, a 0.15% gain in the equal-weight index and an 18.5 VIX say the selling was rotated, not broad.",
+          "d": "The Dow's streak ended, but an 0.8% intraday loss that became a gain, a 0.15% gain in the equal-weight index and an 18.5 VIX say the selling was rotated, not broad.",
           "steps": [
             "The Dow fell 100.45 points, or 0.20%, to 51,156.87, ending a seven-session winning streak.",
             "The S&P 500 fell as much as 0.8% before closing higher, its best intraday rebound since April, according to Dow Jones Market Data.",
@@ -584,7 +578,7 @@
         7405.98
       ],
       "c1": "<p>December has produced three different leaders in three sessions and the same result: the S&P 500 is <b>0.83%</b> higher at 7,405.98, the Dow 0.66% and the Nasdaq 1.20%. Technology (+3.24%) and industrials (+3.20%) lead the month, with utilities +2.50% and energy +0.98%; communications (-0.58%), financials (-0.48%) and health care (-0.43%) are the only sectors lower.</p><p>The rate move has not been the driver: the 10-year is up <b>16bp</b> to 5.09% and the 2-year 14bp to 4.88%, while Brent is 2.76% higher at $92.94 and gold 2.92% higher at $3,743.80.</p>",
-      "c4": "<ul class='play'><li><b>The month is a rotation, not a trend.</b> AI led 12/1, defensives 12/2, cyber and chips 12/3; index-level exposure has lagged stock selection.</li><li><b>Watch Friday's payrolls.</b> Consensus is +86,000 with 4.1% unemployment; a hot print would validate the fully priced 12/9 hike and pressure the long end.</li><li><b>Eight of 11 sectors are higher.</b> The laggards are communications, financials and health care — the month's funding source.</li><li><b>Keep the oil hedge.</b> Brent +2.76% MTD while WTI is +2.38%; the Brent premium is doing the work.</li></ul>",
+      "c4": "<ul class='play'><li><b>The month is a rotation, not a trend.</b> AI led 12/1, defensives 12/2, cyber and chips 12/3; index-level exposure has lagged stock selection.</li><li><b>Watch Friday's payrolls.</b> Consensus is +86,000 with 4.1% unemployment; a hot print would validate the 12/9 hike the market puts at more than 91% and pressure the long end.</li><li><b>Eight of 11 sectors are higher.</b> The laggards are communications, financials and health care — the month's funding source.</li><li><b>Keep the oil hedge.</b> Brent +2.76% MTD while WTI is +2.38%; the Brent premium is doing the work.</li></ul>",
       "chains": [
         {
           "t": "① December Is +0.83% and Rotating Three Ways",
@@ -672,7 +666,7 @@
           "steps": [
             "The 10-year has added 16bp to 5.091% and the 2-year 14bp to 4.879%; the 30-year is 12bp higher at 5.426%.",
             "2s10s steepened 2bp to 21bp while 2s30s flattened 2bp to 55bp.",
-            "A quarter-point hike on 12/9 is fully priced, and the ISM services print at 55.8 reinforced it.",
+            "A quarter-point hike on 12/9 is priced at more than 91%, and December's data has reinforced rather than challenged it.",
             "The dollar index is 0.59% higher at 105.05, its highest since early 2025.",
             "Brent is 2.76% higher at $92.94 and gold 2.92% higher at $3,743.80, so the month's rate rise has not hurt commodities."
           ],
@@ -697,9 +691,9 @@
             },
             {
               "time": "12/3",
-              "fact": "A quarter-point hike on 12/9 is fully priced, according to CME data.",
-              "src": "CFO Dive",
-              "u": "https://www.cfodive.com/news/odds-fed-hike-benchmark-rate-dec9-100-futures-traders-inflation/875916/"
+              "fact": "Fed funds futures put a more than 91% probability on a quarter-point hike at the 12/9 FOMC.",
+              "src": "CNBC",
+              "u": "https://www.cnbc.com/2026/12/02/stock-market-today-live-updates.html"
             },
             {
               "time": "12/3",
@@ -723,13 +717,13 @@
         },
         {
           "t": "③ What December Owes",
-          "d": "The month's verdicts run from 12/1 to 12/9: Salesforce and Huang are in, Friday's payrolls are next, and the FOMC lands 12/8-9.",
+          "d": "The month's verdicts are stacking up: Salesforce is in, Friday's payrolls are next, and the FOMC lands 12/8-9.",
           "steps": [
             "Friday 12/4 brings November payrolls: consensus +86,000 with unemployment at 4.1%.",
-            "The FOMC meets 12/8-9, with a 25bp hike fully priced.",
-            "Salesforce has already delivered the month's first software verdict: a Q4 guide below estimates and a 4.93% drop on 12/3.",
-            "Huang's Senate testimony on 12/3 is done; the next AI catalysts are earnings and the 12/9 Fed decision.",
-            "The 10-year is 16bp higher since 11/30, so the month's equity gains have survived a rate backup."
+            "The FOMC meets 12/8-9, the month's last major macro gate.",
+            "Salesforce's Q4 guide is already delivered; the next software catalyst is the 2027 outlook, not the December quarter.",
+            "The AI catalyst calendar now runs through earnings and the 12/9 Fed decision.",
+            "The month's equity gains have survived a rate backup without help from the long end."
           ],
           "news": [
             {
@@ -743,24 +737,6 @@
               "fact": "The FOMC's December meeting is scheduled for 12/8-9, five days after the payrolls report.",
               "src": "Federal Reserve",
               "u": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-            },
-            {
-              "time": "12/3",
-              "fact": "Salesforce closed at $182.88, down 4.93% from $192.37, after fourth-quarter guidance came in below estimates.",
-              "src": "Yahoo Finance",
-              "u": "https://finance.yahoo.com/quote/CRM/history"
-            },
-            {
-              "time": "12/3",
-              "fact": "Huang testified publicly before the Senate Banking Committee on 12/3.",
-              "src": "Yahoo Finance",
-              "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html"
-            },
-            {
-              "time": "12/3",
-              "fact": "The 10-year Treasury yield closed at 5.091%, up 16bp from 4.93% on 11/30.",
-              "src": "CNBC",
-              "u": "https://www.cnbc.com/quotes/US10Y"
             }
           ]
         }
@@ -937,7 +913,7 @@
         7405.98
       ],
       "c1": "<p>Q4 is still a tech drawdown. The S&P 500 is <b>3.21%</b> below its 9/30 base at 7,405.98, the Nasdaq 7.77% lower, while the Dow is 0.49% higher. Technology is <b>-14.64%</b> and communications -2.11%; the other nine sectors are up, led by staples +13.77%, utilities +13.21% and consumer discretionary +10.96%.</p><p>Rates have been relief: the 10-year is 20bp lower at 5.09% and the 30-year 21bp lower at 5.43%. Oil is mixed — Brent +4.01% at $92.94, WTI -3.94% at $84.36 — while gold is 10.58% lower and bitcoin 35.72% lower.</p>",
-      "c4": "<ul class='play'><li><b>Nine of 11 sectors are up; the index is not.</b> The tech weight is the whole story, and until tech stabilizes the S&P stays below its Q4 base.</li><li><b>The rate relief is real but modest.</b> 20bp at the 10-year and 21bp at the 30-year did not offset a 14.64% tech drawdown.</li><li><b>Brent is the quarter's only working commodity hedge.</b> Gold -10.58% and bitcoin -35.72% failed; Brent +4.01% worked.</li><li><b>The quarter ends with the 12/9 FOMC.</b> A 25bp hike is fully priced; the risk is the guidance for 2027, not the December move.</li></ul>",
+      "c4": "<ul class='play'><li><b>Nine of 11 sectors are up; the index is not.</b> The tech weight is the whole story, and until tech stabilizes the S&P stays below its Q4 base.</li><li><b>The rate relief is real but modest.</b> 20bp at the 10-year and 21bp at the 30-year did not offset a 14.64% tech drawdown.</li><li><b>Brent is the quarter's only working commodity hedge.</b> Gold -10.58% and bitcoin -35.72% failed; Brent +4.01% worked.</li><li><b>The quarter's next gate is the 12/9 FOMC.</b> A 25bp hike is priced at more than 91%; the risk is the guidance for 2027, not the December move.</li></ul>",
       "chains": [
         {
           "t": "① Q4 Is a Tech Drawdown, and Nine of 11 Sectors Are Still Up",
@@ -1090,13 +1066,13 @@
             },
             {
               "time": "12/3",
-              "fact": "Brent's February contract settled at $92.94, 4.01% above the roll-adjusted 9/30 base of $89.36.",
+              "fact": "Brent's February contract settled at $92.94, down $2.39, or 2.5%, on the day.",
               "src": "Reuters",
               "u": "https://thestate.com/news/business/article318369496.html"
             },
             {
               "time": "12/3",
-              "fact": "WTI's January contract settled at $84.36, 3.94% below the roll-adjusted 9/30 base of $87.82.",
+              "fact": "WTI's January contract settled at $84.36, down $2.63, or 3%, on the day.",
               "src": "Reuters",
               "u": "https://thestate.com/news/business/article318369496.html"
             },
@@ -1376,7 +1352,7 @@
               "u": "https://finance.yahoo.com/quote/%5ERUT/history"
             },
             {
-              "time": "12/3",
+              "time": "12/1",
               "fact": "The S&P 500 is valued at about 17 times expected earnings, its lowest since 2023.",
               "src": "Reuters",
               "u": "https://www.reuters.com/business/wall-st-futures-gain-ai-stocks-extend-recovery-2026-12-01/"
