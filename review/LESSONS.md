@@ -54,6 +54,8 @@
 | 2026-12-01 | 数字 | today ② n4 写 2Y「closed at 4.851%, up 0.116」（11.6bp，CNBC 用 4.735 作前收），同链 step/kpi/HEAT 写 +11bp（基期 4.74 = Treasury par），同档两个 bp 值且基期口径未注明 | 同一期限的当日 bp 全文件只留一个值：以 Treasury 前收为基期就写 +11bp，引用页的 0.116 必须删掉或注明其自用基期；foot 写明「prior-day base = Treasury par <prev> / today = <source> close」 |
 | 2026-12-02 | 取数 | 12/2 快照 FX 序列把 12/1 五对收盘整体改写（USD/JPY 160.788→159.611、USD/CAD 1.4269→1.42812、USD/EUR 0.9206→0.91887、USD/CNY 6.6628→6.664、CAD/CNY 4.6678→4.665997），但 12/1 快照/data 仍是旧值，同一交易日两个收盘并存；12/2 foot 也未列修订值 | 次日 fetch 发现上一交易日 FX bar 被 Yahoo 修订时，必须回写 snapshots/<prev>.json 的 FX.series 与 data/<prev>.json 的 fx.pairs.series + closes/computed，并在当日 foot 列出五对修订值；改后断言 data/<prev> 末点 == 快照同点 == data/<DATE>.closes.prev（同型：2026-11-25、2026-12-01） |
 | 2026-12-02 | 数字 | FX CAD/CNY 12/2 收 4.6818，与同页 USD/CAD 1.4232、USD/CNY 6.6505 隐含的 4.6729 差 0.19%，与 Yahoo CADCNY=X 日线 4.6642 差 0.38%；面板日变动 +0.34% 按两条腿应为 +0.14% | 交叉盘落盘前用两条腿现算（CAD/CNY = USD/CNY ÷ USD/CAD），与抓取值差 >0.1% 就用推导值或重取；FX 面板 day% 必须与同页两条腿自洽（fetch.mjs 已改为按腿重建 cadcny series/closes/computed） |
+| 2026-12-04 | 数据 | 10Y/2Y 日变动三套口径：tbl/kpi/HEAT/c1/②s2 写 -8/-8bp，②n2/n3 写 5.076/4.862（=-6/-6bp），foot 写 7/8/5bp；根因是 12/3 的 CNBC 收盘事后被修订（5.091/4.879/5.426 → 5.076/4.862/5.418），两个基期混用 | 收益率日变动全文件只用一个基期：采用修订后收盘就先把上一日 snapshot/data 的 10Y/2Y/30Y 整表回写（tbl/kpi/HEAT/四档链/2s10s/2s30s/foot），再重算当日 bp；lint 的 `today.tbl 期初 == data prev` 必须过，grep 旧值应为 0 |
+| 2026-12-04 | 数字 | qtd ③ n0 写 gold「down 10.28% from its 9/30 settlement of $4,186.70」：3,783.30/4,186.70−1 = −9.64%，−10.28% 只能配 roll-adjusted 基期 4,217.01；raw 与 adjusted 两个数混在同一句 | 换月品种的百分比必须与基期同口径：raw 基期配 raw 百分比（4,186.70 → −9.64%），roll-adjusted 基期配 adjusted 百分比（4,217.01 → −10.28%）；news.fact 只写结算价，基期与派生百分比留在 step/foot |
 
 
 ## 取数前提
@@ -267,6 +269,11 @@
 | 2026-12-03 | 逻辑 | qtd c4 写「The quarter ends with the 12/9 FOMC」；Q4 到 12/31，12/9 之后还有约 15 个交易日，FOMC 只是下一个 gate | 「ends the quarter/month」只留给窗口最后一个交易日；此前写「the next gate」或「the last major macro event」 |
 | 2026-12-03 | 引用 | qtd ③ n3/n4 把自算的 roll-adjusted 基期 89.36/87.82 和派生百分比（+4.01/-3.94）挂在 Reuters 油价稿上；该页只有 92.94/84.36，0 处 89.36/87.82/4.01/3.94 | 自算的换月回补基期只留在 data/foot，不挂行情新闻 URL；news.u 只背书页内出现的数字（本次 92.94/84.36） |
 | 2026-12-03 | 逻辑 | today c1 在「The split ran through technology」后并列 Microsoft、Meta、Apple、Amazon；按 GICS，Meta 属通信服务（XLC）、Amazon 属可选消费（XLY），不在 tech（XLK） | 写「technology」名单前核 GICS：MSFT/AAPL 属 XLK，META 属 XLC，AMZN 属 XLY；跨板块就写「megacap platforms」或分开点名板块 |
+| 2026-12-04 | 逻辑 | qtd ② s3 称 12/9 FOMC 是「quarter's last scheduled macro event」、mtd ③ s0 称「month's last major macro gate」；Q4/12 月到 12/31，12/9 后还有 December CPI、PCE 等已排程数据 | 写「last」前把窗口剩余日历列全：12/9 只能写「next gate / next macro event」，并在同句列出其后的 CPI/PCE；grep「last scheduled\|last major gate」应为 0 |
+| 2026-12-04 | 逻辑 | 商品总结只挑有利品种：qtd ③ d「rewarded the barrel」同句 WTI −5.32%；mtd c4「only positive carry」漏 WTI +0.91%；ytd c4「Brent is the year's only working commodity」漏 WTI +44.81% | 写 only/rewarded/working 前把同档 Brent/WTI/Gold 三行符号列全：符号不一致就分开写（"Brent worked, WTI did not"），符号一致才可用 only 并同时点名两个品种 |
+| 2026-12-04 | 数字 | today ③ 标题「Bitcoin's Second 10% Day」与 s1「Thursday's 9.18% slide」矛盾：9.18% 不是 10%，当日 −10.78% | 标题里的百分比/量级必须与同链 step 的精确值一致：两天分别 9.18%/−10.78% 时写「second straight 9%+ slide」，不得把两天都写成 10% |
+| 2026-12-04 | 引用 | cited page 不含 fact 内的数字：qtd/ytd ③ n0 的 4,186.70/4,372.53 不在 LiveMint、n3/n4 的 89.36/87.82/57.53/57.42 不在 12/4 CNBC 油价页、today ⑤ n0 的 +$12.40 不在页内（只有 0.3%/3,783.30）、today ② n1 的 0.2% m/m 不在 FXStreet、today ③ n0/n1 的 BTC 47,916.19/53,704.37 与 Yahoo 日线 bar（45,117.63/52,760.89）不同 | news.u 只背书页内出现的数字：派生基期/百分比留在 data/foot，report 的精确收盘若与 Yahoo 日线不同（BTC 17:00 ET vs UTC bar）就不挂 history URL；页面只给约数（0.3%）时 fact 写约数，精确值留给 step/foot |
+| 2026-12-04 | 逻辑 | mtd c1/d 只列 communications/financials/technology 三个 laggard，但「seven of 11 sectors are up」意味着四个下跌；consumer discretionary −0.28% 只在 step 出现 | 写「N of 11 up」时下跌名单必须列全 11−N 个：c1/d 与 step 的 laggard 集合取并集后逐个点名，数量对不上就改计数 |
 
 ## 链结构（主链 / 辅链）
 
@@ -325,6 +332,9 @@
 | 2026-12-03 | 逻辑 | mtd ③ s4「The 10-year is 16bp higher since 11/30」与 mtd ② s0「added 16bp to 5.091%」同档两链同一数字；mtd ③ n4 与 ② n0 同 URL 近逐字（sim 0.82） | 同一期限的收盘价与变动全档只留主场链（②）一次；③ 只写 equity 结论，不重复 bp |
 | 2026-12-03 | 逻辑 | mtd ③ s2 称 Salesforce 为「the month's first software verdict」；12/1 after close 的 Marvell/Okta/MongoDB 才是本月第一批 tech earnings，Salesforce 12/2 after close 是第二批 | 写「first/only」前把本窗口已发生的同类事件按日期列全，取真正最早的一批并点名；本次删掉「first」并改成已交付的定性句，注明 Salesforce 在 12/1 Marvell/Okta/MongoDB 之后 |
 | 2026-12-03 | 逻辑 | d 引用本链 steps 没有的对象：today ② d「Semis and cybersecurity rallied」（本链无 cyber step，cyber 在 ① s4）；today ⑤ d「The Dow's streak ended on Salesforce and the megacaps」（本链 steps 无 CRM/大型科技下跌） | d 的每个对象必须在同链 steps 出现；跨链内容要么补 step/news 要么从 d 删 |
+| 2026-12-04 | 逻辑 | mtd ③ s1 在窗口链复述 today 的 −6,000/4.0% payroll print（LESSONS 12/03 F5 同型复发） | 窗口链对已发生的当日数据只写「already delivered」，不带具体 print；print 数字只留 today 档，窗口链的 news 同步删除该条 |
+| 2026-12-04 | 逻辑 | ytd ③ 标题「AI Repriced」、d「AI and energy」但 steps 只有 gold/BTC/Brent/WTI/DXY，无 AI/energy 个股；且与主链 ① 的 AI 主题重复 | 链标题与 d 的每个对象必须在同链 steps 出现，且不得与主链同主题：把链按实际 steps 命名（Gold and Crypto Bled, Oil Held），AI/energy 只留主链 |
+| 2026-12-04 | 逻辑 | today ② d「the dollar barely moved」但 ② steps 无 DXY（DXY 只在 ⑤ s1）；LESSONS 12/03 F10 同型复发 | d 的每个对象必须在同链 steps 出现：补 DXY step/news 或从 d 删该分句；定稿前把 d 的主语逐个对照 steps 主语 |
 
 ## 交付与上线
 
@@ -334,6 +344,9 @@
 | 2026-11-20 | schema | snapshots/2026-11-20.json 的 label 写成「2026-11-20 周五收盘」，是 39 份快照里唯一含中文的一份，其余全部为「YYYY-MM-DD Weekday close」 | label 固定写「YYYY-MM-DD <Weekday> close」（英文），星期用 `date -d` 核；提交前 `grep -P '[\x{4e00}-\x{9fff}]' snapshots/<DATE>.json` 确认 label 无汉字 |
 | 2026-12-01 | 渲染 | 12/1 快照与 data 仍 untracked、index.html / snapshots/index.json 只在工作区，origin/main 停在 11/30（线上仍展示 11/30），仓库根另留 9 个 scratch_* 调试文件（F2 同型复发） | 收尾固定顺序：lint 0 error → build-shell → verify → 删 scratch_*.mjs/scratch_*.json → git add snapshots/<DATE>.json snapshots/index.json data/<DATE>.json index.html → commit（body 带 lint-ack）→ push origin main → git log --oneline -2 确认 |
 | 2026-12-01 | schema | lint 对 12/1 报 15 个换月 WARN，writer 未 commit 因而没有 agent.md 要求的 commit body lint-ack，reviewer 只能逐条记 finding | commit body 的 `lint-ack:` 段逐条注明保留理由（本次 15 个 WARN 均为 11/30→12/1 换月使 mtdBase 从 10/30 前移到 11/30，foot 已写各品种 MTD base）；若改基线则重跑 lint 归零后再 commit |
+| 2026-12-04 | 渲染 | 交付未完成：snapshots/2026-12-04.json 与 data/2026-12-04.json 仍 untracked，index.html、snapshots/index.json 仅工作区修改，origin/main 停在 45c5940（12/03），线上仍展示 12/03 | 收尾固定顺序：lint 0 error → build-shell → verify → git add snapshots/<DATE>.json data/<DATE>.json snapshots/index.json index.html → commit（body 带 lint-ack）→ push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；writer 未 push 时 fixer 必须补推 |
+| 2026-12-04 | schema | 仓库根留 5 个未跟踪 scratch（check.mjs、fixdata.mjs、fixfx.mjs、mksnap.mjs、urls.txt），一旦 `git add -A` 就会入库 | commit 前 `git status --short` 过滤 `??`：只允许当天 snapshot/data；调试脚本一律移出仓库（scratch 目录），不得留在根目录 |
+| 2026-12-04 | schema | lint 报 6 个 WARN（gold mtd/qtd/ytd 换月基线与 cadcny 三条派生基线），writer 未 commit 所以没有 lint-ack，reviewer 只能记 finding | 每条 WARN 在 commit body 写一行 `lint-ack: <字段> — <理由>`（换月写合约与比例、交叉盘写按腿重建）；改基线后重跑 lint 归零者可省略 |
 
 
 

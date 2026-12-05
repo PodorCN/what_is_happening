@@ -40,12 +40,12 @@
       "ytdBase": 23241.990234375
     },
     "tnx": {
-      "today": 5.091,
+      "today": 5.076,
       "prev": 5.08,
       "mtdBase": 4.93,
       "qtdBase": 5.29,
       "ytdBase": 4.18,
-      "note": "10Y 5.091% / 2Y 4.879% / 30Y 5.426% from CNBC-Tradeweb closes (Treasury par CSV unavailable); prior-day base = 12/2 snapshot 5.08/4.87/5.43"
+      "note": "10Y 5.076% / 2Y 4.862% / 30Y 5.418% from revised CNBC-Tradeweb closes (published 5.091/4.879/5.426, backfilled; Treasury par 5.08/4.86/5.42); prior-day base = 12/2 snapshot 5.08/4.87/5.43"
     },
     "wti": {
       "today": 84.36,
@@ -99,35 +99,35 @@
       "ytdBase": 14.949999809265137
     },
     "usdcad": {
-      "today": 1.4265300035476685,
-      "prev": 1.4273099899291992,
+      "today": 1.42324,
+      "prev": 1.42731,
       "mtdBase": 1.4252500534057617,
       "qtdBase": 1.4191299676895142,
       "ytdBase": 1.3694700002670288
     },
     "usdjpy": {
-      "today": 160.76800537109375,
-      "prev": 160.7100067138672,
+      "today": 160.578003,
+      "prev": 160.710007,
       "mtdBase": 159.56100463867188,
       "qtdBase": 157.4040069580078,
       "ytdBase": 156.41299438476562
     },
     "usdeur": {
-      "today": 0.9240999817848206,
-      "prev": 0.9209399819374084,
+      "today": 0.92216,
+      "prev": 0.92094,
       "mtdBase": 0.9146400094032288,
       "qtdBase": 0.8817700147628784,
       "ytdBase": 0.8512600064277649
     },
     "usdcny": {
-      "today": 6.651299953460693,
-      "prev": 6.663300037384033,
+      "today": 6.6606,
+      "prev": 6.6633,
       "mtdBase": 6.664000034332275,
       "qtdBase": 6.703000068664551,
       "ytdBase": 6.996099948883057
     },
     "cadcny": {
-      "today": 4.662573,
+      "today": 4.679885,
       "prev": 4.668432,
       "mtdBase": 4.675490856170654,
       "qtdBase": 4.723116874694824,
@@ -154,10 +154,10 @@
       "ytdPct": 6.59
     },
     "tnx": {
-      "dayPct": 0.22,
-      "mtdPct": 3.27,
-      "qtdPct": -3.76,
-      "ytdPct": 21.79
+      "dayPct": -0.08,
+      "mtdPct": 2.96,
+      "qtdPct": -4.05,
+      "ytdPct": 21.44
     },
     "wti": {
       "dayPct": -3.02,
@@ -196,34 +196,34 @@
       "ytdPct": 23.48
     },
     "usdcad": {
-      "dayPct": -0.05,
-      "mtdPct": 0.09,
-      "qtdPct": 0.52,
-      "ytdPct": 4.17
+      "dayPct": -0.29,
+      "mtdPct": -0.14,
+      "qtdPct": 0.29,
+      "ytdPct": 3.93
     },
     "usdjpy": {
-      "dayPct": 0.04,
-      "mtdPct": 0.76,
-      "qtdPct": 2.14,
-      "ytdPct": 2.78
+      "dayPct": -0.08,
+      "mtdPct": 0.64,
+      "qtdPct": 2.02,
+      "ytdPct": 2.66
     },
     "usdeur": {
-      "dayPct": 0.34,
-      "mtdPct": 1.03,
-      "qtdPct": 4.8,
-      "ytdPct": 8.56
+      "dayPct": 0.13,
+      "mtdPct": 0.82,
+      "qtdPct": 4.58,
+      "ytdPct": 8.33
     },
     "usdcny": {
-      "dayPct": -0.18,
-      "mtdPct": -0.19,
-      "qtdPct": -0.77,
-      "ytdPct": -4.93
+      "dayPct": -0.04,
+      "mtdPct": -0.05,
+      "qtdPct": -0.63,
+      "ytdPct": -4.8
     },
     "cadcny": {
-      "dayPct": -0.13,
-      "mtdPct": -0.28,
-      "qtdPct": -1.28,
-      "ytdPct": -8.72
+      "dayPct": 0.25,
+      "mtdPct": 0.09,
+      "qtdPct": -0.92,
+      "ytdPct": -8.38
     }
   },
   "fx": {
@@ -1197,7 +1197,7 @@
           ],
           [
             "2026-12-03",
-            1.42653
+            1.42324
           ]
         ]
       },
@@ -2169,7 +2169,7 @@
           ],
           [
             "2026-12-03",
-            160.768005
+            160.578003
           ]
         ]
       },
@@ -3142,7 +3142,7 @@
           ],
           [
             "2026-12-03",
-            0.9241
+            0.92216
           ]
         ]
       },
@@ -4114,7 +4114,7 @@
           ],
           [
             "2026-12-03",
-            6.6513
+            6.6606
           ]
         ]
       },
@@ -5086,7 +5086,7 @@
           ],
           [
             "2026-12-03",
-            4.662573
+            4.679885
           ]
         ]
       }

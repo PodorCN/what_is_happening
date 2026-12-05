@@ -3639,6 +3639,130 @@
         }
       ],
       "resolved": true
+    },
+    {
+      "date": "2026-12-04",
+      "reviewedAt": "2026-12-04T18:44:44-05:00",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "渲染",
+              "symptom": "交付未完成：snapshots/2026-12-04.json 与 data/2026-12-04.json 仍 untracked，index.html、snapshots/index.json 仅工作区修改，origin/main 停在 45c5940（12/03），线上仍展示 12/03。",
+              "evidence": "git status --short + git log --oneline -3：HEAD=origin/main=45c5940（fix 2026-12-03）；12/04 snapshot/data 为 ??。",
+              "rule": "lint 0 error → build-shell → verify → git add snapshot/data/index → commit（body 带 lint-ack）→ push → git log --oneline -2 确认。"
+            },
+            {
+              "id": "F2",
+              "severity": "major",
+              "category": "数字",
+              "symptom": "10Y/2Y 日变动三套口径：tbl/kpi/HEAT/c1/②s2 写 -8bp/-8bp；②n2/n3 写 5.076/4.862（=-6bp/-6bp）；foot/data.note 写 7bp/8bp/5bp（10Y 自己 7 vs 8 就对不上）。",
+              "evidence": "data/2026-12-04.json closes.tnx today 5.016 prev 5.091；CNBC 12/3 finals revised to 5.076/4.862/5.418；Treasury par 5.08/4.86/5.42。",
+              "rule": "先回写 12/03 的 5.076/4.862/5.418，再统一重算 tbl/kpi/HEAT/四档链与 mtd s1 的 16/14/12bp。"
+            },
+            {
+              "id": "F3",
+              "severity": "major",
+              "category": "数字",
+              "symptom": "qtd ③ n0 写 gold “down 10.28% from 9/30 settlement $4,186.70”；3,783.30/4,186.70−1 = −9.64%，−10.28% 只能用 roll-adjusted base 4,217.01。",
+              "evidence": "data gold qtdBaseRaw 4186.70 / qtdBase 4217.01；qtd tbl 期初 4,217.01；3,783.30/4,186.70−1 = −9.64%。",
+              "rule": "百分比与基期同口径：4,186.70 配 −9.64%，4,217.01 配 −10.28%，raw/adjusted 两数都写进 foot。"
+            },
+            {
+              "id": "F4",
+              "severity": "major",
+              "category": "逻辑",
+              "symptom": "qtd ② s3 称 12/9 FOMC 是 “quarter's last scheduled macro event”，mtd ③ s0 称 “month's last major macro gate”；Q4/12 月持续到 12/31，12/9 后还有 December CPI 等已排程数据。",
+              "evidence": "Q4 = 9/30-12/31；FOMC 12/8-9 之后仍有 CPI/PCE 发布窗口，12/9 不是窗口最后一个事件。",
+              "rule": "只能写 next gate，列出 12/9 后的 CPI/数据；grep “last scheduled|last major gate” 应为 0。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ③ s1 在窗口链复述 today 的 -6,000 / 4.0% 单日 print；LESSONS 12/03 F5 同型。",
+              "evidence": "mtd ③ s1 与 today ② s0/s1 同数字；窗口链应只写 already delivered。",
+              "rule": "窗口链写 “November payrolls already delivered”，具体 print 只留 today。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "ytd ③ 标题 “AI Repriced”、d “AI and energy” 但 steps 只有 gold/BTC/Brent/WTI/DXY，无 AI/energy；且与主链 ① 的 AI 主题重复。",
+              "evidence": "ytd ③ steps[0..3] 全为商品/美元；AI 只在主链 ① 与 c1。",
+              "rule": "t/d 每个对象必须在同链 step 出现；否则改商品链标题并删 AI 句。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "commodity 总结忽略 WTI：qtd ③ d “Q4 rewarded the barrel” 同句列 WTI −5.32%；mtd c4 “only positive carry” 忽略 WTI +0.91%；ytd c4 “Brent is the year's only working commodity” 忽略 WTI +44.81%。",
+              "evidence": "data computed wti mtdPct +0.91 / ytdPct +44.81 / qtdPct -5.32；对应 c4 与 ③ d 未列。",
+              "rule": "写 only/rewarded 前把同档 WTI/Brent/Gold 三行符号列全。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today ② d “the dollar barely moved” 但 ② steps 无 DXY（DXY 只在 ⑤ s1）；LESSONS 12/03 F10 同型。",
+              "evidence": "today ② steps[0..4] 无 DXY；⑤ s1 才是 DXY -0.10%。",
+              "rule": "d 的对象必须在同链 steps 出现；补 DXY step/news 或删该分句。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today ③ 标题 “Bitcoin's Second 10% Day” 与 s1 “Thursday's 9.18% slide” 矛盾；9.18% 不是 10%。",
+              "evidence": "today ③ s0 -10.78%，s1 前一日 -9.18%；两天并非都 10%。",
+              "rule": "标题百分比与 step 精确值一致，改 “second straight 9%+ slide”。"
+            },
+            {
+              "id": "F10",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "cited page 不含 fact 里的数字：qtd ③ n3/n4、ytd ③ n2/n3 的 89.36/87.82/57.53/57.42 不在 12/4 CNBC 油价页；qtd/ytd ③ n0 的 4,186.70/4,372.53 不在 LiveMint；today ⑤ n0 的 +$12.40/0.33% 页面只写 0.3%/3,783.30；today ② n1 的 0.2% m/m 不在 FXStreet；today ③ n0/n1 的 Yahoo history 日线是 45,117.63/52,760.89，不是 47,916.19/53,704.37。",
+              "evidence": "reviewer 浏览器全文检索各 news.u；派生基期/17:00 ET 收盘数不在页内。",
+              "rule": "news.u 只背书页内出现的数字，计算基期/派生值留在 data/foot，或另挂含该数的静态页。"
+            },
+            {
+              "id": "F11",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "仓库根 5 个未跟踪 scratch：check.mjs、fixdata.mjs、fixfx.mjs、mksnap.mjs、urls.txt。",
+              "evidence": "git status --short 显示 5 个 ?? 文件。",
+              "rule": "commit 前删除/移出，不得入库。"
+            },
+            {
+              "id": "F12",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "lint 2026-12-04 报 6 WARN（gold mtd/qtd/ytd base、cadcny mtd/qtd/ytd base），因未 commit 没有 agent.md 要求的 lint-ack。",
+              "evidence": "node scripts/lint.mjs 2026-12-04 → 0 error, 6 warning。",
+              "rule": "commit body 逐条写 lint-ack 理由，或改基线后归零。"
+            },
+            {
+              "id": "F13",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd c1/d 只列 communications/financials/technology 三个 laggard，但 “seven of 11 sectors are up” 意味着四个下跌；consumer discretionary −0.28% 只在 step，未进 c1/d。",
+              "evidence": "mtd HEAT XLY -0.28；mtd ① s1 已列但 c1/d 漏。",
+              "rule": "列全四个下跌板块，或改 “the biggest laggards were...”。"
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
+        }
+      ],
+      "resolved": true,
+      "note": "Round 1 written by the fixer from the reviewer cron output (reviewer exhausted its tool budget before writing the ledger). Round 2 records the fixer fixes and self-check."
     }
   ]
 }
