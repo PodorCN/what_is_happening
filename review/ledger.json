@@ -3763,6 +3763,52 @@
       ],
       "resolved": true,
       "note": "Round 1 written by the fixer from the reviewer cron output (reviewer exhausted its tool budget before writing the ledger). Round 2 records the fixer fixes and self-check."
+    },
+    {
+      "date": "2026-12-07",
+      "reviewedAt": "2026-12-07T18:40:00-05:00",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "渲染",
+              "symptom": "交付未完成：snapshots/2026-12-07.json 与 data/2026-12-07.json 仍为 untracked，index.html、snapshots/index.json、data/2026-12-04.json、snapshots/2026-12-04.json 仅在工作区修改；origin/main 停在 56d3513（12/04），线上仍展示 12/04。writer 自述本轮工具调用次数用尽，commit/push 未执行。",
+              "evidence": "git status --short：?? data/2026-12-07.json、?? snapshots/2026-12-07.json；M data/2026-12-04.json、M snapshots/2026-12-04.json、M snapshots/index.json、M index.html；git log --oneline -1 = 56d3513（fix 2026-12-04）。",
+              "rule": "收尾固定顺序：lint 0 error → build-shell → verify → git add data/2026-12-07.json snapshots/2026-12-07.json snapshots/index.json index.html data/2026-12-04.json snapshots/2026-12-04.json → commit（body 带 lint-ack，本次 0 WARN 可省）→ push origin main → git log --oneline -2 与 git rev-parse --short origin/main 双确认；工具预算不足时先 commit/push 再写文案。"
+            },
+            {
+              "id": "F2",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd c1 与 d 写 'six of 11 sectors are still higher'，但只点名 technology -2.85% 与 consumer discretionary -2.46% 两个下跌板块；同档 step 3 实为五个下跌（另 financials -1.09%、materials -0.23%、industrials -0.02%），c1/d 的下跌名单与计数对不上。",
+              "evidence": "snapshots/2026-12-07.json P.mtd.c1/d vs P.mtd.chains[0].steps[2]；HEAT.mtd 中 XLF/XLB/XLI 均为负，实际 6 正 5 负。",
+              "rule": "写 'N of 11 sectors are higher' 时，c1/d 必须点名 11−N 个全部下跌板块；本次补 financials -1.09%、materials -0.23%、industrials -0.02%，或把 c1/d 改成 'the biggest laggards were technology and consumer discretionary' 并去掉计数。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "qtd ② s2 与 ytd ② s3 写 'a quarter-point hike to 4.00%-4.25% is priced' / 'with a quarter-point hike priced'，但 qtd/ytd ② news 只有 Treasury 收益率、FOMC 日历与 CPI，没有定价（CME FedWatch/CNBC）事实；同一断言只在 mtd ② n4 有源。",
+              "evidence": "P.qtd.chains[1].steps[2] 与 P.ytd.chains[1].steps[3]；qtd ② news n0-n3、ytd ② news n0-n2 均无 'priced' 句；mtd ② n4 的 CNBC 定价 fact 未挂到这两档。",
+              "rule": "每个窗口档的利率链都要挂一条含当日 'quarter-point hike priced / 4.00%-4.25%' 的 CNBC 或 FedWatch fact；挂不上就把该档 step 的 'is priced' 删掉，只写 'the 12/8-9 FOMC is the next gate'。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today c4 第一条 'Nvidia's 10-Q is due by 12/9' 在本档 news 无对应事实：today ① n0 只写 'was due 12/4'（12b-25 延迟通知），没有 five-day extension 到 12/9 的句子；12/9 的 FOMC fact 不能背书 Nvidia 的截止日。",
+              "evidence": "P.today.c4 第一条 vs P.today.chains[0].news[0]；全档 news.fact 检索 '12/9' 仅命中 mtd ② n4 的加息定价句。",
+              "rule": "在 today ① 的 SEC fact 补写 'the 12b-25 gives until 12/9'，或把 c4 改为 'due within the five-day extension period'（不写具体日期）；c4 每个日期必须在同档 news 有对应事实。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
