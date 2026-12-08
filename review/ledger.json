@@ -3806,9 +3806,14 @@
               "rule": "在 today ① 的 SEC fact 补写 'the 12b-25 gives until 12/9'，或把 c4 改为 'due within the five-day extension period'（不写具体日期）；c4 每个日期必须在同档 news 有对应事实。"
             }
           ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
         }
       ],
-      "resolved": false
+      "resolved": true
     }
   ]
 }

@@ -274,6 +274,9 @@
 | 2026-12-04 | 数字 | today ③ 标题「Bitcoin's Second 10% Day」与 s1「Thursday's 9.18% slide」矛盾：9.18% 不是 10%，当日 −10.78% | 标题里的百分比/量级必须与同链 step 的精确值一致：两天分别 9.18%/−10.78% 时写「second straight 9%+ slide」，不得把两天都写成 10% |
 | 2026-12-04 | 引用 | cited page 不含 fact 内的数字：qtd/ytd ③ n0 的 4,186.70/4,372.53 不在 LiveMint、n3/n4 的 89.36/87.82/57.53/57.42 不在 12/4 CNBC 油价页、today ⑤ n0 的 +$12.40 不在页内（只有 0.3%/3,783.30）、today ② n1 的 0.2% m/m 不在 FXStreet、today ③ n0/n1 的 BTC 47,916.19/53,704.37 与 Yahoo 日线 bar（45,117.63/52,760.89）不同 | news.u 只背书页内出现的数字：派生基期/百分比留在 data/foot，report 的精确收盘若与 Yahoo 日线不同（BTC 17:00 ET vs UTC bar）就不挂 history URL；页面只给约数（0.3%）时 fact 写约数，精确值留给 step/foot |
 | 2026-12-04 | 逻辑 | mtd c1/d 只列 communications/financials/technology 三个 laggard，但「seven of 11 sectors are up」意味着四个下跌；consumer discretionary −0.28% 只在 step 出现 | 写「N of 11 up」时下跌名单必须列全 11−N 个：c1/d 与 step 的 laggard 集合取并集后逐个点名，数量对不上就改计数 |
+| 2026-12-07 | 逻辑 | mtd c1/d 写「six of 11 sectors are still higher」却只点名 technology −2.85% 与 consumer discretionary −2.46% 两个下跌板块；同档 HEAT 实为 5 个下跌（financials −1.09、materials −0.23、industrials −0.02 被漏掉） | 写「N of 11 sectors are higher」时 c1/d 必须点名 11−N 个全部下跌板块（逐个对同档 HEAT 的符号），或删掉计数改用「the biggest laggards were …」；c1/d 与同档 step 的下跌名单必须完全一致 |
+| 2026-12-07 | 引用 | ytd ② s3 写「with a quarter-point hike priced」，但 ytd ② news 只有 Treasury 收益率与 FOMC 日历，无任何定价（CME FedWatch/CNBC）事实；该定价句只在 mtd ② n4 有源 | 每个窗口档的利率链要写「quarter-point hike priced / 4.00%-4.25%」必须在该档 news 挂一条含该句的 CNBC/FedWatch fact；挂不上就删掉 priced 分句，只写「the 12/8-9 FOMC is the next gate」——别的档有源不等于本档有源 |
+| 2026-12-07 | 引用 | today c4 写「Nvidia's 10-Q is due by 12/9」，但 today ① n0 只写「was due 12/4」，没有 12b-25 五天延期的句子；12/9 的 FOMC fact 不能背书 Nvidia 的截止日 | c4 里每个具体日期必须在同档 news.fact 有对应事实：SEC 截止日类写进 12b-25 fact（「the Form 12b-25 gives until 12/9, the fifth calendar day after the 12/4 deadline」），否则 c4 改写成「due within the five-day extension period」 |
 
 ## 链结构（主链 / 辅链）
 
@@ -347,6 +350,7 @@
 | 2026-12-04 | 渲染 | 交付未完成：snapshots/2026-12-04.json 与 data/2026-12-04.json 仍 untracked，index.html、snapshots/index.json 仅工作区修改，origin/main 停在 45c5940（12/03），线上仍展示 12/03 | 收尾固定顺序：lint 0 error → build-shell → verify → git add snapshots/<DATE>.json data/<DATE>.json snapshots/index.json index.html → commit（body 带 lint-ack）→ push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；writer 未 push 时 fixer 必须补推 |
 | 2026-12-04 | schema | 仓库根留 5 个未跟踪 scratch（check.mjs、fixdata.mjs、fixfx.mjs、mksnap.mjs、urls.txt），一旦 `git add -A` 就会入库 | commit 前 `git status --short` 过滤 `??`：只允许当天 snapshot/data；调试脚本一律移出仓库（scratch 目录），不得留在根目录 |
 | 2026-12-04 | schema | lint 报 6 个 WARN（gold mtd/qtd/ytd 换月基线与 cadcny 三条派生基线），writer 未 commit 所以没有 lint-ack，reviewer 只能记 finding | 每条 WARN 在 commit body 写一行 `lint-ack: <字段> — <理由>`（换月写合约与比例、交叉盘写按腿重建）；改基线后重跑 lint 归零者可省略 |
+| 2026-12-07 | 渲染 | 交付未完成（12/04 同型复发）：snapshots/2026-12-07.json 与 data/2026-12-07.json 仍 untracked，index.html、snapshots/index.json 与 12/04 的 FX 回填仅在作区，origin/main 停在 56d3513（12/04） | 收尾固定顺序：lint 0 error → build-shell → verify → git add data/<DATE>.json snapshots/<DATE>.json snapshots/index.json index.html（含上一交易日 FX 回填的 data/ 与 snapshots/ 文件）→ commit → push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；工具预算不足时先 commit/push 再写文案 |
 
 
 
