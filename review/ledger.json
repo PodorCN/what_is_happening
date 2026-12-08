@@ -3814,6 +3814,100 @@
         }
       ],
       "resolved": true
+    },
+    {
+      "date": "2026-12-08",
+      "reviewedAt": "2026-12-08T18:42:33-05:00",
+      "verdict": "PASS",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "PASS",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① n9 挂 InvestingLive，却写 'S&P rose 34.54 points ... 7,257.08 ... Dow 318.19 points ... 50,738.80'；所挂页面 'Major U.S. indices at the close' 是 34.39 / 7,256.93 / 317.83 / 50,738.44，34.54、7,257.08、318.19、50,738.80 在页面 0 处。",
+              "evidence": "grep investinglive 页无 34.54/7,257.08/318.19/50,738.80；TickerGrove 页有 34.54/7,257.08/318.19/50,738.80（Yahoo 定稿值）。",
+              "rule": "news.fact 的点位/点数必须能在其 u 页面 grep 到；用 Yahoo/TickerGrove 定稿值就把该条 fact 的 u/src 换成 TickerGrove 或 Yahoo close 页，否则改用页面内 34.39/7,256.93/317.83/50,738.44。"
+            },
+            {
+              "id": "F2",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① n0（SailPoint）写 'total ARR up 25% to $1.30 billion'；所挂 Yahoo/TIKR 页只给 AI ARR >$120M、$100M 目标、SaaS ARR $916M (+37%)、FY ARR guide $1.385-1.395B，'1.30 billion' 与 total ARR 的 '25%' 在页面 0 处。",
+              "evidence": "grep sailpoint 页无 '1.30 billion'/'total ARR'；只有 'SaaS ARR grew 37% to $916 million' 与 'full-year ARR guidance to $1.385 billion-$1.395 billion'。",
+              "rule": "删掉 'total ARR up 25% to $1.30 billion'，只保留页面能背书的 AI ARR >$120M / $100M target；要写 total ARR 就另挂含该数的 earnings release/IR 页。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ② n4（TickerGrove，Wolfe 升级）句尾加 'a day after management outlined plans to separate NBCUniversal and Sky by mid-2027'；TickerGrove 页 NBCUniversal/Sky 均 0 处。",
+              "evidence": "grep tickergrove 页：NBCUniversal 0、Sky 0；GuruFocus n5 才有 'separation of NBCUniversal and Sky ... mid-2027'。",
+              "rule": "把 NBCUniversal/Sky 从句移到 n5 的 GuruFocus fact 或删掉；n4 只保留 'Wolfe upgraded Comcast to Outperform with a $34 target'。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today ⑤ 同链两个黄金结算：step 4 与 n3 用 February $3,797.10 / +0.32%，n4（Dow Jones）用 December $3,771.10 / +0.34%；两者都称 'fifth straight'，相差 $26（0.7%），链内未说明合约月份差。",
+              "evidence": "step 4 与 n3 vs n4；AP 表 Dec 3,771.10 / Feb 3,797.10 均真实，Dow Jones 页确认 Dec +12.70 至 3,771.10。",
+              "rule": "同一链只用本站基准合约（February）写 step/tbl；引用 December 前月时必须同句写 'the December front month settled at $3,771.10, $26 below the February benchmark'，否则删掉 n4。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today ① steps[5] 与 ③ steps[0] 重复同一条 PHLX 事实：-0.65%、'third straight session'；主链已给该数字，辅链又展开 Monday -3.96%/Friday -6.40%，主辅链数字交集未去重。",
+              "evidence": "P.today.chains[0].steps[5] 与 chains[2].steps[0] 都含 '-0.65%' 和 'third straight'。",
+              "rule": "PHLX 的 -0.65%/third straight 只留在 ③ steps[0]；① steps[5] 改成不带该数字的 'chips lagged and breadth stayed thin'，或把 ③ 的 Monday/Friday 细节移到 ① 后删 ③。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today ① d 引用 'the Fed' 与 'Nvidia's 10-Q'，但 ① steps 只讲软件/微软/IBM/Cisco/Russell/PHLX，无 Fed/10-Q；③ d 引用 'software'，但 ③ steps 只有芯片/Nvidia/AMD/Micron/10-Q/DOJ，无 software。d 的对象不在本链 steps。",
+              "evidence": "P.today.chains[0].d vs chains[0].steps；chains[2].d vs chains[2].steps。",
+              "rule": "d 里的每个主语必须在本链 steps 找到；① 补一条 Fed/10-Q step 或改成 'the open question is whether the rest of technology joins'；③ 的 d 只写芯片，把 software 分句移到 c4。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today h/d 说 'Software Led the Bounce' / 'needed only software'，但同档 c1 与 HEAT 显示 communications +1.69%（XLC）高于 technology +1.48%（XLK），② steps[3] 也写 'Communications was the best sector at +1.69%'；主链把软件说成唯一领涨，与板块表第一行矛盾。",
+              "evidence": "P.today.h/d vs P.today.c1、HEAT.today 第二组、chains[1].steps[3]。",
+              "rule": "把 h/d 改成 'Software Carried the Index, Cable Carried the Sectors'，或在 d 补 'communications was the best sector at +1.69%'；任何 only/led 断言前先对 HEAT 该档取 max。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ② steps[4] 写 'SailPoint trades near 74 times forward earnings after its move'：'after its move' 指 12/8 当日 +12%，属于 today 的日内细节，mtd 链不应复述。",
+              "evidence": "P.mtd.chains[1].steps[3] vs P.today.chains[0].steps[1]/news[0]（12/8 SailPoint +12%）。",
+              "rule": "删掉 'after its move'，mtd 只写 'SailPoint trades near 74 times forward earnings, against a 52 times one-year average'；当日 +12% 留给 today ①。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "派生基期挂在行情新闻 URL 上：mtd ④ n0 把 $90.44（11/30 February Brent）挂在 12/8 Reuters 页；mtd ④ n1 把 $3,665.80（11/30 February gold）挂在 12/8 AP 页；qtd ③ n0 把 roll-adjusted $4,217.01（9/30）挂在 12/8 AP 页；这些基期在对应页面均 0 处。",
+              "evidence": "grep Reuters/AP 12/8 页只有当日 90.75/82.29 与 3,797.10；90.44/3,665.80/4,217.01 只在 data/foot。",
+              "rule": "派生基期与派生百分比只留在 data/foot；news.fact 只写当日结算价（90.75/82.29/3,797.10），要写基期就另挂含该数的 11/30、9/30 结算稿。"
+            },
+            {
+              "id": "F10",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "news.time 两处不是事件日：ytd ③ n4 标 11/5，但 fact 是 'Gold's record high ... hit on Jan. 29, 2026'（事件日 1/29）；today ③ n8 标 12/8，但 fact 是 'Wednesday 12/9 is Nvidia's 10-Q deadline and Broadcom's earnings day'（事件日 12/9）。",
+              "evidence": "P.ytd.chains[2].news[3].time vs fact 内 'Jan. 29, 2026'；P.today.chains[2].news[8].time vs fact 内 '12/9'。",
+              "rule": "news.time 写事件发生日：record high 写 1/29（文章日期放 src 或 fact 尾注），12/9 的 deadline/earnings 写 12/9；写后逐条比对 fact 内的日期。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
