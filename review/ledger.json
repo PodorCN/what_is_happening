@@ -3908,6 +3908,60 @@
         }
       ],
       "resolved": false
+    },
+    {
+      "date": "2026-12-09",
+      "reviewedAt": "2026-12-09T18:41:34-05:00",
+      "verdict": "REVISE",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "REVISE",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "major",
+              "category": "渲染",
+              "symptom": "交付未完成：snapshots/2026-12-09.json 与 data/2026-12-09.json 仍为 untracked，index.html、snapshots/index.json 与 12/8 的 FX 回填（data/2026-12-08.json、snapshots/2026-12-08.json）只在工作区修改；origin/main 停在 8115654（12/08），线上仍展示 12/08；writer 自述因工具调用额度耗尽未 commit/push。",
+              "evidence": "git status --short: ?? data/2026-12-09.json、?? snapshots/2026-12-09.json、M data/2026-12-08.json、M index.html、M snapshots/2026-12-08.json、M snapshots/index.json；git log --oneline HEAD..origin/main 为空，origin/main..HEAD 只有 a7708bf（12/08 review），无 12/09 wrap commit；writer cron 输出明文 'commit sha 未提交 ... 线上未更新'。",
+              "rule": "收尾固定顺序：lint 0 error → build-shell → verify → git add data/2026-12-09.json snapshots/2026-12-09.json snapshots/index.json index.html 以及 12/8 的 FX 回填文件（data/2026-12-08.json、snapshots/2026-12-08.json）→ commit -m 'wrap(2026-12-09): ...' → push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；工具预算不足时先 commit/push 再写文案。"
+            },
+            {
+              "id": "F2",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "today ② steps[0] 写 'Micron jumped 11.13% to $739.08'；同链 news 的收盘是 $739.08 对 $665.15，实际涨幅 11.11%（739.08/665.15−1 = +11.113%），11.13% 与自己的 news 对不上。",
+              "evidence": "P.today.chains[1].steps[0] vs 同链 news[0] 'Micron Technology closed at $739.08, up 11.11% from $665.15'；按 739.08/665.15 现算为 11.113%，正确写法 11.11%。",
+              "rule": "单个个股的涨跌幅必须用同链 news 里的两个收盘价现算并四舍五入到两位；写 step 前把该股 close/prev 代入 (close/prev−1)*100，与 news.fact 的百分数逐字对上。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "today ③（The Long End Voted No）steps[3]（页面 S4）写 'Consumer discretionary fell 0.41% (XLY) with Petco down 24.26% after its holiday-quarter profit forecast missed estimates'；该 step 既不服务 ③ d（只讲长端收益率、美元、黄金），Petco (WOOF) 也不是 S&P 500/XLY 成分股，不能解释 XLY 的板块涨跌。",
+              "evidence": "P.today.chains[2].d 与 steps[0..2,4] 均为利率/美元/黄金；XLY/Petco 只在 steps[3]；同档 ② steps[5] 已负责板块分化（materials/industrials/health/staples），但未含 XLY；XLY 跟踪 S&P 500 Consumer Discretionary，Petco 不在 S&P 500。",
+              "rule": "每条 step 必须能回答「它如何支撑本链 d」：不服务 d 的板块/个股句移到该板块的主场链（today 的板块分化归 ②），且只引用指数/板块成分股；删 step 时同链孤立 news 一并移走。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① 的 news 有三条日历项没有对应的 step：n8 next FOMC 1/26-27、n9 CPI 12/10、n10 Waller/Cook 12/11；① 的 steps 只讲 12/9 的 hike/dots/盘中反转/收盘，这三条只服务 c4 playbook。",
+              "evidence": "P.today.chains[0].news[8..10] vs 同链 steps[0..4]；steps 无 1/26-27、12/10、12/11 的主语；c4 已写 'the next FOMC is 1/26-27'、'CPI lands Thursday morning'、'Waller and Cook speak Friday'。",
+              "rule": "每条 news 必须能在同链某个 step 找到同主语（LESSONS 2026-11-20）：日历项要么在 ① 加一个 forward-calendar step（点名 1/26-27、12/10、12/11），要么从 ① 的 news 删除（c4 已有）；定稿前逐链列出 news 主语与 steps 主语求交，空集即改。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "同档数字交集：mtd ② steps[3] 与 ③ steps[3] 都写 DXY +0.12% at 104.566；跨窗口 BTC/DXY 结算事实近逐字重复：mtd ③ news[3] 与 qtd ③ news[1] 同句 'Bitcoin traded at $49,993.69 at 17:00 ET.'，mtd ③ news[4] 与 qtd ③ news[2] 同句 DXY，ytd ③ news[1]/[3] 只换动词再次出现。",
+              "evidence": "P.mtd.chains[1].steps[3] vs P.mtd.chains[2].steps[3]；mtd#3n3 === qtd#3n2、mtd#3n4 === qtd#3n2 的 DXY 句（完全同文）；ytd#3n1 'Bitcoin was last quoted at $49,993.69 at 17:00 ET.' 与 ytd#3n3 'The DXY closed at 104.566.'。",
+              "rule": "同一期限/同一资产的收盘价与涨跌全档只留主场链一次：mtd 的 DXY 归 ②（或 ③），另一条删掉；qtd/ytd 的 BTC/DXY 结算 fact 只保留一个窗口的原文，其他窗口改成窗口级变动（'BTC −15.12% MTD'）并删掉重复句子。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
