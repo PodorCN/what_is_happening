@@ -277,6 +277,8 @@
 | 2026-12-07 | 逻辑 | mtd c1/d 写「six of 11 sectors are still higher」却只点名 technology −2.85% 与 consumer discretionary −2.46% 两个下跌板块；同档 HEAT 实为 5 个下跌（financials −1.09、materials −0.23、industrials −0.02 被漏掉） | 写「N of 11 sectors are higher」时 c1/d 必须点名 11−N 个全部下跌板块（逐个对同档 HEAT 的符号），或删掉计数改用「the biggest laggards were …」；c1/d 与同档 step 的下跌名单必须完全一致 |
 | 2026-12-07 | 引用 | ytd ② s3 写「with a quarter-point hike priced」，但 ytd ② news 只有 Treasury 收益率与 FOMC 日历，无任何定价（CME FedWatch/CNBC）事实；该定价句只在 mtd ② n4 有源 | 每个窗口档的利率链要写「quarter-point hike priced / 4.00%-4.25%」必须在该档 news 挂一条含该句的 CNBC/FedWatch fact；挂不上就删掉 priced 分句，只写「the 12/8-9 FOMC is the next gate」——别的档有源不等于本档有源 |
 | 2026-12-07 | 引用 | today c4 写「Nvidia's 10-Q is due by 12/9」，但 today ① n0 只写「was due 12/4」，没有 12b-25 五天延期的句子；12/9 的 FOMC fact 不能背书 Nvidia 的截止日 | c4 里每个具体日期必须在同档 news.fact 有对应事实：SEC 截止日类写进 12b-25 fact（「the Form 12b-25 gives until 12/9, the fifth calendar day after the 12/4 deadline」），否则 c4 改写成「due within the five-day extension period」 |
+| 2026-12-09 | 数字 | today ② steps[0]「Micron jumped 11.13% to $739.08」与同链 news 的 $739.08 / $665.15 现算 +11.11% 差 0.02pp | 单一个股涨跌幅必须用同链 news 的两个收盘价现算并四舍五入两位：写 step 前把 close/prev 代入 (close/prev−1)×100，与 news.fact 的百分数逐字对上 |
+| 2026-12-09 | 引用 | today ① 的 n8/n9/n10 三条日历项（next FOMC 1/26-27、CPI 12/10、Waller/Cook 12/11）没有对应 step，只服务 c4 | 每条 news 必须能在同链某个 step 找到同主语：日历项要么在该链加一个 forward-calendar step（点名具体日期），要么从该链 news 删除；定稿前逐链列出 news 主语与 steps 主语求交，空集即改 |
 
 ## 链结构（主链 / 辅链）
 
@@ -338,6 +340,8 @@
 | 2026-12-04 | 逻辑 | mtd ③ s1 在窗口链复述 today 的 −6,000/4.0% payroll print（LESSONS 12/03 F5 同型复发） | 窗口链对已发生的当日数据只写「already delivered」，不带具体 print；print 数字只留 today 档，窗口链的 news 同步删除该条 |
 | 2026-12-04 | 逻辑 | ytd ③ 标题「AI Repriced」、d「AI and energy」但 steps 只有 gold/BTC/Brent/WTI/DXY，无 AI/energy 个股；且与主链 ① 的 AI 主题重复 | 链标题与 d 的每个对象必须在同链 steps 出现，且不得与主链同主题：把链按实际 steps 命名（Gold and Crypto Bled, Oil Held），AI/energy 只留主链 |
 | 2026-12-04 | 逻辑 | today ② d「the dollar barely moved」但 ② steps 无 DXY（DXY 只在 ⑤ s1）；LESSONS 12/03 F10 同型复发 | d 的每个对象必须在同链 steps 出现：补 DXY step/news 或从 d 删该分句；定稿前把 d 的主语逐个对照 steps 主语 |
+| 2026-12-09 | 逻辑 | today ③ steps[3]「Consumer discretionary fell 0.41% (XLY) with Petco down 24.26%」不服务 ③ d（长端利率/美元/黄金），Petco 也不是 S&P 500/XLY 成分股 | 每条 step 必须能回答「它如何支撑本链 d」：不服务 d 的板块/个股句移到该板块的主场链（today 的板块分化归 ②），且只引用指数/板块成分股；删 step 时同链孤立 news 一并移走 |
+| 2026-12-09 | 逻辑 | mtd ②/③ steps 都写 DXY +0.12% at 104.566；mtd/qtd/ytd ③ 的 BTC/DXY 结算 fact 近逐字跨窗口重复（「Bitcoin traded at $49,993.69 at 17:00 ET.」「The dollar index finished at 104.566.」） | 同一期限/同一资产的收盘价与涨跌全档只留主场链一次：mtd 的 DXY 只归 ③（删 ② 的 step 与 fact）；qtd/ytd 的 BTC/DXY fact 必须改写成本窗口基期与变动（「BTC −15.12% from its 11/30 level of $58,898.77」），禁止跨窗口同句复用 |
 
 ## 交付与上线
 
@@ -351,6 +355,7 @@
 | 2026-12-04 | schema | 仓库根留 5 个未跟踪 scratch（check.mjs、fixdata.mjs、fixfx.mjs、mksnap.mjs、urls.txt），一旦 `git add -A` 就会入库 | commit 前 `git status --short` 过滤 `??`：只允许当天 snapshot/data；调试脚本一律移出仓库（scratch 目录），不得留在根目录 |
 | 2026-12-04 | schema | lint 报 6 个 WARN（gold mtd/qtd/ytd 换月基线与 cadcny 三条派生基线），writer 未 commit 所以没有 lint-ack，reviewer 只能记 finding | 每条 WARN 在 commit body 写一行 `lint-ack: <字段> — <理由>`（换月写合约与比例、交叉盘写按腿重建）；改基线后重跑 lint 归零者可省略 |
 | 2026-12-07 | 渲染 | 交付未完成（12/04 同型复发）：snapshots/2026-12-07.json 与 data/2026-12-07.json 仍 untracked，index.html、snapshots/index.json 与 12/04 的 FX 回填仅在作区，origin/main 停在 56d3513（12/04） | 收尾固定顺序：lint 0 error → build-shell → verify → git add data/<DATE>.json snapshots/<DATE>.json snapshots/index.json index.html（含上一交易日 FX 回填的 data/ 与 snapshots/ 文件）→ commit → push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；工具预算不足时先 commit/push 再写文案 |
+| 2026-12-09 | 渲染 | 交付未完成：snapshots/2026-12-09.json 与 data/2026-12-09.json 仍 untracked，index.html、snapshots/index.json 与 12/8 的 FX 回填只在工作区，origin/main 停在 12/08（8115654），线上仍展示 12/08 | 收尾固定顺序：lint 0 error → build-shell → verify → git add 当日 snapshot/data + snapshots/index.json + index.html + 上一交易日 FX 回填文件 → commit → push origin main → `git log --oneline -2` 与 `git rev-parse --short origin/main` 双确认；工具预算不足时先 commit/push 再写文案 |
 
 
 

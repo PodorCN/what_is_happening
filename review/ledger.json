@@ -3959,9 +3959,14 @@
               "rule": "同一期限/同一资产的收盘价与涨跌全档只留主场链一次：mtd 的 DXY 归 ②（或 ③），另一条删掉；qtd/ytd 的 BTC/DXY 结算 fact 只保留一个窗口的原文，其他窗口改成窗口级变动（'BTC −15.12% MTD'）并删掉重复句子。"
             }
           ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
         }
       ],
-      "resolved": false
+      "resolved": true
     }
   ]
 }
