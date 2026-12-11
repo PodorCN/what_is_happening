@@ -2,7 +2,7 @@
   "date": "2026-12-10",
   "updatedAt": "2026-12-10T22:10:00Z",
   "label": "2026-12-10 Thursday close",
-  "foot": "Closing baseline (auto 2026-12-10): SPX 7,046.57 (-2.91% day / -4.06% MTD / -7.91% QTD / +2.94% YTD) · DJI 49,148.59 · IXIC 23,334.34 · 10Y 4.93% / 2Y 4.78% / 30Y 5.30% (Treasury par curve for 12/10; the 12/9 par row was 4.92/4.78/5.31) · WTI 81.91 (January settle -$0.10; MTD base 82.40; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.18 (February settle +$0.48; MTD base 90.44 = February on 11/30, when BZ=F's January bar printed 95.66; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66; YTD base 57.53 = 60.85 x 90.44/95.66) · Gold 3,745.80 (February COMEX settle -$56.00; MTD base 3,665.80 = February on 11/30; QTD base 4,217.01 = 4,186.70 x 3,770.90/3,743.80; YTD base 4,372.53 = 4,341.10 x the same ratio; Yahoo GC=F's later electronic close printed 3,704.70, not the settlement) · BTC 47,351.82 (~17:00 ET; prior 49,993.69 at the same time on 12/9; MTD base 58,898.77 retained — Yahoo's 11/30 UTC bar prints 59,535.66) · VIX 26.23 · DXY 105.693 (+1.08%; highest close of 2026; MTD base 104.436 retained — Yahoo's 11/30 bar now prints 104.39) · Sector and single-name returns computed from Yahoo closes; futures settlement figures from Reuters/AP; FX quotes are ~17:00 ET; the 12/9 FX bars were revised to USD/CAD 1.42473, USD/JPY 160.734, USD/EUR 0.9203, USD/CNY 6.6743 and CAD/CNY 4.684607 (derived from USD/CNY / USD/CAD), and the 12/9 page is backfilled. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (Dec)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
+  "foot": "Closing baseline (auto 2026-12-10): SPX 7,046.57 (-2.91% day / -4.06% MTD / -7.91% QTD / +2.94% YTD) · DJI 49,148.59 · IXIC 23,334.34 · 10Y 4.93% / 2Y 4.78% / 30Y 5.30% (Treasury par curve for 12/10; the 12/9 par row was 4.92/4.78/5.31) · WTI 81.91 (January settle -$0.10; MTD base 82.40; QTD base 87.82 = 9/30 Dec 88.42 x 83.41/83.98) · Brent 90.18 (February settle +$0.48; MTD base 90.44 = February on 11/30, when BZ=F's January bar printed 95.66; QTD base 89.36 = 9/30 Dec 98.03 x 113.43/117.64 x 90.44/95.66; YTD base 57.53 = 60.85 x 90.44/95.66) · Gold 3,745.80 (February COMEX settle -$56.00; MTD base 3,665.80 = February on 11/30; QTD base 4,217.01 = 4,186.70 x 3,770.90/3,743.80; YTD base 4,372.53 = 4,341.10 x the same ratio; Yahoo GC=F's later electronic close printed 3,704.70, not the settlement) · BTC 47,351.82 (~17:00 ET; prior 49,993.69 at the same time on 12/9; MTD base 58,898.77 retained — Yahoo's 11/30 UTC bar prints 59,535.66) · VIX 26.23 · DXY 105.693 (+1.08%; highest close of 2026; MTD base 104.436 retained — Yahoo's 11/30 bar now prints 104.39) · Sector and single-name returns computed from Yahoo closes; futures settlement figures from Reuters/AP; FX quotes are ~17:00 ET; the 12/9 FX bars were revised to USD/CAD 1.42473, USD/JPY 160.734, USD/EUR 0.9203, USD/CNY 6.6743 and CAD/CNY 4.684607 (derived from USD/CNY / USD/CAD), and the 12/9 page is backfilled. The 12/10 FX bars were later revised to USD/CAD 1.42895, USD/JPY 161.094, USD/EUR 0.9181, USD/CNY 6.6739 and CAD/CNY 4.670492 (derived from USD/CNY / USD/CAD), and this page is backfilled. 25-12-31 S&P 6845.5/Dow 48063.29/Nasdaq 23241.99/10Y 4.18%/30Y 4.84%/2Y 3.47%/WTI 57.42/Brent 60.85 (front-month back series; YTD roll-adjusted base 57.53)/Gold 4341.10 · 26-06-30 S&P 7499.36/10Y 4.44% · 26-08-31 S&P 7686.14/10Y 4.75% · 26-09-30 S&P 7651.54/Dow 50906.05/Nasdaq 26861.06/10Y 5.29%/30Y 5.64%/2Y 4.88%/WTI $88.42 (Dec)/Brent $98.03 (Dec; QTD roll-adj. 94.52)/Gold $4186.70 (Dec)/BTC $83553.85/VIX 16.34. For information only - not investment advice.",
   "P": {
     "today": {
       "h": "The AI Buildout Hit a Financing Wall",
@@ -3042,7 +3042,7 @@
           ],
           [
             "2026-12-10",
-            1.43975
+            1.42895
           ]
         ]
       },
@@ -4033,7 +4033,7 @@
           ],
           [
             "2026-12-10",
-            161.593
+            161.094
           ]
         ]
       },
@@ -5025,7 +5025,7 @@
           ],
           [
             "2026-12-10",
-            0.9286
+            0.9181
           ]
         ]
       },
@@ -6016,7 +6016,7 @@
           ],
           [
             "2026-12-10",
-            6.6685
+            6.6739
           ]
         ]
       },
@@ -7007,7 +7007,7 @@
           ],
           [
             "2026-12-10",
-            4.631707
+            4.670492
           ]
         ]
       }
