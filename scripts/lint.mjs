@@ -120,8 +120,11 @@ for (const tier of WIN) {
     const out = vals.filter(v => v > 3 && v < 7 && (v < lo - 1e-9 || v > hi + 1e-9));
     if (out.length) W(`${tier}`, `断言 "${band[0]}"，但本档自己写的 10Y 值 ${[...new Set(out)].join("/")}% 落在区间外——删掉 band 说法或改写区间`);
   }
+}
 
-  // ---------- 7. news 日期标签 vs 正文星期 ----------
+// ---------- 7. news 日期标签 vs 正文星期（四档） ----------
+for (const tier of ["today", ...WIN]) {
+  const p = snap.P[tier];
   (p.chains || []).forEach((c, i) => (c.news || []).forEach((n, j) => {
     const m = String(n.time || "").match(/^(\d{1,2})\/(\d{1,2})/);
     if (!m) return;

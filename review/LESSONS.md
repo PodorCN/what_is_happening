@@ -56,6 +56,7 @@
 | 2026-12-02 | 数字 | FX CAD/CNY 12/2 收 4.6818，与同页 USD/CAD 1.4232、USD/CNY 6.6505 隐含的 4.6729 差 0.19%，与 Yahoo CADCNY=X 日线 4.6642 差 0.38%；面板日变动 +0.34% 按两条腿应为 +0.14% | 交叉盘落盘前用两条腿现算（CAD/CNY = USD/CNY ÷ USD/CAD），与抓取值差 >0.1% 就用推导值或重取；FX 面板 day% 必须与同页两条腿自洽（fetch.mjs 已改为按腿重建 cadcny series/closes/computed） |
 | 2026-12-04 | 数据 | 10Y/2Y 日变动三套口径：tbl/kpi/HEAT/c1/②s2 写 -8/-8bp，②n2/n3 写 5.076/4.862（=-6/-6bp），foot 写 7/8/5bp；根因是 12/3 的 CNBC 收盘事后被修订（5.091/4.879/5.426 → 5.076/4.862/5.418），两个基期混用 | 收益率日变动全文件只用一个基期：采用修订后收盘就先把上一日 snapshot/data 的 10Y/2Y/30Y 整表回写（tbl/kpi/HEAT/四档链/2s10s/2s30s/foot），再重算当日 bp；lint 的 `today.tbl 期初 == data prev` 必须过，grep 旧值应为 0 |
 | 2026-12-04 | 数字 | qtd ③ n0 写 gold「down 10.28% from its 9/30 settlement of $4,186.70」：3,783.30/4,186.70−1 = −9.64%，−10.28% 只能配 roll-adjusted 基期 4,217.01；raw 与 adjusted 两个数混在同一句 | 换月品种的百分比必须与基期同口径：raw 基期配 raw 百分比（4,186.70 → −9.64%），roll-adjusted 基期配 adjusted 百分比（4,217.01 → −10.28%）；news.fact 只写结算价，基期与派生百分比留在 step/foot |
+| 2026-12-10 | 取数 | mtd ③ s0 写黄金「2.18% higher … a roll-adjusted comparison」，但 11/30 基期 3,665.80 与 12/10 期末 3,745.80 都是 February 合约（data.gold.mtdBase=3665.8、foot 注明 February on 11/30），没有换月回补；roll-adjusted 只属于 QTD 的 4,217.01 基期 | 写「roll-adjusted」前核对基期与期末的合约月份：同一合约（本次 MTD 3,665.80→3,745.80）不得标 roll-adjusted；只有基期经过比例回补（本次 QTD 4,217.01 = 4,186.70 × 3,770.90/3,743.80）才可写该词 |
 
 
 ## 取数前提
@@ -279,6 +280,10 @@
 | 2026-12-07 | 引用 | today c4 写「Nvidia's 10-Q is due by 12/9」，但 today ① n0 只写「was due 12/4」，没有 12b-25 五天延期的句子；12/9 的 FOMC fact 不能背书 Nvidia 的截止日 | c4 里每个具体日期必须在同档 news.fact 有对应事实：SEC 截止日类写进 12b-25 fact（「the Form 12b-25 gives until 12/9, the fifth calendar day after the 12/4 deadline」），否则 c4 改写成「due within the five-day extension period」 |
 | 2026-12-09 | 数字 | today ② steps[0]「Micron jumped 11.13% to $739.08」与同链 news 的 $739.08 / $665.15 现算 +11.11% 差 0.02pp | 单一个股涨跌幅必须用同链 news 的两个收盘价现算并四舍五入两位：写 step 前把 close/prev 代入 (close/prev−1)×100，与 news.fact 的百分数逐字对上 |
 | 2026-12-09 | 引用 | today ① 的 n8/n9/n10 三条日历项（next FOMC 1/26-27、CPI 12/10、Waller/Cook 12/11）没有对应 step，只服务 c4 | 每条 news 必须能在同链某个 step 找到同主语：日历项要么在该链加一个 forward-calendar step（点名具体日期），要么从该链 news 删除；定稿前逐链列出 news 主语与 steps 主语求交，空集即改 |
+| 2026-12-10 | 逻辑 | today ③ s3「Nine FOMC members penciled two more quarter-point hikes, and eight of them penciled a third」把 SEP 2027 两个独立档位写成子集：SEP 表为 9 人 4.625%（两次）、8 人 4.875%（三次）、1 人 3.625%（共 18 人），8 人不是 9 人中的 8 人 | 写 FOMC 点阵分布前按 SEP 表逐档计数并写清关系（9 人两次 / 8 人三次 / 1 人降息）；禁止用「eight of them」把独立档位写成子集，引用稿的「of them」一律改写为「eight others」 |
+| 2026-12-10 | 引用 | today ② n8 的 Nvidia 10-Q news.time 写 12/10，但 fact 与来源均写「filed late Wednesday」（12/9）；同档 ① n8 的 ICE BofA 条「as of Wednesday」同病 | news.time 写事件发生日：前一晚发生的事件标前一晚（本次 12/9），当日市场反应另起一条；定稿前核对 fact 内的星期/日期与 time 一致（lint 规则 7 已扩到 today 档） `[lint]` |
+| 2026-12-10 | 逻辑 | qtd c4 与 qtd ② d 写「the long end is still the only duration that paid」，但同档 ② s0 自己写 2Y 也从 4.88% 降到 4.78%（-10bp，价格回报为正）——paid 的期限不止长端 | 写「only … paid」前把 2Y/10Y/30Y 的 bp 变动列全：负 bp 都是正价格回报；2Y 也下行时改写「the long end paid the most」，不得用 only |
+| 2026-12-10 | 引用 | today ② s2「giving back part of Wednesday's 11.11% jump」（MU）与 ④ s5「giving back Wednesday's 5.44% rally」（BTC）是 12/9 的跨日数字，今日同链 news 无对应 fact（已补 12/9 的 MU/BTC history 条） | today 链引用前一日涨跌幅时必须在同链 news 重挂一条昨日收盘 fact（time 12/9、u 用 Yahoo MU/BTC history），或删掉具体数字改写「Wednesday's jump/rally」；跨日数字不得无当日来源 |
 
 ## 链结构（主链 / 辅链）
 

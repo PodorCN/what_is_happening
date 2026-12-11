@@ -188,7 +188,7 @@
               "u": "https://finance.yahoo.com/quote/NBIS/history"
             },
             {
-              "time": "12/10",
+              "time": "12/9",
               "fact": "The ICE BofA CCC & Lower US High Yield Index had an effective yield of 18.37% as of Wednesday, and Goldman Sachs said the stress should not spill over into the broader high-yield market.",
               "src": "CNBC",
               "u": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
@@ -274,7 +274,7 @@
               "u": "https://finance.yahoo.com/quote/NVDA/history"
             },
             {
-              "time": "12/10",
+              "time": "12/9",
               "fact": "Nvidia's delayed quarterly report, filed late Wednesday, did not restate past results but catalogued shareholder lawsuits and government investigations.",
               "src": "Investopedia",
               "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12102026-12363209"
@@ -290,6 +290,12 @@
               "fact": "Broadcom reported fourth-quarter revenue of $35.44 billion, up 97% from a year earlier, with AI semiconductor revenue of $22.3 billion up 245%.",
               "src": "PR Newswire",
               "u": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html"
+            },
+            {
+              "time": "12/9",
+              "fact": "Micron Technology closed at $739.08, up 11.11% from $665.15.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/MU/history"
             }
           ]
         },
@@ -299,7 +305,7 @@
             "November CPI fell 0.1% m/m, the first decline since June, and rose 3.7% y/y, both in line; core rose 0.2% m/m and 2.9% y/y, matching the year's high.",
             "The Treasury curve barely moved: the 10-year rose 1bp to 4.93%, the 2-year held at 4.78% and the 30-year eased 1bp to 5.30%; 2s10s widened 1bp to 15bp.",
             "The dollar index rose 1.08% to 105.693, its highest close of 2026, as the market kept the Fed's two-hike 2027 path.",
-            "Nine FOMC members penciled two more quarter-point hikes, and eight of them penciled a third, per the 12/9 projections; President Trump called the policy 'INSANE' on Truth Social.",
+            "Nine FOMC members penciled two more quarter-point hikes, and eight others penciled a third, per the 12/9 projections; President Trump called the policy 'INSANE' on Truth Social.",
             "Gold's February contract settled $56.00 lower at $3,745.80, down 1.47%; spot fell 3.3% to $3,709.57 by 2:17 p.m. ET, heading for its biggest daily drop since 10/30."
           ],
           "d": "With core inflation stuck at 2.9% and the Fed's dots unchanged, the dollar made a 2026 high and gold paid for it, while Treasuries barely moved.",
@@ -455,6 +461,12 @@
               "fact": "Coinbase closed at $100.59, down 6.33% from $107.39.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/COIN/history"
+            },
+            {
+              "time": "12/9",
+              "fact": "Bitcoin traded at $49,993.69 at 17:00 ET on 12/9, up 5.44% from $47,413.88 at the same time on 12/8.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/BTC-USD/history"
             }
           ]
         },
@@ -721,7 +733,7 @@
         {
           "t": "③ Gold Is December's Only Winner",
           "steps": [
-            "Gold is 2.18% higher at $3,745.80 on the February contract, a roll-adjusted comparison.",
+            "Gold is 2.18% higher at $3,745.80 on the February contract.",
             "Brent is 0.29% lower at $90.18 on the February contract; the 11/30 base is $90.44.",
             "WTI is 0.59% lower at $81.91.",
             "Bitcoin is 19.60% lower at $47,352."
@@ -937,7 +949,7 @@
         7046.57
       ],
       "c1": "<p>Q4 is a technology drawdown with a thinner bid underneath. The S&P 500 is <b>7.91%</b> below its 9/30 base at 7,046.57, the Nasdaq 13.13% below and the Dow 3.45% below; eight of 11 sectors are higher, led by staples +11.55% (XLP), utilities +8.72% (XLU) and health +6.66% (XLV), while technology -21.23% (XLK), industrials -2.71% (XLI) and communications -1.30% (XLC) are down.</p><p>The quarter's low was 6,910.39 on 11/20, and the S&P is 1.97% above it. The 10-year is 36bp lower at 4.93%; gold is 11.17% lower and bitcoin 43.33% lower.</p>",
-      "c4": "<ul class='play'><li><b>Eight sectors are above their 9/30 levels.</b> Staples +11.55%, utilities +8.72% and health +6.66% lead.</li><li><b>Technology is 21.23% lower.</b> Industrials -2.71% and communications -1.30% have also slipped below the line.</li><li><b>The Q4 low was 6,910.39 on 11/20.</b> The S&P is 136.18 points above it.</li><li><b>The 10-year is 36bp lower.</b> The long end is still the quarter's only duration that paid.</li></ul>",
+      "c4": "<ul class='play'><li><b>Eight sectors are above their 9/30 levels.</b> Staples +11.55%, utilities +8.72% and health +6.66% lead.</li><li><b>Technology is 21.23% lower.</b> Industrials -2.71% and communications -1.30% have also slipped below the line.</li><li><b>The Q4 low was 6,910.39 on 11/20.</b> The S&P is 136.18 points above it.</li><li><b>The 10-year is 36bp lower.</b> The long end paid the most of any duration.</li></ul>",
       "chains": [
         {
           "t": "① Q4 Is a Tech Drawdown, and the Bid Is Thinning",
@@ -1033,7 +1045,7 @@
             "The long end did most of the work: 36bp at the 10-year against 10bp at the 2-year.",
             "The 12/9 FOMC is behind; the next test is the 2027 dot path."
           ],
-          "d": "Q4's bond bid survived a hike, the curve is flatter, and the long end is still the only duration that paid.",
+          "d": "Q4's bond bid survived a hike, the curve is flatter, and the long end paid the most.",
           "news": [
             {
               "time": "12/10",

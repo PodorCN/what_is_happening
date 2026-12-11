@@ -4018,9 +4018,14 @@
               "rule": "today 链引用前一日涨跌幅时必须在同链 news 重挂一条昨日收盘 fact（time 12/9、u 用 Yahoo MU/BTC history），或删掉具体数字改写 'Wednesday's jump/rally'；跨日数字不得无当日来源。"
             }
           ]
+        },
+        {
+          "round": 2,
+          "verdict": "PASS",
+          "findings": []
         }
       ],
-      "resolved": false
+      "resolved": true
     }
   ]
 }
