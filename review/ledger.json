@@ -4026,6 +4026,92 @@
         }
       ],
       "resolved": true
+    },
+    {
+      "date": "2026-12-11",
+      "reviewedAt": "2026-12-11T18:41:30-05:00",
+      "verdict": "PASS",
+      "rounds": [
+        {
+          "round": 1,
+          "verdict": "PASS",
+          "findings": [
+            {
+              "id": "F1",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "mtd ③ 标题「Gold Is December's Only Winner」在窗口层面不成立：同一档 ② s2 写 dollar index +1.02%、① s2 写 communications +1.57%，两者都是 12 月的正收益；d 里用「among the four」限定，但标题没有限定资产类别。",
+              "evidence": "P.mtd.chains[2].t / d vs 同档 chains[1].steps[2]（DXY 105.498 +1.02%）与 chains[0].steps[2]（XLC +1.57%）；HEAT.mtd Commodities 组另有 DXY +1.02。",
+              "rule": "链标题写 Only Winner / only positive 前，把同档 HEAT 的 DXY、11 个板块与四个商品的符号全部数一遍；只有商品组内唯一为正时标题必须限定为「December's only winning commodity」。"
+            },
+            {
+              "id": "F2",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "三个窗口档的①链把指数收盘的 news 删掉了，但 steps 仍逐个引用这些数字：mtd ① s0/s1（S&P -3.79%、Nasdaq -3.64%、Dow -3.60%、Russell -3.82%）、qtd ① s0/s3/s4、ytd ① s0/s3（含 Nasdaq -14.54% 距 10/6 纪录）在本档 news 里都没有 fact 可对。",
+              "evidence": "mtd ① 只剩 XLC/XLE/XLF/RSP/SPY 五条（12/10 同档有 11 条，含 S&P/Nasdaq/Dow/Russell 收盘）；qtd ① 只剩 XLK/XLE/XLI/XLP/XLV（12/10 有 12 条）；ytd ① 只剩 XLE/XLV/XLP/XLC/XLY（12/10 有 14 条）。",
+              "rule": "删 news 前逐链跑「steps 里出现的数字 − news.fact 里出现的数字」差集，差集非空就不能删；每条 step 的指数收盘至少保留一条对应 /quote/<SYM>/history fact。"
+            },
+            {
+              "id": "F3",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "ytd ③ s3「Gold is 29.61% below its January record of $5,318.40」与 s4「Bitcoin is about 62% below its October 2025 record above $126,000」今日没有对应的 news；12/10 同档有 n5（Morningstar，1/29/2026 纪录）与 n6（CNBC，10/2025 纪录）为同一对 step 背书。",
+              "evidence": "P.ytd.chains[2] 今日 news 仅 n0 金结算/n1 BTC/n2 Brent/n3 WTI/n4 DXY；快照 2026-12-10.json P.ytd.chains[2].news[4]/[5] 即这两条纪录 fact。",
+              "rule": "历史锚点（纪录高点、前高日期）每出现一次就要在本档 news 重挂一条含该数字的静态源；跨日沿用不得只留 step 不留 fact。"
+            },
+            {
+              "id": "F4",
+              "severity": "minor",
+              "category": "schema",
+              "symptom": "同 URL 同句跨档逐字复用：'The February COMEX gold contract settled at $3,743.70.' 在 today/mtd/qtd/ytd 各出现一次（共 4 次），'Brent's February contract settled at $84.77.' 与 'WTI's January contract settled at $77.20.' 在 mtd/qtd/ytd 各出现一次（各 3 次），URL 分别为 katsgrain 与 fnnews。",
+              "evidence": "逐档 news.fact 精确比对：gold 4 条完全一致、Brent 3 条、WTI 3 条；BTC/DXY 的 fact 已按窗口改写（20.75%/44.14%/46.66%、1.02%/3.99%/7.34%），说明改写是可行的。",
+              "rule": "窗口档的结算 fact 必须写成「本窗口基期价与变动」（例：'Brent is 6.27% lower than its 11/30 base of $90.44'），同一 URL 的同一句全文件只留一处。"
+            },
+            {
+              "id": "F5",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "银行熊市两天两种说法：12/10 写 KBW Bank ETF「is more than 20% below its recent high」（已在熊市），12/11 写「its first bear market since last year's tariff turbulence」/「confirming a bear market」，读者会读成今天才首次进入。",
+              "evidence": "snapshots/2026-12-10.json P.today.chains[3].steps[2] vs snapshots/2026-12-11.json P.today.chains[2].steps[0]/[1]（S&P 500 bank index -20.6%、KBW -1.3%）。",
+              "rule": "写 first / entered a bear market 前先 grep 上一交易日快照的 bank / 20% 段落；昨天已写过 >20% below 就改写为「the index closed 20.6% below its record, extending a bear market already in place since <日期>」并点名两个 gauge。"
+            },
+            {
+              "id": "F6",
+              "severity": "minor",
+              "category": "逻辑",
+              "symptom": "三条链的 d 引用了同链 steps 里没有的对象：today ③ d「even as tech rallied」（③ steps 只有银行与 Fed 发言，tech 在 ②）、today ④ d「whether AI financing stabilizes」（④ steps 无 AI 融资，在 ②）、ytd ① d「the AI complex has given back most of its lead」（① steps 未出现 AI/tech，也没有其峰值）。",
+              "evidence": "P.today.chains[2].d / chains[3].d、P.ytd.chains[0].d 与各自 steps 主语求交为空；LESSONS 2026-12-03 F10、2026-12-04 F8 同型。",
+              "rule": "落盘前把每条 d 的主语逐个对同链 steps：对不上的要么补 step+news，要么从 d 删掉该分句（今天 ③ 写「even as the Nasdaq rose」并把 ① s5 的数字带上，④ 与 ytd ① 直接删 AI 分句）。"
+            },
+            {
+              "id": "F7",
+              "severity": "minor",
+              "category": "引用",
+              "symptom": "today ① n8（AP 周线：S&P -3.2%、Dow -3.5%、Nasdaq -2.5%）在 ① 的六个 step 里没有对应句，只服务 c1 的「Both the S&P 500 and the Dow still lost more than 3% for the week」。",
+              "evidence": "P.today.chains[0].news[8] vs steps[0..5]；LESSONS 2026-12-09 F4 为反向同型（news 无 step）。",
+              "rule": "每条 news 必须能在同链某个 step 找到同主语：周线 fact 要么在 ① 加一个「For the week…」step，要么移到只讲周线的位置；定稿前逐链列出 news 主语与 steps 主语求交，空集即改。"
+            },
+            {
+              "id": "F8",
+              "severity": "minor",
+              "category": "取数",
+              "symptom": "Currencies 卡片与同页 DXY 方向相反：DXY 收 105.498（-0.18%），四个美元对里 USD/CAD +0.65%、USD/EUR +0.94%、USD/JPY +0.17%（仅 USD/CNY -0.02%），读者同时看到「美元指数跌」和「美元对主要货币全涨」；12/10 的回填还把 USD/EUR 从 0.9286（+0.90%）改成 0.9181（-0.24%），而当日 DXY +1.08%。",
+              "evidence": "HEAT.today DXY 105.50 -0.18 vs FX.pairs 末两点（USD/EUR 0.9181→0.9267、USD/CAD 1.42895→1.4382）；全 37 个有 FX 的 data 文件里，DXY 与 USD/EUR 当日变动同向占 73%，最大两次背离正是 12/10（gap 1.32pp）与 12/11（1.12pp）。",
+              "rule": "每日 FX 落盘后现算 DXY 与 USD/EUR 的当日方向：反向且 |gap|>0.5pp 时先核对伦敦日 bar 与 ET 日 bar 的对齐（必要时用实时报价重取），确认后仍背离就在 foot 注明两个口径的时点差，不得让两个未标注的美元信号并置。"
+            },
+            {
+              "id": "F9",
+              "severity": "minor",
+              "category": "数字",
+              "symptom": "ytd ③ s4「Bitcoin is about 62% below its October 2025 record above $126,000」：按 126,000（该口径的下限）现算 46,676.96/126,000−1 = -62.95%，真实纪录更高则跌幅更大，「about 62%」低报约 1pp。",
+              "evidence": "data/2026-12-11.json closes.btc.today = 46,676.96；快照同一 step 自写纪录「above $126,000」。",
+              "rule": "写「about N%」前用未取整现值 ÷ 纪录价现算，|算值−N|>0.5pp 就改用算值或「nearly two-thirds」这类不带数字的说法。"
+            }
+          ]
+        }
+      ],
+      "resolved": false
     }
   ]
 }
