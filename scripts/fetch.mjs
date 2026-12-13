@@ -5,7 +5,7 @@
 // 选项: --prev-only        只补 prev/dayPct
 //       --ext-only         只重拉 ext 块（板块/超大盘/因子/信用/美债/FRED），不动 closes
 //       --extra=ORCL,ADBE  把财报股/异动股加进 ext.equity（group "extra"），正文可用 {{orcl.day}} 引用
-// 早上 7 点跑（DATE = 上一交易日）时，期货日线已修订为结算价、FX 的 DATE bar 已定稿——比 17:00 跑可靠。
+// 清晨 04:30 跑（DATE = 上一交易日）时，期货日线已修订为结算价、FX 的 DATE bar 已定稿——比 17:00 跑可靠。
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "fs";
 import { fetchExt } from "./lib/ext.mjs";

@@ -586,7 +586,7 @@ if (snap.v >= 2) {
   else {
     const [d, hm] = String(pm.asOfET || "").split(" ");
     if (d !== snap.briefFor) W("AUTO.premarket", `盘前取数日期 ${d} ≠ briefFor ${snap.briefFor}（补发/回填可忽略，否则重跑 premarket.mjs）`);
-    else if (hm < "05:00" || hm > "09:30") W("AUTO.premarket", `盘前取数时间 ${hm} ET 不在 05:00–09:30`);
+    else if (hm < "04:00" || hm > "09:30") W("AUTO.premarket", `盘前取数时间 ${hm} ET 不在 04:00–09:30`);
   }
   if (!plain(T.c4)) E("today.c4", "What to watch 为空");
   (T.calendar || []).forEach((c, i) => {

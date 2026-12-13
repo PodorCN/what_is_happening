@@ -1,6 +1,6 @@
 # Agent — 每日 Morning Brief（Bay Street Updates）生成流程
 
-> **目标**：每个交易日早上 7:00（多伦多/纽约时间）产出一份给投资团队的晨报：
+> **目标**：每个交易日早上 **6:30（多伦多/纽约时间）前全部就绪**（网页 + 一页打印讲稿，已复审、期货已刷新）的晨报：
 > ① **What Happened** —— 上一交易日（周一 = 上一整周）的股市 1 分钟口播总结；
 > ② **Today's Outlook** —— 股指期货与隔夜海外、今天的数据/财报日历、今天要盯的 3–5 件事；
 > 其余（MTD/QTD/YTD 窗口、链、热力图、利率/信用/Fed 定价、因子/广度、thesis log）是支撑材料。
@@ -198,7 +198,7 @@ fill.mjs 输出的快照另含：`v: 2`、`mode`（daily/weekly）、`AUTO`（mo
 > - `snapshots/DATE.json` 已存在且是 v2（有 `"v": 2`）→ **已发过：跳过并说明**（正常情况，不是失败）。
 > - 已存在但是 v1（17:00 旧流程写的，例如 2026-12-11）→ 升级：以旧快照的窗口档与链为底稿写 `drafts/DATE.json`，data 用 `--ext-only` 补齐，其余照下面跑。
 > - 不存在 → 照下面跑。
-> 7:00 跑的好处：期货日线已修订成结算价、FX 的 DATE bar 已定稿、Treasury par curve 已发布——17:00 流程的大部分取数错误不会再出现。
+> 清晨跑的好处：期货日线已修订成结算价、FX 的 DATE bar 已定稿、Treasury par curve 已发布——17:00 流程的大部分取数错误不会再出现。
 
 ```bash
 eval "$(node scripts/lib/calendar.mjs | node -e 'const j=JSON.parse(require("fs").readFileSync(0));console.log(`DATE=${j.closeDate}; BRIEF=${j.briefFor}; MODE=${j.mode}`)')"
@@ -206,7 +206,7 @@ eval "$(node scripts/lib/calendar.mjs | node -e 'const j=JSON.parse(require("fs"
 # 1) 收盘数（已有 data/$DATE.json 说明人工定稿过 → 只补 ext，不覆盖结算价/换月基期）
 [ -f data/$DATE.json ] && node scripts/fetch.mjs $DATE --ext-only --extra=TKR1,TKR2 || node scripts/fetch.mjs $DATE --extra=TKR1,TKR2
 node scripts/build.mjs $DATE        # 校准表；dayPct=null → fetch.mjs $DATE --prev-only
-# 2) 盘前（必须在 7:00–9:30 ET 之间跑，表头显示取数时间）
+# 2) 盘前（04:00–09:30 ET 之间跑，表头显示取数时间；06:00 的 fixer 任务会再刷新一次）
 node scripts/premarket.mjs $DATE
 # 3) 读新闻（§1）+ 查今天的日历（§0.1），写 drafts/$DATE.json（复制昨天的草稿或 drafts/TEMPLATE.json）
 #    snapshots/index.json 末尾追加 "$DATE"（升序、不重复）
@@ -241,16 +241,16 @@ git push origin main
 
 Hermes 里每个任务的 prompt 只写一句"按 agent.md §5 的 <writer|reviewer|fixer> 任务执行"，具体步骤以这里为准（改流程只改这一节，不用动 Hermes）。
 
-### writer（07:00）
+### writer（04:30）
 1. `node scripts/lib/calendar.mjs` → today / closeDate / briefFor / mode。briefFor ≠ today（休市）→ 回复"今天休市"结束；`snapshots/<closeDate>.json` 已是 v2 → 回复"已发过"结束；是 v1 → 按 §4 升级。下文 DATE = closeDate。
 2. 读 `review/PRINCIPLES.md`。按 §1 收集上一交易日（weekly = 整周）的新闻：主驱动、显著个股、财报股；以及今天 ET 的数据/财报/Fed·BoC 讲话（时间、共识、前值、出处）。
 3. 拉数：`data/DATE.json` 已存在 → `fetch.mjs DATE --ext-only --extra=<财报股>`，否则 `fetch.mjs DATE --extra=<财报股>`；再跑 `build.mjs DATE`、`premarket.mjs DATE`。
 4. 按 §0.1 写 `drafts/DATE.json`（复制上一份草稿或 TEMPLATE）：tone、c1（1 分钟）、speak（20 秒）、calendar、c4、earnings（含 name）、THESIS、窗口档按 §2.5 重写。数字全用 `{{token}}`，表格写 `"auto"`；不编 URL 不编数字。
 5. `snapshots/index.json` 追加 DATE → `fill` → `print`（必须 1 页）→ `lint`（0 ERROR；WARN 修掉或写 lint-ack）→ `build-shell` → `verify`。
-6. 按 §4 的 git 命令提交 `brief(DATE→briefFor): 主线一句话` 并 push，最晚 07:40。
+6. 按 §4 的 git 命令提交 `brief(DATE→briefFor): 主线一句话` 并 push，最晚 05:25。
 7. 输出给 reviewer：DATE、briefFor、mode、commit、WARN/ack、最没把握的 1–3 处。
 
-### reviewer（07:45）
+### reviewer（05:30）
 writer 跳过 → 回复"无需复审"结束。只读不写业务文件（drafts/、snapshots/、data/）。
 1. `lint.mjs DATE`：ERROR 记 major；WARN 没有成立的 lint-ack → 记 finding。
 2. 按 §7 必查项复审，时间优先给：定调 vs 数据方向 → 主驱动能否解释股债油汇 → 是否漏掉重大事件或超大盘大幅异动 → Outlook 日历时间/共识/出处、speak 能否照念 → 无 data 来源的数字是否有出处 → 窗口档 §2.5 → `print/DATE.pdf` 是否 1 页可读。
@@ -258,13 +258,16 @@ writer 跳过 → 回复"无需复审"结束。只读不写业务文件（drafts
 4. 在 `review/ledger.json` 追加记录（resolved:false），跑 `node scripts/review-status.mjs`，提交 `review(DATE): PASS|REVISE (N findings, M major)`（只 add review/ 与 print/），push。
 5. 输出给 fixer：verdict 与每条 finding 的位置和应改值。
 
-### fixer（08:20，仅 REVISE）
-reviewer 判 PASS 或无需复审 → 回复"无需修复"结束。09:25 前必须 push。
+### fixer（06:00，每个交易日都跑：先修 REVISE，再刷新期货）
+writer 跳过（休市/已发过）→ 回复"无需处理"结束。**06:25 前必须 push**——6:30 要能直接打印。
+0. **不管 PASS 还是 REVISE，都刷新盘前**：`node scripts/premarket.mjs DATE`。writer 04:30 拉的期货到会前已过时。
+   speak / c4 里描述期货方向的措辞（"flat" "higher" "lower"）如果与新数字不符，就改 `drafts/DATE.json` 里的措辞（数字本身是 token，会自动更新）。
+   reviewer 判 PASS 时：跳过下面的 1、2、4、5，只做 3，然后 `git add drafts/DATE.json data/DATE.premarket.json snapshots/ index.html print/`，commit `premarket(DATE): refresh HH:MM ET` 并 push（不动 ledger）。
 1. 读 ledger 里 DATE 未 resolved 的 findings，按类修（grep 全草稿同一模式一次修完）。
 2. 只改 `drafts/DATE.json` 或 `data/DATE.json`，不直接改 snapshots/；替换句必须仍带可核对的对象/数字/日期。
 3. `fill` → `print` → `lint` → `build-shell` → `verify`（0 ERROR、1 页）。
 4. 每条 rule 追加进 `review/LESSONS.md`；同类第二次出现评估写进 lint；判断类规则并进 PRINCIPLES（≤30 条）。
-5. ledger 追加一轮 PASS、resolved:true，跑 `review-status.mjs`，提交 `fix(DATE): F1-Fn 一句话` 并 push，`git log --oneline -1` 确认。
+5. ledger 追加一轮 PASS、resolved:true，跑 `review-status.mjs`，`git add drafts/ data/ snapshots/ index.html print/ review/ scripts/`，提交 `fix(DATE): F1-Fn 一句话` 并 push，`git log --oneline -1` 确认。
 
 ## 6. 坑
 
@@ -273,7 +276,7 @@ reviewer 判 PASS 或无需复审 → 回复"无需修复"结束。09:25 前必�
 
 - `^TNX`（10Y）：Yahoo 报价可能是 ×10（52.4）、也可能已是百分数（5.24）；`fetch.mjs` 自动判别（>20 才 ÷10），手工取数先看数量级。
 - **Brent 换月陷阱**：Yahoo `BZ=F` 在换月日会切到下一合约——9/29 序列从 105.28 直接跳到 95.76（-9% 是换月假象，不是真实跌幅）。写快照时 Brent 用新闻口径的前月价并标 `~`（如 `~$102.6`），或注明 most-active；**不要**直接引用 Yahoo 的 Brent 日环比 / MTD%。
-- **7:00 流程**：fetch 在次日早上跑，DATE 的期货 bar 一般已修订为结算价，但仍要与通讯社 settled 句核一次（换月日尤其）。
+- **清晨流程**：fetch 在次日 04:30 左右跑，DATE 的期货 bar 一般已修订为结算价，但仍要与通讯社 settled 句核一次（换月日尤其）。
 - **周基期**：`bases.wtdBase` = 上周最后一个交易日（`calendar.mjs wtdBaseOf`），周报的 `.wtd` token 都以它为分母。
 - **FRED 滞后**：HY/IG OAS 与 TIPS 实际利率通常比 DATE 晚一天，页面标 as of；正文引用时写日期。
 - **未收盘日期 fetch 会返回旧数据**：`today` = 上一交易日收盘（期货/加密等 24h 品种 = 进行中的部分 bar）；生成任何快照前先按 §4 判定 DATE，拿不准就看 Yahoo 日线最后一根 bar 的日期是否 = DATE。
@@ -281,7 +284,7 @@ reviewer 判 PASS 或无需复审 → 回复"无需修复"结束。09:25 前必�
   `fetch.mjs` 现在还会把 `bases.mtdBase/qtdBase` 的**标签**回退到 ≤ 月末/季末的最后一根真实 bar（2026-10-31 周六 → 10/30），
   FX 卡片的基期标签直接跟 data 的 bases 走；`lint.mjs` 会断言每个货币对序列都含这三个基期日期，标签写成日历月末就报 ERROR。
 - Gold 区分期货/现货，本 repo 用期货并注明口径。
-- **FX 收盘口径**：外汇 24 小时交易，没有"收盘价"。Yahoo FX 日线按伦敦日期归档；7:00 流程里 DATE 那根 bar 已在伦敦午夜定稿（旧 17:00 流程取的是 fetch 时点报价），
+- **FX 收盘口径**：外汇 24 小时交易，没有"收盘价"。Yahoo FX 日线按伦敦日期归档；清晨流程里 DATE 那根 bar 已在伦敦午夜定稿（旧 17:00 流程取的是 fetch 时点报价），
   之后 Yahoo 还会继续更新到伦敦午夜——所以**次日重拉时昨天的 FX 值会略有漂移（通常 <0.1%）**，属正常，不算跨日不连续。
   正文写 FX 数字以当天 data 为准，注明 "~NY close" 口径即可。
 - FX 序列只保留周一至周五；美股休市日（感恩节等）外汇照常有 bar，所以 FX 交易日数可能比 S&P 多一天。
@@ -294,7 +297,7 @@ reviewer 判 PASS 或无需复审 → 回复"无需修复"结束。09:25 前必�
 
 ## 7. 复审流程（writer 之后的闭环）
 
-快照不是生成完就算完。每天的自动流程是 **07:00 writer → 07:45 reviewer → 有 REVISE 则 08:20 fixer**（09:30 开盘前结束），见 §5.1。
+快照不是生成完就算完。每天的自动流程是 **04:30 writer → 05:30 reviewer → 06:00 fixer（修 REVISE + 刷新期货）**，06:30 前全部就绪，见 §5.1。
 
 ```
 review/
@@ -304,11 +307,11 @@ review/
 
 **职责边界（三者互不越权）**：
 
-- **writer**（07:00）：只生成 + push 快照。开工前读 `review/PRINCIPLES.md`（LESSONS.md 是档案，查具体品种/口径时再翻）。
-- **reviewer**（07:45）：**只读不写业务文件**。独立复审当天快照，找数据漏洞和前后逻辑错误。
+- **writer**（04:30）：只生成 + push 快照。开工前读 `review/PRINCIPLES.md`（LESSONS.md 是档案，查具体品种/口径时再翻）。
+- **reviewer**（05:30）：**只读不写业务文件**。独立复审当天快照，找数据漏洞和前后逻辑错误。
   - `PASS` → 在 ledger 记一条，结束。
   - `REVISE` → 把每条 finding 写进 ledger（id/severity/category/symptom/evidence/rule），**不改快照**。
-- **fixer**（08:20，有 REVISE 才跑）：读 ledger 里未 resolved 的 findings → 改快照/脚本 →
+- **fixer**（06:00，每天都跑；有 REVISE 才改内容，否则只刷新期货）：读 ledger 里未 resolved 的 findings → 改快照/脚本 →
   **把每条 finding 的 rule 追加进 `review/LESSONS.md`**（这是"记住反馈"的唯一落点）→ 重跑 lint + build-shell + verify → push。
   - **按类修，不按点修**：finding 指出的是一个位置，但同类问题通常在四档里各有一份。修之前先 grep 全文件（四档 + HEAT + news）
     找出同一模式的所有出现，一次修完，并在 commit 里列出额外修到的位置。只修 reviewer 点名的那一处 = 半修。
@@ -355,9 +358,9 @@ review/
 
 | 时间 | job | 作用 |
 |---|---|---|
-| 07:00 | `morning-brief-writer` | 生成 DATE（上一交易日）的晨报并 push（页面显示 Draft） |
-| 07:45 | `morning-brief-reviewer` | 独立复审，PASS/REVISE，只写 review/ |
-| 08:20 | `morning-brief-fixer` | 仅 REVISE 时修，09:30 开盘前完成 |
+| 04:30 | `morning-brief-writer` | 生成 DATE（上一交易日）的晨报并 push（页面显示 Draft），最晚 05:25 |
+| 05:30 | `morning-brief-reviewer` | 独立复审，PASS/REVISE，只写 review/，最晚 05:55 |
+| 06:00 | `morning-brief-fixer` | 修 REVISE（如有）+ 刷新期货 + 重建网页和打印版，**最晚 06:25 push**；6:30 可打印 |
 
 三个 job 在 Hermes cron 里配置（不在本 repo），时区 America/Toronto，周一至周五；用 `context_from` 把 writer 的输出注入 reviewer、reviewer 的输出注入 fixer。
 每个 job 的 prompt 只写"按 agent.md §5 的 <writer|reviewer|fixer> 任务执行"；休市日由 writer 第 1 步判断并跳过。

@@ -1,4 +1,4 @@
-// 盘前快照：股指期货、跨资产、隔夜海外、联邦基金期货隐含利率。早上 7 点（ET）与快照同批跑。
+// 盘前快照：股指期货、跨资产、隔夜海外、联邦基金期货隐含利率。writer（04:30）跑一次，fixer（06:00）会前再刷新一次。
 // 用法: node scripts/premarket.mjs [CLOSE_DATE] [--brief-for=YYYY-MM-DD]
 //   CLOSE_DATE 缺省 = 按今天（ET）推算的上一交易日（lib/calendar.mjs resolveBrief）
 // 输出: data/<CLOSE_DATE>.premarket.json —— 页面 "Today's Outlook" 的期货/隔夜/Fed 定价表全部来自这里，writer 不手填。
