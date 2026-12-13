@@ -6,6 +6,11 @@
     "fetch": "node scripts/fetch.mjs",
     "build": "node scripts/build.mjs",
     "build-shell": "node scripts/build-shell.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "when": "node scripts/lib/calendar.mjs",
+    "premarket": "node scripts/premarket.mjs",
+    "fill": "node scripts/fill.mjs",
+    "lint": "node scripts/lint.mjs",
+    "review-status": "node scripts/review-status.mjs"
   }
 }

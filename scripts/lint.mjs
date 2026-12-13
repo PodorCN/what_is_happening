@@ -2,6 +2,7 @@
 // ERROR → exit 1，禁止 commit；WARN → 逐条修掉，或在 commit body 的 `lint-ack:` 段写明为何保留（reviewer 会核对）
 import { readFileSync, existsSync, readdirSync } from "fs";
 
+import { tradingDaysBetween, briefMode, nextTradingDay } from "./lib/calendar.mjs";
 const DATE = process.argv[2];
 if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE || "")) { console.error("用法: node scripts/lint.mjs YYYY-MM-DD"); process.exit(2); }
 const load = d => JSON.parse(readFileSync(`snapshots/${d}.json`, "utf8"));
@@ -523,6 +524,89 @@ const MIXED_DD = /\b(?:rose|gained|advanced|added|rebounded|rallied)\s+(\d+(?:\.
 for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) for (const sen of sentences(txt)) {
   const m = sen.match(MIXED_DD);
   if (m) W(`${tier}.${k}`, `「${cut(m[0], 60)}」把当日涨幅 ${m[1]}% 与回撤幅度 ${m[2]}% 并置：${m[1]}% 的分母是前一交易日收盘，必须在同句写明基期价，回撤另起一句「the rebound from the low is +x%, still y% below the record」：「${cut(sen)}」`);
+}
+
+
+// ======================= v2 早报规则（snap.v >= 2）+ 交易日完整性 =======================
+// ---------- 26. 占位符必须全部解析（fill.mjs 的产物里不得残留 {{…}}）----------
+{
+  const left = JSON.stringify(snap.P || {}).match(/\{\{[^}]*\}\}/g);
+  if (left) E("P", `残留 ${left.length} 个未解析占位符（如 ${left[0]}）——快照必须由 node scripts/fill.mjs ${DATE} 生成，不要手改 snapshots/`);
+}
+// ---------- 31. 交易日完整性：每个 NYSE 交易日都要有快照，已发布的日子都要有 review 记录 ----------
+{
+  const gapsFile = existsSync("review/known-gaps.json") ? JSON.parse(readFileSync("review/known-gaps.json", "utf8")) : { gaps: {}, unreviewed: {} };
+  const have = new Set(idx);
+  for (const d of tradingDaysBetween(idx[0], DATE))
+    if (!have.has(d) && !gapsFile.gaps?.[d])
+      E("snapshots/index.json", `交易日 ${d} 没有快照——先补写；确实无法补，才在 review/known-gaps.json 写明原因`);
+  if (!have.has(DATE)) E("snapshots/index.json", `${DATE} 不在 index.json`);
+  if (existsSync("review/ledger.json")) {
+    const reviewed = new Set(JSON.parse(readFileSync("review/ledger.json", "utf8")).entries.map(e => e.date));
+    for (const d of idx.filter(d => d < DATE))
+      if (!reviewed.has(d) && !gapsFile.unreviewed?.[d]) W("review/ledger.json", `${d} 已发布但没有 review 记录`);
+  }
+}
+if (snap.v >= 2) {
+  const T = snap.P.today, A = snap.AUTO || {};
+  const plain = s => String(s || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  // ---------- 27. 早报元数据 ----------
+  if (!["risk-on", "risk-off", "mixed"].includes(T.tone)) E("today.tone", `必须是 risk-on / risk-off / mixed（现为 ${T.tone}）`);
+  const wantMode = briefMode(DATE, snap.briefFor || nextTradingDay(DATE));
+  if (snap.mode !== wantMode) E("mode", `briefFor ${snap.briefFor} 对应 ${wantMode}（周一/周首交易日 = weekly），快照写的是 ${snap.mode}`);
+  if (snap.briefFor !== nextTradingDay(DATE)) W("briefFor", `${snap.briefFor} ≠ ${DATE} 的下一交易日 ${nextTradingDay(DATE)}`);
+  // ---------- 28. What Happened = 1 分钟口播（≈150 词/分钟）----------
+  const words = plain(T.c1).split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length;
+  const [lo, hi] = snap.mode === "weekly" ? [130, 240] : [110, 200];
+  if (words > 280) E("today.c1", `${words} 词，超过 1 分钟口播上限（${hi}）太多——砍到 ${lo}-${hi} 词`);
+  else if (words < lo || words > hi) W("today.c1", `${words} 词，1 分钟口播建议 ${lo}-${hi} 词`);
+  // ---------- 29. What Happened 必须覆盖：基调、TSX、显著的等权/市值分化、超大盘大幅异动 ----------
+  const c1 = plain(T.c1), key = snap.mode === "weekly" ? "wtd" : "day";
+  if (!/risk[- ]?(on|off)|risk appetite|defensive|mixed/i.test(c1)) W("today.c1", "没有点明 risk-on / risk-off 基调");
+  if (!/TSX/.test(c1)) W("today.c1", "没有提 TSX（Bay Street 读者）");
+  const M = A.movers || {};
+  const rsp = (M.breadth || []).find(r => r.id === "rsp"), spy = (M.breadth || []).find(r => r.id === "spy");
+  if (rsp && spy && rsp[key] != null && spy[key] != null && Math.abs(rsp[key] - spy[key]) >= 0.5 && !/equal[- ]weight|RSP/i.test(c1))
+    W("today.c1", `等权 vs 市值加权差 ${(rsp[key] - spy[key]).toFixed(2)}pp（≥0.5pp）但正文没提`);
+  const big = snap.mode === "weekly" ? 5 : 3;
+  for (const m of M.mega || []) if (m[key] != null && Math.abs(m[key]) >= big && !new RegExp(`\\b(${m.name}|${m.sym})\\b`, "i").test(c1))
+    W("today.c1", `${m.name} ${m[key] > 0 ? "+" : ""}${m[key]}%（≥${big}%）未在 What Happened 里提到`);
+  // ---------- 28b. Outlook 20 秒口播（≈50 词）；晨报不看 Dow ----------
+  const sw = plain(T.speak).split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length;
+  if (!sw) E("today.speak", "缺 20 秒 Outlook 口播（speak）");
+  else if (sw > 90) E("today.speak", `${sw} 词，20 秒口播上限约 70 词`);
+  else if (sw < 35 || sw > 70) W("today.speak", `${sw} 词，20 秒口播建议 35–70 词`);
+  const dowHits = [];
+  if (/\bDow\b/.test(plain(T.speak))) dowHits.push("today.speak");
+  for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) if (/\bDow\b/.test(txt)) dowHits.push(`${tier}.${k}`);
+  if (dowHits.length) W("Dow", `晨报不看 Dow，${dowHits.length} 处提到：${dowHits.slice(0, 8).join(", ")}${dowHits.length > 8 ? " …" : ""}——删掉或换成 S&P / Nasdaq / Russell / TSX（news.fact 原句不算）`);
+  // ---------- 30. Today's Outlook：盘前数据要新鲜，日历要可核对 ----------
+  const pm = A.premarket;
+  if (!pm) E("AUTO.premarket", `缺盘前数据——先跑 node scripts/premarket.mjs ${DATE} 再 fill`);
+  else {
+    const [d, hm] = String(pm.asOfET || "").split(" ");
+    if (d !== snap.briefFor) W("AUTO.premarket", `盘前取数日期 ${d} ≠ briefFor ${snap.briefFor}（补发/回填可忽略，否则重跑 premarket.mjs）`);
+    else if (hm < "04:00" || hm > "09:30") W("AUTO.premarket", `盘前取数时间 ${hm} ET 不在 04:00–09:30`);
+  }
+  if (!plain(T.c4)) E("today.c4", "What to watch 为空");
+  (T.calendar || []).forEach((c, i) => {
+    if (!c.time || !c.event) E(`today.calendar.${i}`, "缺 time 或 event");
+    if (!c.u) W(`today.calendar.${i}`, `${c.event}: 缺来源链接（经济日历/公司 IR 页）`);
+    if (/CPI|PPI|payroll|jobs|PCE|GDP|retail sales|ISM|claims|PMI|sentiment|housing|durable/i.test(c.event || "") && (c.cons == null || c.cons === "—"))
+      W(`today.calendar.${i}`, `${c.event}: 数据发布应给出市场共识（cons）`);
+  });
+  // ---------- 33. 一页打印版 ----------
+  if (!existsSync(`print/${DATE}.html`)) W("print", `缺 print/${DATE}.html——跑 node scripts/print.mjs ${DATE}`);
+  // ---------- 32. 财报股与 thesis log ----------
+  const pool = [...(M.extra || []), ...(M.mega || []), ...(M.canada || [])];
+  (T.earnings || []).forEach((e, i) => {
+    if (!pool.find(r => r.id === e.key)) E(`today.earnings.${i}`, `${e.tkr}: data 里没有 ${e.key}——fetch 时加 --extra=${e.tkr}`);
+    if (!e.u) W(`today.earnings.${i}`, `${e.tkr}: 缺来源链接`);
+  });
+  (snap.THESIS || []).forEach((t, i) => {
+    if (!["strengthened", "weakened", "unchanged", "invalidated"].includes(t.status)) E(`THESIS.${i}`, `status 必须是 strengthened/weakened/unchanged/invalidated`);
+    if (t.status !== "unchanged" && !String(t.evidence || "").trim()) E(`THESIS.${i}`, `${t.status} 必须写今天的证据（evidence）`);
+  });
 }
 
 for (const e of errs) console.log("ERROR " + e);

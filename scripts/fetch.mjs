@@ -1,9 +1,15 @@
 // 用法: node scripts/fetch.mjs [YYYY-MM-DD]
 // 不依赖任何 npm 包，Node 18+ 直接跑。
 // 数据源: Yahoo Finance v8 chart (免 key) + FRED DGS10 (免 key, 需网络) + Stooq 兜底
-// 输出: data/YYYY-MM-DD.json  { baselines, today, computed MTD/QTD/YTD }
+// 输出: data/YYYY-MM-DD.json  { baselines, today, computed WTD/MTD/QTD/YTD, ext }
+// 选项: --prev-only        只补 prev/dayPct
+//       --ext-only         只重拉 ext 块（板块/超大盘/因子/信用/美债/FRED），不动 closes
+//       --extra=ORCL,ADBE  把财报股/异动股加进 ext.equity（group "extra"），正文可用 {{orcl.day}} 引用
+// 清晨 04:30 跑（DATE = 上一交易日）时，期货日线已修订为结算价、FX 的 DATE bar 已定稿——比 17:00 跑可靠。
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "fs";
+import { fetchExt } from "./lib/ext.mjs";
+import { wtdBaseOf } from "./lib/calendar.mjs";
 
 const SYMBOLS = {
   spx: "^GSPC",
@@ -160,25 +166,80 @@ function backfillPrev(date) {
   console.log(`\nbackfilled prev/dayPct for ${n} symbols in ${fp} (prevDate=${prevDate})`);
 }
 
+// 期货换月回补基期（qtdBaseNote 等）是人工定稿的：同一基期日内从上一交易日 data 继承，避免每天被 Yahoo 原值覆盖
+// （Brent/WTI 基期回退是 review 反复出现的错误：2026-10-07、10-28、11-06）。
+function carryRollBases(out, prevDate) {
+  const fp = `data/${prevDate}.json`;
+  if (!existsSync(fp)) return;
+  const p = JSON.parse(readFileSync(fp, "utf8"));
+  const same = { mtd: p.bases?.mtdBase === out.bases.mtdBase, qtd: p.bases?.qtdBase === out.bases.qtdBase, ytd: (p.bases?.ytd ?? p.bases?.ytdBase) === out.bases.ytd };
+  for (const k of ["wti", "brent", "gold"]) {
+    const a = out.closes[k], b = p.closes?.[k];
+    if (!a || !b) continue;
+    for (const w of ["mtd", "qtd", "ytd"]) {
+      if (!same[w] || !b[w + "BaseNote"]) continue;
+      a[w + "Base"] = b[w + "Base"]; a[w + "BaseRaw"] = b[w + "BaseRaw"]; a[w + "BaseNote"] = b[w + "BaseNote"];
+      out.computed[k][w + "Pct"] = +pct(a.today, a[w + "Base"]).toFixed(2);
+      console.log(`carry ${k}.${w}Base = ${a[w + "Base"]}（${b[w + "BaseNote"]}）→ ${w} ${out.computed[k][w + "Pct"]}%`);
+    }
+  }
+  console.log("⚠ 期货 today 仍是 Yahoo 前月合约：若 DATE 当天发生换月（日变动异常大），按 agent.md §6 Brent/WTI 换月规则更新基期与 note");
+}
+
+// 收益率统一用 Treasury par curve（review 2026-10-19/10-20/10-22：^TNX 与 Treasury 口径混用）
+function applyTreasury(out) {
+  const u = out.ext?.rates?.ust10;
+  if (!u || u.close == null || u.stale) { console.error("WARN 10Y: Treasury par 当日未取到，closes.tnx 仍是 ^TNX——写快照前必须换成 Treasury 值"); return; }
+  if (out.closes.tnx) out.closes.tnxYahoo = { ...out.closes.tnx };
+  out.closes.tnx = { today: u.close, prev: u.prev, wtdBase: u.wtdBase, mtdBase: u.mtdBase, qtdBase: u.qtdBase, ytdBase: u.ytdBase, src: "Treasury par" };
+  const c = out.closes.tnx;
+  out.computed.tnx = { dayPct: +pct(c.today, c.prev).toFixed(2), wtdPct: +pct(c.today, c.wtdBase).toFixed(2), mtdPct: +pct(c.today, c.mtdBase).toFixed(2), qtdPct: +pct(c.today, c.qtdBase).toFixed(2), ytdPct: +pct(c.today, c.ytdBase).toFixed(2) };
+  console.log(`tnx ← Treasury par 10Y ${c.today}% (prev ${c.prev}, day ${Math.round((c.today - c.prev) * 100)}bp)`);
+}
+
+const extraArg = () => (process.argv.find((a) => a.startsWith("--extra=")) || "").slice(8).split(",").filter(Boolean);
+
+async function extOnly(date) {
+  const fp = `data/${date}.json`;
+  if (!existsSync(fp)) { console.error(`missing ${fp}`); process.exit(1); }
+  const j = JSON.parse(readFileSync(fp, "utf8"));
+  j.bases.wtdBase = j.bases.wtdBase || wtdBaseOf(date);
+  // 已定稿的 data（结算价/换月基期已人工核过）只补周基期，不重拉 today/prev
+  for (const [k, sym] of Object.entries(SYMBOLS)) {
+    const c = j.closes?.[k]; if (!c || c.today == null || c.wtdBase != null) continue;
+    let wb = prevCloseFromData(k, j.bases.wtdBase);
+    if (wb == null) { try { wb = await yahooClose(sym, j.bases.wtdBase); if (k === "tnx" && wb > 20) wb /= 10; } catch (e) { console.error(`WARN ${k} wtdBase: ${e.message}`); } }
+    if (wb != null) { c.wtdBase = wb; j.computed[k] = { ...(j.computed[k] || {}), wtdPct: +pct(k === "tnx" && c.today > 20 ? c.today / 10 : c.today, wb).toFixed(2) }; }
+  }
+  j.ext = await fetchExt(date, { wtd: j.bases.wtdBase, mtd: j.bases.mtdBase, qtd: j.bases.qtdBase, ytd: j.bases.ytd }, extraArg());
+  applyTreasury(j);
+  writeFileSync(fp, JSON.stringify(j, null, 2));
+  console.log(`ext refreshed in ${fp}`);
+}
+
 async function main() {
   const date = process.argv[2] || new Date().toISOString().slice(0, 10);
   if (process.argv.includes("--prev-only")) return backfillPrev(date);
+  if (process.argv.includes("--ext-only")) return extOnly(date);
   const { mtdBase: mtdCal, qtdBase: qtdCal, ytd } = periodEnds(date);
   // 日历月末/季末若落在周末或假日，标签回退到最后一根真实 bar 的日期（review 2026-11-03 F8）
   const [mtdBase, qtdBase] = await Promise.all([resolveTradingDay(mtdCal), resolveTradingDay(qtdCal)]);
   const prevDate = prevTradingDate(date);
-  const out = { date, symbols: SYMBOLS, bases: { mtdBase, qtdBase, ytd }, closes: {}, computed: {} };
+  const wtdBase = wtdBaseOf(date);
+  const out = { date, symbols: SYMBOLS, bases: { wtdBase, mtdBase, qtdBase, ytd }, closes: {}, computed: {} };
   for (const [k, sym] of Object.entries(SYMBOLS)) {
     try {
-      const [t, m, q, y, yPrev] = await Promise.all([
+      const [t, m, q, y, yPrev, w] = await Promise.all([
         yahooClose(sym, date), yahooClose(sym, mtdBase),
         yahooClose(sym, qtdBase), yahooClose(sym, ytd),
-        yahooClose(sym, prevDate),
+        yahooClose(sym, prevDate), yahooClose(sym, wtdBase),
       ]);
       const prev = prevCloseFromData(k, prevDate) ?? yPrev;
-      out.closes[k] = { today: t, prev, mtdBase: m, qtdBase: q, ytdBase: y };
+      const wb = prevCloseFromData(k, wtdBase) ?? w; // 周基期同样优先取定稿值
+      out.closes[k] = { today: t, prev, wtdBase: wb, mtdBase: m, qtdBase: q, ytdBase: y };
       out.computed[k] = {
         dayPct: prev ? +pct(t, prev).toFixed(2) : null, // 日环比 = 今日 ÷ 上一交易日定稿收盘
+        wtdPct: wb ? +pct(t, wb).toFixed(2) : null,
         mtdPct: +pct(t, m).toFixed(2),
         qtdPct: +pct(t, q).toFixed(2),
         ytdPct: +pct(t, y).toFixed(2),
@@ -197,7 +258,7 @@ async function main() {
   // TNX 换算成 %：Yahoo 有时返回 ×10 报价（52.4），有时已是百分数（5.24）。
   // 判别：>20 时除以 10。（原先无条件 /10 会把 5.24 变成 0.52，9/29 修复）
   if (out.closes.tnx) {
-    for (const k of ["today", "prev", "mtdBase", "qtdBase", "ytdBase"]) {
+    for (const k of ["today", "prev", "wtdBase", "mtdBase", "qtdBase", "ytdBase"]) {
       const v = out.closes.tnx[k];
       if (v != null) out.closes.tnx[k] = +(v > 20 ? v / 10 : v).toFixed(2);
     }
@@ -243,6 +304,11 @@ async function main() {
       console.log("cadcny derived from usdcny/usdcad", `today=${t} day=${out.computed.cadcny.dayPct}%`);
     }
   }
+  carryRollBases(out, prevDate);
+  try {
+    out.ext = await fetchExt(date, { wtd: wtdBase, mtd: mtdBase, qtd: qtdBase, ytd }, extraArg());
+    applyTreasury(out);
+  } catch (e) { console.error("WARN ext:", e.message); }
   mkdirSync("data", { recursive: true });
   writeFileSync(`data/${date}.json`, JSON.stringify(out, null, 2));
   console.log(`\nwrote data/${date}.json`);
