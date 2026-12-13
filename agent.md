@@ -237,19 +237,34 @@ git push origin main
 - 若 `fetch.mjs` 拉不到数：用收盘帖原文数字手填 `data/$DATE.json`，缺失记 `null`，commit 信息加 `(manual)`；token 取不到时 fill 会报错，对应句子改写成不含该数字。
 - 改了 data（结算价修订、换月基期）后必须重跑 `fill → lint → build-shell → verify`，不要直接改 snapshots。
 
-## 5. 给 agent 的 prompt 模板
+## 5. 三个定时任务的执行步骤
 
-**writer（07:00）**
-> 现在是 YYYY-MM-DD 早上（ET）。按 agent.md：
-> 1) `node scripts/lib/calendar.mjs` 定 DATE/BRIEF/MODE；DATE 已有 v2 快照 → 跳过并说明；
-> 2) 读 review/PRINCIPLES.md；§1 收集新闻（上一交易日或上一周），找财报股并在 fetch 时 `--extra`；
-> 3) §4 跑 fetch（或 --ext-only）+ build + premarket；
-> 4) 按 §0.1 写 drafts/DATE.json：What Happened（1 分钟、定调、TSX、显著个股、等权 vs 市值）、Today's Outlook（日历带共识与出处、3–5 条条件→含义）、THESIS 更新、窗口档按 §2.5 重写；数字全部用 {{token}}；
-> 5) fill + lint（ERROR 清零）+ build-shell + verify，push。不编 URL，不编数字，data 没有的数要有出处。
+Hermes 里每个任务的 prompt 只写一句"按 agent.md §5 的 <writer|reviewer|fixer> 任务执行"，具体步骤以这里为准（改流程只改这一节，不用动 Hermes）。
 
-**reviewer（07:45）** —— 见 §7；写完 ledger 跑 `node scripts/review-status.mjs` 并 push（只动 review/ 与派生的 print/）。
+### writer（07:00）
+1. `node scripts/lib/calendar.mjs` → today / closeDate / briefFor / mode。briefFor ≠ today（休市）→ 回复"今天休市"结束；`snapshots/<closeDate>.json` 已是 v2 → 回复"已发过"结束；是 v1 → 按 §4 升级。下文 DATE = closeDate。
+2. 读 `review/PRINCIPLES.md`。按 §1 收集上一交易日（weekly = 整周）的新闻：主驱动、显著个股、财报股；以及今天 ET 的数据/财报/Fed·BoC 讲话（时间、共识、前值、出处）。
+3. 拉数：`data/DATE.json` 已存在 → `fetch.mjs DATE --ext-only --extra=<财报股>`，否则 `fetch.mjs DATE --extra=<财报股>`；再跑 `build.mjs DATE`、`premarket.mjs DATE`。
+4. 按 §0.1 写 `drafts/DATE.json`（复制上一份草稿或 TEMPLATE）：tone、c1（1 分钟）、speak（20 秒）、calendar、c4、earnings（含 name）、THESIS、窗口档按 §2.5 重写。数字全用 `{{token}}`，表格写 `"auto"`；不编 URL 不编数字。
+5. `snapshots/index.json` 追加 DATE → `fill` → `print`（必须 1 页）→ `lint`（0 ERROR；WARN 修掉或写 lint-ack）→ `build-shell` → `verify`。
+6. 按 §4 的 git 命令提交 `brief(DATE→briefFor): 主线一句话` 并 push，最晚 07:40。
+7. 输出给 reviewer：DATE、briefFor、mode、commit、WARN/ack、最没把握的 1–3 处。
 
-**fixer（08:20，仅 REVISE）** —— 改 drafts/DATE.json 或 data，重跑 fill/print/lint/build-shell/verify；ledger 置 resolved，跑 review-status.mjs，push。须在 9:30 开盘前完成。
+### reviewer（07:45）
+writer 跳过 → 回复"无需复审"结束。只读不写业务文件（drafts/、snapshots/、data/）。
+1. `lint.mjs DATE`：ERROR 记 major；WARN 没有成立的 lint-ack → 记 finding。
+2. 按 §7 必查项复审，时间优先给：定调 vs 数据方向 → 主驱动能否解释股债油汇 → 是否漏掉重大事件或超大盘大幅异动 → Outlook 日历时间/共识/出处、speak 能否照念 → 无 data 来源的数字是否有出处 → 窗口档 §2.5 → `print/DATE.pdf` 是否 1 页可读。
+3. 按 §7 重要性门槛定 severity；只有 minor → PASS。
+4. 在 `review/ledger.json` 追加记录（resolved:false），跑 `node scripts/review-status.mjs`，提交 `review(DATE): PASS|REVISE (N findings, M major)`（只 add review/ 与 print/），push。
+5. 输出给 fixer：verdict 与每条 finding 的位置和应改值。
+
+### fixer（08:20，仅 REVISE）
+reviewer 判 PASS 或无需复审 → 回复"无需修复"结束。09:25 前必须 push。
+1. 读 ledger 里 DATE 未 resolved 的 findings，按类修（grep 全草稿同一模式一次修完）。
+2. 只改 `drafts/DATE.json` 或 `data/DATE.json`，不直接改 snapshots/；替换句必须仍带可核对的对象/数字/日期。
+3. `fill` → `print` → `lint` → `build-shell` → `verify`（0 ERROR、1 页）。
+4. 每条 rule 追加进 `review/LESSONS.md`；同类第二次出现评估写进 lint；判断类规则并进 PRINCIPLES（≤30 条）。
+5. ledger 追加一轮 PASS、resolved:true，跑 `review-status.mjs`，提交 `fix(DATE): F1-Fn 一句话` 并 push，`git log --oneline -1` 确认。
 
 ## 6. 坑
 
@@ -344,5 +359,5 @@ review/
 | 07:45 | `morning-brief-reviewer` | 独立复审，PASS/REVISE，只写 review/ |
 | 08:20 | `morning-brief-fixer` | 仅 REVISE 时修，09:30 开盘前完成 |
 
-三个 job 在 Hermes cron 里配置（不在本 repo），用 `context_from` 把 writer 的输出注入 reviewer、reviewer 的输出注入 fixer。
-**改版后需要在 Hermes 里把旧的 17:00/18:30/19:00 三个 job 改成上表的时间和 §5 的 prompt。**
+三个 job 在 Hermes cron 里配置（不在本 repo），时区 America/Toronto，周一至周五；用 `context_from` 把 writer 的输出注入 reviewer、reviewer 的输出注入 fixer。
+每个 job 的 prompt 只写"按 agent.md §5 的 <writer|reviewer|fixer> 任务执行"；休市日由 writer 第 1 步判断并跳过。
