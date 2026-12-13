@@ -1,6 +1,7 @@
 // NYSE 交易日历（全日休市）。早收盘（半天）仍算交易日。
 // 来源：NYSE "Holidays & Trading Hours" 公布的规则（周六假日 → 周五补休，元旦例外；周日假日 → 周一补休）。
 // 2027 年的日期按规则推算，正式公布后请对照 https://www.nyse.com/markets/hours-calendars 核一次。
+import { pathToFileURL } from "node:url";
 export const NYSE_HOLIDAYS = new Set([
   // 2025
   "2025-01-01", "2025-01-09", "2025-01-20", "2025-02-17", "2025-04-18", "2025-05-26", "2025-06-19",
@@ -42,7 +43,7 @@ export const nowET = () => {
 };
 
 // CLI: node scripts/lib/calendar.mjs [YYYY-MM-DD]  → 打印今天该写哪一天
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const today = process.argv[2] || nowET().date;
   console.log(JSON.stringify({ today, ...resolveBrief(today), wtdBase: wtdBaseOf(resolveBrief(today).closeDate) }));
 }
