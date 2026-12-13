@@ -12,5 +12,8 @@
     "fill": "node scripts/fill.mjs",
     "lint": "node scripts/lint.mjs",
     "review-status": "node scripts/review-status.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.0"
   }
 }
