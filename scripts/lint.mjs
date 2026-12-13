@@ -571,6 +571,15 @@ if (snap.v >= 2) {
   const big = snap.mode === "weekly" ? 5 : 3;
   for (const m of M.mega || []) if (m[key] != null && Math.abs(m[key]) >= big && !new RegExp(`\\b(${m.name}|${m.sym})\\b`, "i").test(c1))
     W("today.c1", `${m.name} ${m[key] > 0 ? "+" : ""}${m[key]}%（≥${big}%）未在 What Happened 里提到`);
+  // ---------- 28b. Outlook 20 秒口播（≈50 词）；晨报不看 Dow ----------
+  const sw = plain(T.speak).split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length;
+  if (!sw) E("today.speak", "缺 20 秒 Outlook 口播（speak）");
+  else if (sw > 90) E("today.speak", `${sw} 词，20 秒口播上限约 70 词`);
+  else if (sw < 35 || sw > 70) W("today.speak", `${sw} 词，20 秒口播建议 35–70 词`);
+  const dowHits = [];
+  if (/\bDow\b/.test(plain(T.speak))) dowHits.push("today.speak");
+  for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) if (/\bDow\b/.test(txt)) dowHits.push(`${tier}.${k}`);
+  if (dowHits.length) W("Dow", `晨报不看 Dow，${dowHits.length} 处提到：${dowHits.slice(0, 8).join(", ")}${dowHits.length > 8 ? " …" : ""}——删掉或换成 S&P / Nasdaq / Russell / TSX（news.fact 原句不算）`);
   // ---------- 30. Today's Outlook：盘前数据要新鲜，日历要可核对 ----------
   const pm = A.premarket;
   if (!pm) E("AUTO.premarket", `缺盘前数据——先跑 node scripts/premarket.mjs ${DATE} 再 fill`);

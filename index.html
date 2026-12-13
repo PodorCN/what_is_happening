@@ -164,6 +164,9 @@ table.mt a{color:var(--claret);text-decoration:none}
 .thesis .st.strengthened{background:var(--up);color:#fff;border-color:var(--up)}.thesis .st.weakened{background:#b8860b;color:#fff;border-color:#b8860b}
 .thesis .st.invalidated{background:var(--down);color:#fff;border-color:var(--down)}
 .thesis .ev{color:#4f4636;font-size:14.5px;font-style:italic}
+.speak{font-size:18.5px;line-height:1.8;border-left:4px solid var(--claret);padding:4px 0 4px 16px;margin:0 0 6px}
+.speak span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--claret);font-weight:700;margin-bottom:4px}
+details.ovs{margin-top:18px;font-size:14px}details.ovs summary{cursor:pointer;color:var(--mut);letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -180,7 +183,7 @@ table.mt a{color:var(--claret);text-decoration:none}
 <div class="kpi" id="kpi"></div>
 <div class="grid">
 <div class="card"><h2 id="c1Title">What Happened</h2><div class="modetag" id="modetag"></div><div class="big" id="c1"></div><div id="movers"></div></div>
-<div class="card"><h2 id="c4Title">The Playbook</h2><div id="outlook"></div><div id="c4"></div></div>
+<div class="card"><h2 id="c4Title">The Playbook</h2><div id="outlook"></div><div id="c4"></div><div id="overseas"></div></div>
 </div>
 <div class="card" id="macroCard" style="margin-top:22px;display:none"><h2>Rates, Credit &amp; Fed Pricing</h2><div id="macro"></div></div>
 <div class="card" id="hoodCard" style="margin-top:22px;display:none"><h2>Under the Hood</h2><div id="hood"></div></div>
@@ -303,20 +306,28 @@ ${earn.length ? `<h3 class="sub3">Earnings &amp; company news</h3><table class="
 function renderOutlook(period) {
   const box = document.getElementById("outlook"), T = document.getElementById("c4Title");
   const A = SNAP.AUTO, p = SNAP.P.today;
-  if (!A || period !== "today") { box.innerHTML = ""; T.innerText = "The Playbook"; return; }
+  if (!A || period !== "today") { box.innerHTML = ""; document.getElementById("overseas").innerHTML = ""; T.innerText = "The Playbook"; return; }
   T.innerText = "Today's Outlook";
   const pm = A.premarket;
-  let h = "";
+  let h = p.speak ? `<div class="speak"><span>20-second take</span>${p.speak}</div>` : "";
+  const futRows = rows => `<table class="mt"><thead><tr><th></th><th>Last</th><th>vs prior close</th></tr></thead><tbody>${rows.map(f => `<tr><td>${esc(f.name)}${f.stale ? ' <small style="color:var(--faint)">(no trade since close)</small>' : ""}</td><td>${fl(f.last, f.id === "usdcad" ? 4 : 2)}</td><td>${fp(f.pct)}</td></tr>`).join("")}</tbody></table>`;
+  let overseas = "";
   if (pm) {
-    const fut = (pm.futures || []).filter(f => !f.error);
-    h += `<h3 class="sub3">Futures &amp; overnight · as of ${esc(pm.asOfET)} ET</h3><table class="mt"><thead><tr><th></th><th>Last</th><th>vs prior close</th></tr></thead><tbody>${fut.map(f => `<tr><td>${esc(f.name)}${f.stale ? ' <small style="color:var(--faint)">(no trade since close)</small>' : ""}</td><td>${fl(f.last, f.id === "usdcad" ? 4 : 2)}</td><td>${fp(f.pct)}</td></tr>`).join("")}</tbody></table>`;
+    const fut = (pm.futures || []).filter(f => !f.error), g = k => fut.filter(f => (f.group || "na") === k);
+    h += `<h3 class="sub3">North American futures · as of ${esc(pm.asOfET)} ET</h3>${futRows(g("na"))}<div class="note">No free TSX 60 futures feed: read the TSX open through S&amp;P futures, WTI, gold and USD/CAD below.</div>`;
+    if (g("cross").length) h += `<h3 class="sub3">Rates, FX &amp; commodities</h3>${futRows(g("cross"))}`;
     const ov = (pm.overnight || []).filter(o => !o.error);
-    if (ov.length) h += `<h3 class="sub3">Asia &amp; Europe</h3><table class="mt"><thead><tr><th></th><th>Session</th><th>Chg</th></tr></thead><tbody>${ov.map(o => `<tr><td>${esc(o.name)}</td><td>${o.state === "no session yet" ? "last session" : esc(o.state)} ${o.date ? o.date.slice(5).replace("-", "/") : ""}</td><td>${fp(o.pct)}</td></tr>`).join("")}</tbody></table>`;
+    // 海外与其他默认折叠（只关注北美）；任何一项 |涨跌| ≥2% 或 writer 置 P.today.overseas=true 时自动展开
+    // 只算今天已开过的海外交易时段（上一交易日的旧 bar 不算）；比特币日常波动大，门槛 5%
+    const hits = [...ov.filter(o => o.state !== "no session yet" && o.pct != null && Math.abs(o.pct) >= 2), ...g("other").filter(o => o.pct != null && Math.abs(o.pct) >= (o.id === "btc" ? 5 : 2))];
+    const big = hits.length > 0;
+    if (ov.length || g("other").length) overseas = `<details class="ovs"${big || p.overseas ? " open" : ""}><summary>Overseas &amp; other${big ? ` — worth a look: ${hits.map(o => `${esc(o.name)} ${o.pct > 0 ? "+" : ""}${o.pct}%`).join(", ")}` : p.overseas ? " — flagged by the writer" : " (collapsed: nothing major)"}</summary>${ov.length ? `<table class="mt"><thead><tr><th></th><th>Session</th><th>Chg</th></tr></thead><tbody>${ov.map(o => `<tr><td>${esc(o.name)}</td><td>${o.state === "no session yet" ? "last session" : esc(o.state)} ${o.date ? o.date.slice(5).replace("-", "/") : ""}</td><td>${fp(o.pct)}</td></tr>`).join("")}</tbody></table>` : ""}${g("other").length ? futRows(g("other")) : ""}</details>`;
   }
   const cal = p.calendar || [];
   h += `<h3 class="sub3">Today's calendar (ET)</h3>` + (cal.length ? `<table class="mt"><thead><tr><th>Time · Event</th><th>Cons.</th><th>Prior</th></tr></thead><tbody>${cal.map(c => `<tr><td><b>${esc(c.time)}</b> ${esc(c.event)}${c.u ? ` <a href="${esc(c.u)}" target="_blank" rel="noopener">↗</a>` : ""}</td><td>${esc(c.cons ?? "—")}</td><td>${esc(c.prior ?? "—")}</td></tr>${c.why ? `<tr><td class="w" colspan="3">${esc(c.why)}</td></tr>` : ""}`).join("")}</tbody></table>` : `<div class="note">No scheduled US data or major earnings.</div>`);
   h += `<h3 class="sub3">What to watch</h3>`;
   box.innerHTML = h;
+  document.getElementById("overseas").innerHTML = overseas;
 }
 function renderMacro(period) {
   const card = document.getElementById("macroCard"), A = SNAP.AUTO;

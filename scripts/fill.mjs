@@ -45,7 +45,8 @@ function tblRow(name, key, tier) {
   const chg = key === "tnx" ? `${sg(bpS(b, a), 0)}bp` : `${sg((b / a - 1) * 100)}%`;
   return [name, lvl[key](a), lvl[key](b), chg];
 }
-const autoTbl = (tier) => [["S&P", "spx"], ["Dow", "dji"], ["Nasdaq", "ixic"], ["10Y", "tnx"], ["WTI", "wti"], ["Brent", "brent"], ["Gold", "gold"]].map(([n, k]) => tblRow(n, k, tier)).filter(Boolean);
+// Dow 不进任何自动表（用户要求不看 Dow）
+const autoTbl = (tier) => [["S&P", "spx"], ["Nasdaq", "ixic"], ["10Y", "tnx"], ["WTI", "wti"], ["Brent", "brent"], ["Gold", "gold"]].map(([n, k]) => tblRow(n, k, tier)).filter(Boolean);
 function autoKpi(tier) {
   // 周报（周一）today 档 KPI 显示整周变动，与 "Last Week" 叙事一致；tbl/HEAT 仍是周五单日（lint 规则 12/14 按日核对）
   const wk = tier === "today" && mode === "weekly";
@@ -83,7 +84,7 @@ function autoHeat(tier) {
   const f = FIELD[tier];
   const cp = (k) => (f === "day" ? CP[k]?.dayPct : CP[k]?.[f + "Pct"]);
   const eqv = (id) => EQ[id]?.[f];
-  const idx = [["S&P 500", comma(C.spx.today, 0), cp("spx")], ["Dow", comma(C.dji.today, 0), cp("dji")], ["Nasdaq", comma(C.ixic.today, 0), cp("ixic")]];
+  const idx = [["S&P 500", comma(C.spx.today, 0), cp("spx")], ["Nasdaq", comma(C.ixic.today, 0), cp("ixic")]];
   if (EQ.rut?.close) idx.push(["Russell 2K", comma(EQ.rut.close, 0), eqv("rut")]);
   if (EQ.tsx?.close) idx.push(["S&P/TSX", comma(EQ.tsx.close, 0), eqv("tsx")]);
   if (EQ.rsp?.close && EQ.spy?.close && eqv("rsp") != null && eqv("spy") != null) idx.push(["Equal-wt vs Cap-wt", "RSP − SPY", `${sg(eqv("rsp") - eqv("spy"))}pp`]);
@@ -113,7 +114,7 @@ const byGroup = (g) => Object.entries(EQ).filter(([, e]) => e.group === g && !e.
 const AUTO = {
   v: 2, closeDate: DATE, briefFor, mode,
   movers: {
-    index: [core("spx", "S&P 500"), core("ixic", "Nasdaq"), core("dji", "Dow"), ...byGroup("index")].filter(Boolean),
+    index: [core("spx", "S&P 500"), core("ixic", "Nasdaq"), ...byGroup("index")].filter(Boolean),
     breadth: byGroup("breadth"),
     sector: byGroup("sector"),
     mega: byGroup("mega"),

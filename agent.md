@@ -40,20 +40,27 @@ review/known-gaps.json      # 已知缺快照/缺 review 的日期（lint 规则
 
 ## 0.1 晨报内容规格（v2，最重要的一节）
 
+> **使用场景**：每天在晨会上口头做 market update。听众有 AVP、VP，也有固定收益、信用、商品、多资产等**其他资产类别**的同事。
+> 所以：讲人话、给结论；用公司名而不只是 ticker；术语第一次出现给一句解释；每段至少一句"这对其他资产意味着什么"。
+> **不看 Dow**：正文、自动表格、热力图、期货表都不放 Dow（lint 规则 28b 会提醒）；指数用 S&P 500、Nasdaq、Russell 2000、TSX。
+
 ### What Happened（`P.today.c1` + `tone`）
-- 读者是投资团队，按 **1 分钟口播**写：日报 110–200 词，周报（周一）130–240 词（lint 规则 28）。一段，不用列表。
+- 按 **1 分钟口播**写：日报 110–200 词，周报（周一）130–240 词（lint 规则 28）。一段，不用列表。
 - **第一句定调**：`Risk-on` / `Risk-off` / `Mixed` + 一句为什么（同时把 `tone` 字段设成 risk-on / risk-off / mixed）。
 - 必须覆盖（lint 规则 29 会提醒漏项）：
   1. **主驱动**：涨/跌的原因，一条主线（能同时解释股、债、油、美元的那条）；
-  2. **指数**：S&P 500、Nasdaq、Dow、**TSX**（必提），Russell 2000 有分化时提；
+  2. **指数**：S&P 500、Nasdaq、**TSX**（必提），Russell 2000 有分化时提；不写 Dow；
   3. **显著个股**：超大盘单日 |涨跌| ≥3%（周报 ≥5%）都要点名；财报股写反应（股价 move 用 `{{tkr.day}}`，财报要点写进 `earnings[]`）；
   4. **相对表现**：等权 vs 市值加权差 ≥0.5pp 时必须写（`{{rel.rsp.spy.day}}`）；小盘 vs 大盘、成长 vs 价值有意思时写；
-  5. 一句跨资产：10Y（Treasury par）、油、美元里与主线有关的那个。
+  5. 一句跨资产（给其他资产类别的同事）：10Y（Treasury par）、信用利差、油、美元 / USD/CAD 里与主线有关的那个，说清方向和含义。
 - 周报模式（briefFor 是周一或周首交易日，`calendar.mjs` 给出 mode=weekly）：讲整周，数字用 `.wtd`，按"周初→周中关键日→周五"顺序；KPI 自动切成 1W。
 - 不写：没有结论的流水账、只有方向没有原因的句子、页面表格里已经有的长串数字（表格自动生成，正文只挑 3–6 个关键数）。
 
-### Today's Outlook（`P.today.calendar` + `P.today.c4`）
-- **期货/隔夜/Fed 定价表全自动**（premarket.mjs），writer 不手填；正文要引用就用 `{{pm.es}}`、`{{pm.cl}}`、`{{pm.n225}}`。
+### Today's Outlook（`P.today.speak` + `calendar` + `c4`）
+- **先是 20 秒口播 `speak`**（35–70 词，lint 规则 28b）：期货怎么开、今天最重要的一件事（带时间）、一个要盯的点位。会上先念这一段，再看表。
+- **只关注北美期货**：主表是 S&P 500 / Nasdaq 100 / Russell 2000 期货，下面是 10Y 国债期货、WTI、黄金、USD/CAD、DXY（TSX 开盘方向靠这几项判断，Yahoo 没有 TSX 60 期货）。
+  亚洲、欧洲、Brent、比特币默认**折叠**；任何一项 |涨跌| ≥2% 页面会自动展开，或者 writer 把 `overseas` 设成 true（例如日本央行意外、欧洲银行危机）。海外只有在这种情况下才进 speak。
+- **期货/隔夜/Fed 定价表全自动**（premarket.mjs），writer 不手填；正文引用用 `{{pm.es}}`、`{{pm.nq}}`、`{{pm.rty}}`、`{{pm.cl}}`、`{{pm.usdcad}}`。
 - `calendar[]`：今天（ET）所有会动市场的事件——美国数据（时间、共识、前值）、加拿大数据、Fed/BoC 讲话与会议、国债拍卖、重要财报（盘前/盘后）。每条 `{time, event, cons, prior, why, src, u}`，`why` 写"什么结果会改变今天的交易"。
   来源优先级：官方发布日程（BLS/BEA/Census/Statistics Canada/Fed/BoC）定时间；共识用 Reuters/Bloomberg/MarketWatch/Econoday 的日历；财报日用公司 IR 页或 Nasdaq 财报日历。没有共识写 "—"，不编。
 - `c4`：3–5 条 "What to watch"，每条写成**条件 → 含义**，并给**关键点位**（如 "S&P Q4 low 6,910"、"Brent $80"）；最后一条可以是今天的风险点。不要复述昨天。
@@ -164,6 +171,8 @@ v2 由 fill.mjs 自动生成（`"HEAT": "auto"`）：US & Canada 指数（含 TS
   "P": {
     "today": { "h": "…", "d": "…", "tone": "risk-off", "badges": ["S&P {{spx.close}} {{spx.day}}"],
       "c1": "<p>1 分钟口播…</p>",
+      "speak": "20 秒 Outlook 口播…{{pm.es}}…",
+      "overseas": false,
       "earnings": [{ "tkr": "AVGO", "key": "avgo", "when": "12/10 after close", "note": "…", "src": "Reuters", "u": "https://…" }],
       "calendar": [{ "time": "8:30", "event": "US CPI (Nov)", "cons": "+0.3% m/m", "prior": "+0.2%", "why": "…", "src": "…", "u": "https://…" }],
       "c4": "<ul class='play'><li>…</li></ul>",

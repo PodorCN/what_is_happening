@@ -28,9 +28,9 @@ for (const f of FUTURES) {
   try {
     const q = await quote(f.sym, closeDate);
     const stale = q.ts * 1000 < Date.now() - 6 * 3600e3; // 6 小时没成交 = 休市/未开盘
-    futures.push({ id: f.id, name: f.name, sym: f.sym, ...(f.note ? { note: f.note } : {}), last: q.last, ref: q.ref, refDate: q.refDate, chg: q.ref == null ? null : +(q.last - q.ref).toFixed(4), pct: q.pct, time: q.time, ...(stale ? { stale: true } : {}) });
+    futures.push({ id: f.id, name: f.name, sym: f.sym, group: f.group, ...(f.note ? { note: f.note } : {}), last: q.last, ref: q.ref, refDate: q.refDate, chg: q.ref == null ? null : +(q.last - q.ref).toFixed(4), pct: q.pct, time: q.time, ...(stale ? { stale: true } : {}) });
     console.log(`${f.name.padEnd(16)} ${q.last} vs ${q.refDate} ${q.ref} → ${q.pct}% @ ${q.time} ET${stale ? " (stale)" : ""}`);
-  } catch (e) { console.error(`WARN ${f.sym}: ${e.message}`); futures.push({ id: f.id, name: f.name, sym: f.sym, error: e.message }); }
+  } catch (e) { console.error(`WARN ${f.sym}: ${e.message}`); futures.push({ id: f.id, name: f.name, sym: f.sym, group: f.group, error: e.message }); }
 }
 
 const overnight = [];

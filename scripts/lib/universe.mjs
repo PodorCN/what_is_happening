@@ -68,19 +68,19 @@ export const FRED = [
   { id: "effr", series: "EFFR", name: "EFFR" },
 ];
 
-// 盘前（premarket.mjs）：股指期货 + 跨资产 + 隔夜海外
+// 盘前（premarket.mjs）。group：na = 北美股指期货（Outlook 主表）；cross = 利率/汇率/商品（TSX 的盘前读数也靠它们）；
+// other = 默认折叠。Dow 不看（用户要求）。TSX 60 期货（SXF，蒙特利尔交易所）Yahoo 无数据。
 export const FUTURES = [
-  { id: "es", sym: "ES=F", name: "S&P 500 fut" },
-  { id: "nq", sym: "NQ=F", name: "Nasdaq 100 fut" },
-  { id: "ym", sym: "YM=F", name: "Dow fut" },
-  { id: "rty", sym: "RTY=F", name: "Russell fut" },
-  { id: "zn", sym: "ZN=F", name: "10Y note fut", note: "price; up = yields down" },
-  { id: "cl", sym: "CL=F", name: "WTI" },
-  { id: "bz", sym: "BZ=F", name: "Brent" },
-  { id: "gc", sym: "GC=F", name: "Gold" },
-  { id: "dxy", sym: "DX-Y.NYB", name: "DXY" },
-  { id: "usdcad", sym: "CAD=X", name: "USD/CAD" },
-  { id: "btc", sym: "BTC-USD", name: "Bitcoin" },
+  { id: "es", sym: "ES=F", name: "S&P 500 fut", group: "na" },
+  { id: "nq", sym: "NQ=F", name: "Nasdaq 100 fut", group: "na" },
+  { id: "rty", sym: "RTY=F", name: "Russell 2000 fut", group: "na" },
+  { id: "zn", sym: "ZN=F", name: "10Y note fut", group: "cross", note: "price; up = yields down" },
+  { id: "cl", sym: "CL=F", name: "WTI", group: "cross" },
+  { id: "gc", sym: "GC=F", name: "Gold", group: "cross" },
+  { id: "usdcad", sym: "CAD=X", name: "USD/CAD", group: "cross" },
+  { id: "dxy", sym: "DX-Y.NYB", name: "DXY", group: "cross" },
+  { id: "bz", sym: "BZ=F", name: "Brent", group: "other" },
+  { id: "btc", sym: "BTC-USD", name: "Bitcoin", group: "other" },
 ];
 export const OVERNIGHT = [
   { id: "n225", sym: "^N225", name: "Nikkei 225", region: "Asia" },

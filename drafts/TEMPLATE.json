@@ -12,10 +12,12 @@
    "d": "Deck: one sentence on the driver and what it means for today.",
    "tone": "risk-off",
    "badges": ["S&P {{spx.close}} {{spx.day}}", "Nasdaq {{ixic.close}} {{ixic.day}}", "TSX {{tsx.close}} {{tsx.day}}", "10Y {{tnx.close}} {{tnx.day}}", "WTI {{wti.close}} {{wti.day}}"],
-   "c1": "<p>Risk-off: … 主驱动一句。The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}}, the Nasdaq {{ixic.day}} and the Dow {{dji.day}}; the TSX {{tsx.day}}. … 显著个股（超大盘/财报股）… Equal-weight lagged cap-weight by {{rel.rsp.spy.day|abs}} … 收益率/油价一句 …</p>",
+   "c1": "<p>Risk-off: … 主驱动一句。The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}}, the Nasdaq {{ixic.day}} and the Russell 2000 {{rut.day}}; the TSX {{tsx.day}}. … 显著个股（公司名，不只写 ticker）/ 财报反应 … Equal-weight lagged cap-weight by {{rel.rsp.spy.day|abs}} … 一句跨资产：这对利率/信用/汇率/商品意味着什么 …（不写 Dow）</p>",
    "earnings": [
     { "tkr": "AVGO", "key": "avgo", "when": "MM/DD after close", "note": "一句：beat/miss 与指引，股价反应已在 move 列", "src": "Reuters", "u": "https://…" }
    ],
+   "speak": "20 秒口播（35–70 词）：期货怎么开（{{pm.es}} / {{pm.nq}}）、今天最重要的一件事和时间、一个要盯的点位。只讲北美，海外除非有 ≥2% 的大事。",
+   "overseas": false,
    "calendar": [
     { "time": "8:30", "event": "US CPI (Nov)", "cons": "+0.3% m/m", "prior": "+0.2% m/m", "why": "为什么重要、什么数字会改变今天的交易", "src": "MarketWatch calendar", "u": "https://…" }
    ],
