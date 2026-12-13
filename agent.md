@@ -30,7 +30,7 @@ scripts/lint.mjs            # 文案/数字/完整性 lint（ERROR 阻断 commit
 scripts/build-shell.mjs     # shell.html + 最新快照 → index.html
 scripts/verify.mjs          # 校验 index.html
 scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Under revision 横幅读它），并重建最新一天的打印版
-scripts/print.mjs           # 一页黑白打印版：print/<DATE>.html + print/<DATE>.pdf（Letter，自动缩放到一页）
+scripts/print.mjs           # 一页黑白打印版（只看股票）：print/<DATE>.html + .pdf（Letter，自动缩放到一页）
 print/YYYY-MM-DD.html|.pdf  # 晨会打印用；网页 "Print one-pager" 按钮打开它
 scripts/fx.mjs              # 单独重注 FX 块（v2 里 fill 已自动做）
 review/PRINCIPLES.md        # ≤30 条长期规则（写手与 reviewer 必读，先读这个）
@@ -212,7 +212,7 @@ node scripts/premarket.mjs $DATE
 #    snapshots/index.json 末尾追加 "$DATE"（升序、不重复）
 # 4) 生成 + 校验
 node scripts/fill.mjs $DATE         # token 有一个取不到就 exit 1
-node scripts/print.mjs $DATE        # 一页打印版；PDF 超过 1 页会 exit 1（缩短 c1/speak/c4/calendar）
+node scripts/print.mjs $DATE        # 一页股票打印版；PDF 超过 1 页会 exit 1（缩短 c1/speak）
 node scripts/lint.mjs $DATE         # ERROR 清零；WARN 修掉或在 commit body 写 lint-ack
 node scripts/build-shell.mjs $DATE
 node scripts/verify.mjs
@@ -226,7 +226,7 @@ git commit -m "brief($DATE→$BRIEF): <一句话主线>"
 git push origin main
 ```
 
-- **打印版**：Letter 竖版、黑白、一页（字号 10pt→7.5pt 自动缩，仍放不下就依次隐藏日历说明、thesis、板块、超大盘）。没装 playwright 的机器只生成 HTML，浏览器打开 Ctrl/Cmd+P 也是一页。
+- **打印版只看股票**：Letter 竖版、黑白、一页（字号 11pt→8pt 自动缩）。内容 = 标题与定调、Yesterday/Last week 总结、指数（含等权 vs 市值）、S&P 11 个板块、个股（`earnings[]` 里的公司优先，再按涨跌幅取超大盘/TSX 权重股，共 8 行）、20 秒开盘口播 + 北美股指期货。利率/信用/FX/商品/日历/thesis 只在网页版——所以 c1 和 speak 本身要能单独读懂。没装 playwright 的机器只生成 HTML，浏览器打开 Ctrl/Cmd+P 也是一页。
   页眉印着 Draft / Reviewed；reviewer、fixer 跑 `review-status.mjs` 时会自动重建，会前打印的就是最终版。
 - 推上去后页面会显示 **Draft** 横幅，直到 reviewer PASS 或 fixer 修完（`review/status.json` 更新）——读者知道哪些数字还没复核。
 - commit 信息格式：`brief(closeDate→briefFor): 主线一句话`；v1 历史 commit 是 `wrap(...)`。
