@@ -166,6 +166,8 @@ table.mt a{color:var(--claret);text-decoration:none}
 .thesis .ev{color:#4f4636;font-size:14.5px;font-style:italic}
 .speak{font-size:18.5px;line-height:1.8;border-left:4px solid var(--claret);padding:4px 0 4px 16px;margin:0 0 6px}
 .speak span{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--claret);font-weight:700;margin-bottom:4px}
+.printlink{display:inline-block;margin:14px 0 2px 14px;padding:9px 16px;border:1px solid var(--ink);background:var(--paper2);color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.08em;vertical-align:top}
+.printlink:hover{background:var(--ink);color:var(--paper)}
 details.ovs{margin-top:18px;font-size:14px}details.ovs summary{cursor:pointer;color:var(--mut);letter-spacing:.06em}
 </style>
 </head>
@@ -177,6 +179,7 @@ details.ovs{margin-top:18px;font-size:14px}details.ovs summary{cursor:pointer;co
 <div class="wrap">
 <h1 id="headline"></h1><div class="sub" id="deck"></div>
 <div class="daynav"><button id="prevDay" title="Previous trading day">←</button><span class="cur" id="curDay">…</span><button id="nextDay" title="Next trading day">→</button></div>
+<a class="printlink" id="printlink" style="display:none" target="_blank" rel="noopener">Print one-pager ↗</a>
 <div class="err" id="err"></div>
 <div class="draft" id="draft"></div>
 <div class="tabs" id="tabs"></div>
@@ -455,6 +458,7 @@ async function init() {
   tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => render(b.dataset.p));
   render("today");
   renderDraftBanner();
+  if (snap.v) { const pl = document.getElementById("printlink"); pl.href = `print/${snap.date}.html`; pl.style.display = ""; }
 }
 init();
 </script>

@@ -41,7 +41,7 @@
 
 ## E. 交付
 
-24. **收尾顺序固定**：fill → lint 0 error → build-shell → verify → git add 当天文件 → commit → push → `git log` 确认。`git status` 里不能有 untracked 的当天文件，调试脚本不进仓库。
+24. **收尾顺序固定**：fill → print（一页）→ lint 0 error → build-shell → verify → git add 当天文件 → commit → push → `git log` 确认。`git status` 里不能有 untracked 的当天文件，调试脚本不进仓库。
 25. **WARN 不能沉默**：要么修掉，要么在 commit body 写 `lint-ack: <字段> — <理由 + 用什么数据核过>`。
 26. **每个交易日都要有快照，每份快照都要有 review**；缺了先补，补不了写进 `review/known-gaps.json` 并说明原因。`[lint]`
 27. **reviewer 按重要性定级**（agent.md §7 表格）：只有 minor 不触发 REVISE。时间先花在定调、主驱动、Outlook 有没有遗漏上，小数位放在后面。

@@ -595,6 +595,8 @@ if (snap.v >= 2) {
     if (/CPI|PPI|payroll|jobs|PCE|GDP|retail sales|ISM|claims|PMI|sentiment|housing|durable/i.test(c.event || "") && (c.cons == null || c.cons === "—"))
       W(`today.calendar.${i}`, `${c.event}: 数据发布应给出市场共识（cons）`);
   });
+  // ---------- 33. 一页打印版 ----------
+  if (!existsSync(`print/${DATE}.html`)) W("print", `缺 print/${DATE}.html——跑 node scripts/print.mjs ${DATE}`);
   // ---------- 32. 财报股与 thesis log ----------
   const pool = [...(M.extra || []), ...(M.mega || []), ...(M.canada || [])];
   (T.earnings || []).forEach((e, i) => {

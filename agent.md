@@ -29,7 +29,9 @@ scripts/build.mjs           # 校准表（核对用）
 scripts/lint.mjs            # 文案/数字/完整性 lint（ERROR 阻断 commit）
 scripts/build-shell.mjs     # shell.html + 最新快照 → index.html
 scripts/verify.mjs          # 校验 index.html
-scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Under revision 横幅读它）
+scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Under revision 横幅读它），并重建最新一天的打印版
+scripts/print.mjs           # 一页黑白打印版：print/<DATE>.html + print/<DATE>.pdf（Letter，自动缩放到一页）
+print/YYYY-MM-DD.html|.pdf  # 晨会打印用；网页 "Print one-pager" 按钮打开它
 scripts/fx.mjs              # 单独重注 FX 块（v2 里 fill 已自动做）
 review/PRINCIPLES.md        # ≤30 条长期规则（写手与 reviewer 必读，先读这个）
 review/LESSONS.md           # 逐条历史错误档案（查证用，不必每天通读）
@@ -210,6 +212,7 @@ node scripts/premarket.mjs $DATE
 #    snapshots/index.json 末尾追加 "$DATE"（升序、不重复）
 # 4) 生成 + 校验
 node scripts/fill.mjs $DATE         # token 有一个取不到就 exit 1
+node scripts/print.mjs $DATE        # 一页打印版；PDF 超过 1 页会 exit 1（缩短 c1/speak/c4/calendar）
 node scripts/lint.mjs $DATE         # ERROR 清零；WARN 修掉或在 commit body 写 lint-ack
 node scripts/build-shell.mjs $DATE
 node scripts/verify.mjs
@@ -218,11 +221,13 @@ node scripts/verify.mjs
 推 GitHub（本 repo：`origin`，分支 `main`）：
 
 ```bash
-git add drafts/$DATE.json snapshots/ data/$DATE.json data/$DATE.premarket.json index.html
+git add drafts/$DATE.json snapshots/ data/$DATE.json data/$DATE.premarket.json index.html print/$DATE.html print/$DATE.pdf
 git commit -m "brief($DATE→$BRIEF): <一句话主线>"
 git push origin main
 ```
 
+- **打印版**：Letter 竖版、黑白、一页（字号 10pt→7.5pt 自动缩，仍放不下就依次隐藏日历说明、thesis、板块、超大盘）。没装 playwright 的机器只生成 HTML，浏览器打开 Ctrl/Cmd+P 也是一页。
+  页眉印着 Draft / Reviewed；reviewer、fixer 跑 `review-status.mjs` 时会自动重建，会前打印的就是最终版。
 - 推上去后页面会显示 **Draft** 横幅，直到 reviewer PASS 或 fixer 修完（`review/status.json` 更新）——读者知道哪些数字还没复核。
 - commit 信息格式：`brief(closeDate→briefFor): 主线一句话`；v1 历史 commit 是 `wrap(...)`。
 - `lint.mjs` 有 ERROR 时**禁止 commit**。WARN 要么修掉，要么在 commit body 加 `lint-ack:` 段逐条写理由。
@@ -239,9 +244,9 @@ git push origin main
 > 4) 按 §0.1 写 drafts/DATE.json：What Happened（1 分钟、定调、TSX、显著个股、等权 vs 市值）、Today's Outlook（日历带共识与出处、3–5 条条件→含义）、THESIS 更新、窗口档按 §2.5 重写；数字全部用 {{token}}；
 > 5) fill + lint（ERROR 清零）+ build-shell + verify，push。不编 URL，不编数字，data 没有的数要有出处。
 
-**reviewer（07:45）** —— 见 §7；写完 ledger 跑 `node scripts/review-status.mjs` 并 push（只动 review/）。
+**reviewer（07:45）** —— 见 §7；写完 ledger 跑 `node scripts/review-status.mjs` 并 push（只动 review/ 与派生的 print/）。
 
-**fixer（08:20，仅 REVISE）** —— 改 drafts/DATE.json 或 data，重跑 fill/lint/build-shell/verify；ledger 置 resolved，跑 review-status.mjs，push。须在 9:30 开盘前完成。
+**fixer（08:20，仅 REVISE）** —— 改 drafts/DATE.json 或 data，重跑 fill/print/lint/build-shell/verify；ledger 置 resolved，跑 review-status.mjs，push。须在 9:30 开盘前完成。
 
 ## 6. 坑
 
