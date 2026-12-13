@@ -1,4 +1,6 @@
-# Lessons — 累积复审反馈（写快照前必读）
+# Lessons — 累积复审反馈（档案）
+
+> 2026-12 起：每天必读的是 `review/PRINCIPLES.md`（≤30 条提炼规则）。这份是逐条档案，查具体品种/口径/先例时翻；fixer 仍在这里追加新条目，并评估能否并进 PRINCIPLES 或写成 lint。
 
 每条 = reviewer 曾经抓到过一次的真实错误。**写 `snapshots/<DATE>.json` 之前先读这份清单，逐条对照；新快照里再犯就是失职。**
 

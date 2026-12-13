@@ -1,30 +1,77 @@
-# Agent — 每日 Bloomberg Market Wrap 生成流程
+# Agent — 每日 Morning Brief（Bay Street Updates）生成流程
 
-> 目标：每天美东收盘后产出一份交易日快照，`git push` 到 GitHub，网页自动展示最新一天。
-> 架构：**`index.html` 是壳（不存数据）+ `snapshots/*.json` 是数据**。加新的一天 = 加一个 json，不改网页。
+> **目标**：每个交易日早上 7:00（多伦多/纽约时间）产出一份给投资团队的晨报：
+> ① **What Happened** —— 上一交易日（周一 = 上一整周）的股市 1 分钟口播总结；
+> ② **Today's Outlook** —— 股指期货与隔夜海外、今天的数据/财报日历、今天要盯的 3–5 件事；
+> 其余（MTD/QTD/YTD 窗口、链、热力图、利率/信用/Fed 定价、因子/广度、thesis log）是支撑材料。
+> 架构：**`shell.html` → `index.html` 是壳（不存数据）+ `snapshots/*.json` 是数据**。加新的一天 = 加一个 json，不改网页。
+> **数字原则（2026-12 改版）**：正文里的数字一律写 `{{token}}`，由 `scripts/fill.mjs` 从 `data/` 填入；kpi/tbl/HEAT/序列写 `"auto"`。
+> 写手只写文字和判断；data 里没有的数字（共识预期、盘中点位、公司指引）必须在同条 news / calendar 里给出处。
 
 ## 0. Repo 结构
 
 ```
-index.html                  # 壳：只管渲染，从 snapshots/ 加载数据（双击可看内嵌快照）
-shell.html                  # 壳的源码模板（改样式/布局只改这里，再跑 build-shell）
-snapshots/index.json        # 快照清单，如 ["2026-09-28","2026-09-29"]
-snapshots/YYYY-MM-DD.json   # 当天全量 payload：{ date, updatedAt, label, foot, P, HEAT }
-data/YYYY-MM-DD.json        # 数字基线（fetch 产出，供写快照时抄数）
-scripts/fetch.mjs           # 拉数：Yahoo v8 chart，免 key，Node 18+
-scripts/build.mjs           # 校数：打印校准表（贴快照前先核对）
-scripts/build-shell.mjs     # 合成：shell.html + 最新快照 → index.html
-scripts/verify.mjs          # 校验：内嵌快照可解析、四档齐全、挂载点都在
-scripts/fx.mjs              # FX：把 data/ 里的货币对日线序列注入快照 FX 块（页面 Currencies 卡片，数字不手填）
-scripts/lint.mjs            # 文案 lint：窗口档过期标签/当日复述/计数与序列矛盾/出处缺失（ERROR 阻断 commit）
-agent.md                    # 本文件
+shell.html                  # 页面模板（改样式/布局只改这里，再跑 build-shell）
+index.html                  # 壳 + 内嵌最新快照（build-shell 生成）
+drafts/TEMPLATE.json        # v2 草稿模板（复制成 drafts/<DATE>.json 再写）
+drafts/YYYY-MM-DD.json      # 当天草稿：文字 + {{token}} + "auto"（这是 writer/fixer 编辑的源文件）
+snapshots/YYYY-MM-DD.json   # fill.mjs 生成的成品（v2 不要手改；v1 历史文件照旧）
+snapshots/index.json        # 快照清单（升序）
+data/YYYY-MM-DD.json        # 收盘数据：closes/computed（核心 10 个）+ ext（板块/超大盘/加拿大/因子/信用 ETF、Treasury par、FRED）
+data/YYYY-MM-DD.premarket.json  # 盘前：股指期货/跨资产/隔夜海外/联邦基金期货（premarket.mjs）
+scripts/lib/calendar.mjs    # NYSE 交易日历；`node scripts/lib/calendar.mjs` 打印今天该写的 closeDate/briefFor/mode
+scripts/lib/universe.mjs    # 扩展数据宇宙（加标的只改这里）
+scripts/lib/tokens.mjs      # {{token}} 语法与格式化（看文件顶部注释）
+scripts/fetch.mjs           # 拉收盘数（Yahoo + Treasury + FRED）；--ext-only / --extra=ORCL,ADBE / --prev-only
+scripts/premarket.mjs       # 拉盘前数
+scripts/fill.mjs            # drafts + data + premarket → snapshots（含 AUTO 块与 FX）
+scripts/build.mjs           # 校准表（核对用）
+scripts/lint.mjs            # 文案/数字/完整性 lint（ERROR 阻断 commit）
+scripts/build-shell.mjs     # shell.html + 最新快照 → index.html
+scripts/verify.mjs          # 校验 index.html
+scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Under revision 横幅读它）
+scripts/fx.mjs              # 单独重注 FX 块（v2 里 fill 已自动做）
+review/PRINCIPLES.md        # ≤30 条长期规则（写手与 reviewer 必读，先读这个）
+review/LESSONS.md           # 逐条历史错误档案（查证用，不必每天通读）
+review/ledger.json          # 每天的 review 记录
+review/status.json          # 派生：每天 pass / fixed / revise
+review/known-gaps.json      # 已知缺快照/缺 review 的日期（lint 规则 31 读）
 ```
+
+## 0.1 晨报内容规格（v2，最重要的一节）
+
+### What Happened（`P.today.c1` + `tone`）
+- 读者是投资团队，按 **1 分钟口播**写：日报 110–200 词，周报（周一）130–240 词（lint 规则 28）。一段，不用列表。
+- **第一句定调**：`Risk-on` / `Risk-off` / `Mixed` + 一句为什么（同时把 `tone` 字段设成 risk-on / risk-off / mixed）。
+- 必须覆盖（lint 规则 29 会提醒漏项）：
+  1. **主驱动**：涨/跌的原因，一条主线（能同时解释股、债、油、美元的那条）；
+  2. **指数**：S&P 500、Nasdaq、Dow、**TSX**（必提），Russell 2000 有分化时提；
+  3. **显著个股**：超大盘单日 |涨跌| ≥3%（周报 ≥5%）都要点名；财报股写反应（股价 move 用 `{{tkr.day}}`，财报要点写进 `earnings[]`）；
+  4. **相对表现**：等权 vs 市值加权差 ≥0.5pp 时必须写（`{{rel.rsp.spy.day}}`）；小盘 vs 大盘、成长 vs 价值有意思时写；
+  5. 一句跨资产：10Y（Treasury par）、油、美元里与主线有关的那个。
+- 周报模式（briefFor 是周一或周首交易日，`calendar.mjs` 给出 mode=weekly）：讲整周，数字用 `.wtd`，按"周初→周中关键日→周五"顺序；KPI 自动切成 1W。
+- 不写：没有结论的流水账、只有方向没有原因的句子、页面表格里已经有的长串数字（表格自动生成，正文只挑 3–6 个关键数）。
+
+### Today's Outlook（`P.today.calendar` + `P.today.c4`）
+- **期货/隔夜/Fed 定价表全自动**（premarket.mjs），writer 不手填；正文要引用就用 `{{pm.es}}`、`{{pm.cl}}`、`{{pm.n225}}`。
+- `calendar[]`：今天（ET）所有会动市场的事件——美国数据（时间、共识、前值）、加拿大数据、Fed/BoC 讲话与会议、国债拍卖、重要财报（盘前/盘后）。每条 `{time, event, cons, prior, why, src, u}`，`why` 写"什么结果会改变今天的交易"。
+  来源优先级：官方发布日程（BLS/BEA/Census/Statistics Canada/Fed/BoC）定时间；共识用 Reuters/Bloomberg/MarketWatch/Econoday 的日历；财报日用公司 IR 页或 Nasdaq 财报日历。没有共识写 "—"，不编。
+- `c4`：3–5 条 "What to watch"，每条写成**条件 → 含义**，并给**关键点位**（如 "S&P Q4 low 6,910"、"Brent $80"）；最后一条可以是今天的风险点。不要复述昨天。
+- 没有重要数据的日子，calendar 可以只写财报或空数组，c4 写清"今天由什么驱动"。
+
+### 支撑材料
+- **Rates, Credit & Fed Pricing**（自动）：Treasury 曲线、2s10s、10Y 名义变动 ≈ 实际利率 + 通胀预期的拆分、HY/IG OAS（FRED，常滞后一天，页面会标日期）、HYG/LQD/KRE、联邦基金期货隐含路径。股市讲"融资/信用出问题"时，正文必须拿这里的信用数据验证或证伪。
+- **Under the Hood**（自动）：因子 ETF 相对 SPY 的超额、等权/市值/QQQ、11 个板块。
+- **THESIS**（手写，顶层数组）：3–5 条正在交易的主线假设，每天标 `strengthened / weakened / unchanged / invalidated`，非 unchanged 必须写当天证据（lint 规则 32）。主线被证伪就标 invalidated 并在下一天删除。
+- **VAL**（可选，手写）：`{asOf, rows:[["S&P 500 fwd P/E","21.3x","5y avg 19.9x"]], src, u}`——只填有出处的数（FactSet Earnings Insight、S&P DJI、Yardeni 等），每周更新一次即可。
+- **板块对指数的贡献**：尚未实现——需要可靠的 S&P 板块权重来源（S&P DJI 月度 factsheet）。在拿到可核对的权重来源前不要用估算权重写贡献度。
 
 ## 1. 思路：我是怎么收集的
 
 定位是 **Bloomberg 编辑视角**，只回答四个问题：发生了什么、为什么（传导链）、数据怎么走、我该怎么办。
 收集顺序固定，先框架后细节，避免被单条新闻带偏：
 
+0. **先查今天的日历**：今天 ET 的数据发布（时间/共识/前值）、Fed/BoC 讲话、国债拍卖、盘前盘后财报——写 Today's Outlook 用。
 1. **先定涨跌**：搜 `stock market today <date> S&P 500 Nasdaq`，拿到三大指数涨跌幅、VIX，确认今天是 risk-on 还是 risk-off。
 2. **再找导火索**：搜 `Bloomberg market news <date>`，找日内主线（9/28 就是 Trump 拒伊朗方案）。主线必须能解释股债汇商的**联动**，解释不了联动的不是主线。
 3. **再挖分化**：读收盘细节帖，找指数内部的分裂——涨的板块/个股是谁、跌得最惨的是谁、反常的是谁（9/28：能源独涨、NVDA 独涨、黄金反常跌）。分裂处就是第 2、3、4 条链。
@@ -38,15 +85,18 @@ agent.md                    # 本文件
 | 通讯社 | Reuters、AP | 导火索事实（拒案、美元、油价），写进 Facts 首选 |
 | 大报 | WSJ、NYT、CNBC | 补充细节（FAA、回购金额、Fed 措辞） |
 | 数据 | Yahoo `^GSPC/history`、WSJ DJIA historical、FRED DGS10 | MTD/QTD/YTD 基线，交叉核对收盘帖数字 |
+| 日历 | BLS/BEA/Census/StatCan/Fed/BoC 发布日程；Reuters/MarketWatch/Econoday 经济日历；公司 IR 页、Nasdaq 财报日历 | Today's Outlook 的时间、共识、前值 |
 | 平替 | Bloomberg 同源 wrap 的转载（swissinfo、FinancialJuice） | Bloomberg 原文常付费墙，用同文转载代替，不编 URL |
 
 核对铁律：**关键数字至少两个来源对上才写**（如 S&P 收盘点位：Yahoo 历史表 vs Investopedia 收盘帖）；
 **URL 必须是搜出来或读过的真链接**，绝不凭记忆编；拿不到的数据记 `null` / 写约数并标注 `~`。
 
+来源纪律：Yahoo 的 `/quote/.../history` 页是**数据**，只用来给收盘数背书，不算新闻来源；事实句优先通讯社与一线财经媒体，聚合站/内容农场（Wisevoter、First Feed News 之类）不用。
+
 ## 2. 思路：我是怎么整理的
 
 ### 2.1 四问即四节
-`1·发生了什么`（一段定调）→ `2·热力图`（一眼扫涨跌）→ `3·多链+Facts`（因果）→ `4·怎么办`（playbook）。
+v2 today 档：`What Happened`（1 分钟定调）→ `Today's Outlook`（期货/日历/要盯什么）→ 利率信用与 Fed 定价 → 结构（因子/广度/板块）→ thesis → 热力图 → 链（因果证据）。窗口档沿用：`1·发生了什么` → `2·热力图` → `3·多链+Facts` → `4·怎么办`。
 顺序是刻意的：先给结论，再给证据，最后给动作。
 
 ### 2.2 Chain 设计原则
@@ -89,7 +139,7 @@ agent.md                    # 本文件
 
 ### 2.4 热力图取舍
 只放 `名字 + return`，颜色二值（`+`绿/`-`红），不要深浅、不要横条——扫一眼只分涨跌。
-分组固定四组：US 指数 / S&P 板块 / 债券利率 / 商品全球加密；板块注明"11 仅 N 红"交代广度。
+v2 由 fill.mjs 自动生成（`"HEAT": "auto"`）：US & Canada 指数（含 TSX、等权−市值差）/ S&P 板块 / Treasury 利率 / 信用与通胀（OAS、实际利率、breakeven）/ 商品全球加密。v1 手写时分组固定四组，板块注明"11 仅 N 红"交代广度。
 货币对不进热力图（DXY 仍留在商品组做美元总览），单独放在 Currencies 卡片，见 §2.6。
 
 ### 2.6 货币对（Currencies 卡片）
@@ -101,90 +151,88 @@ agent.md                    # 本文件
   数字从 `build.mjs` 校准表的 FX 行抄（或 `fx.mjs` 输出）；`lint.mjs` 会把文中 "USD/JPY +x%" 与序列现算比对。
 - 加新货币对：只改 `scripts/fetch.mjs` 顶部的 `FX_PAIRS`（Yahoo 代码、显示名、小数位），下游自动跟上。
 
-## 3. 快照 schema（写文件前对照）
+## 3. 快照 schema（v2 草稿，写文件前对照 drafts/TEMPLATE.json）
 
 ```json
 {
-  "date": "2026-09-29",
-  "updatedAt": "2026-09-29T21:30:00Z",
-  "label": "2026-09-29 周二收盘",
-  "foot": "收盘基线(auto ...)…信息分享，非投资建议。",
+  "date": "2026-12-11",            // closeDate：覆盖的那个收盘日
+  "briefFor": "2026-12-14",        // 发布日（早上）；省略时 fill 取下一交易日
+  "label": "2026-12-11 Morning Brief",
+  "foot": "…出处与口径…",
+  "THESIS": [{ "id": "…", "thesis": "…", "since": "2026-10", "status": "weakened", "evidence": "…{{brent.wtd}}…" }],
+  "VAL": { "asOf": "…", "rows": [["…","…","…"]], "src": "…", "u": "https://…" },
   "P": {
-    "today": { "h": "标题", "d": "一句话", "badges": ["S&P …"],
-      "c1": "1·发生了什么(html)", "c4": "<ul class='play'>…</ul>",
-      "kpi": [["S&P","7,6xx","-0.x%",0], …],
-      "tbl": [["S&P","期初","期末","-0.x%"], …],
-      "labels": ["9/22",…], "data": [77xx,…],
-      "chains": [{ "t": "① …", "main": 1, "steps": ["A","B"],
-        "d": "一句话推导",
-        "news": [{ "time": "9/29 盘中", "fact": "…", "src": "Investopedia", "u": "https://…" }] }] },
-    "mtd": { … }, "qtd": { … }, "ytd": { … }
+    "today": { "h": "…", "d": "…", "tone": "risk-off", "badges": ["S&P {{spx.close}} {{spx.day}}"],
+      "c1": "<p>1 分钟口播…</p>",
+      "earnings": [{ "tkr": "AVGO", "key": "avgo", "when": "12/10 after close", "note": "…", "src": "Reuters", "u": "https://…" }],
+      "calendar": [{ "time": "8:30", "event": "US CPI (Nov)", "cons": "+0.3% m/m", "prior": "+0.2%", "why": "…", "src": "…", "u": "https://…" }],
+      "c4": "<ul class='play'><li>…</li></ul>",
+      "kpi": "auto", "tbl": "auto", "labels": "auto", "data": "auto",
+      "chains": [{ "t": "① …", "main": 1, "steps": ["…"], "d": "…", "news": [{ "time": "12/11", "fact": "…", "src": "Reuters", "u": "https://…" }] }] },
+    "mtd": { "h": "…", "d": "…", "badges": [], "c1": "…", "c4": "…", "kpi": "auto", "tbl": "auto", "labels": "auto", "data": "auto", "chains": [] },
+    "qtd": { … }, "ytd": { … }
   },
-  "HEAT": {
-    "today": [{ "sec": "US 指数", "items": [["S&P 500","7,6xx","-0.77"]]} …],
-    "mtd": […], "qtd": […], "ytd": […]
-  },
-  "FX": { "asOf": "2026-10-19", "src": "…", "bases": { "mtd": "2026-09-30", "qtd": "2026-09-30", "ytd": "2025-12-31" },
-    "pairs": [{ "id": "usdcad", "name": "USD/CAD", "dp": 4, "series": [["2025-12-31", 1.37], …] }, …] }
+  "HEAT": "auto"
 }
 ```
 
-- `FX` 块由 `fx.mjs` 生成，**不要手改、不要从昨天文件沿用**（复制昨天文件后它是旧的，必须重跑 fx.mjs；lint 会拦）。
-- 四档齐全；`news[].u` 必须是真 URL；文案用英文（页面是英文报纸风格）。
-- 最省事：**复制前一天快照文件改数字和 chains**，不要从零写。
+fill.mjs 输出的快照另含：`v: 2`、`mode`（daily/weekly）、`AUTO`（movers/rates/macro/credit/premarket，页面直接渲染）、`FX`。
+- `earnings[].key` 必须是 data 里有的 id：超大盘/加拿大大盘已在宇宙里，其他公司在 fetch 时加 `--extra=TKR`。
+- 窗口档（mtd/qtd/ytd）文字规则不变（§2.3、§2.5）；数字同样用 `{{spx.mtd}}` 之类 token。
+- v1 历史快照（无 `v` 字段）保持原样，页面照旧渲染。
 
-## 4. 每日数据准备 + 推 GitHub（照抄，DATE 见下）
+## 4. 每日流程 + 推 GitHub（照抄）
 
-> **先定 DATE（重要）**：writer 每天 17:00（多伦多，美股收盘后）跑，目标是**当天**已收盘交易日的 wrap；若当天非交易日（周末/假日）则为最近一个已收盘交易日。
-> - 该日已有快照（查 `snapshots/index.json`）→ **无新交易日：跳过并在结果里说明**（不写 `data/`、不生成快照、不 commit/push；正常情况，不是失败）。
-> - 没有 → 照抄下面流程，DATE = 该日。
+> **先定日期**：`node scripts/lib/calendar.mjs` → `{closeDate, briefFor, mode}`。DATE = closeDate。
+> - `snapshots/DATE.json` 已存在且是 v2（有 `"v": 2`）→ **已发过：跳过并说明**（正常情况，不是失败）。
+> - 已存在但是 v1（17:00 旧流程写的，例如 2026-12-11）→ 升级：以旧快照的窗口档与链为底稿写 `drafts/DATE.json`，data 用 `--ext-only` 补齐，其余照下面跑。
+> - 不存在 → 照下面跑。
+> 7:00 跑的好处：期货日线已修订成结算价、FX 的 DATE bar 已定稿、Treasury par curve 已发布——17:00 流程的大部分取数错误不会再出现。
 
 ```bash
-DATE=2026-09-29
+eval "$(node scripts/lib/calendar.mjs | node -e 'const j=JSON.parse(require("fs").readFileSync(0));console.log(`DATE=${j.closeDate}; BRIEF=${j.briefFor}; MODE=${j.mode}`)')"
 
-# 1) 拉数 + 校数（数字以校准表为准）
-node scripts/fetch.mjs $DATE
-node scripts/build.mjs $DATE      # 校准表含 day 列（日环比）；dayPct 若是 null = 缺 prev，跑 fetch.mjs $DATE --prev-only 补齐（lint 会拦）
-
-# 2) 按 §1 思路读新闻，按 §2 思路写快照（复制昨天文件改）
-#    cp snapshots/2026-09-28.json snapshots/$DATE.json  # 起点，周一请确认周末无交易
-#    写完后：snapshots/index.json 末尾追加 "$DATE"（保持升序、不重复）
-
-# 3) FX 注入 + 文案 lint + 合成 + 校验
-node scripts/fx.mjs $DATE          # 覆盖从昨天文件带来的旧 FX 块；data 无 fx（Yahoo 不通）时报错退出，FX 卡片留空即可，不要手填
-node scripts/lint.mjs $DATE        # ERROR 必须清零才能继续；WARN 逐条按 §2.5 处理
+# 1) 收盘数（已有 data/$DATE.json 说明人工定稿过 → 只补 ext，不覆盖结算价/换月基期）
+[ -f data/$DATE.json ] && node scripts/fetch.mjs $DATE --ext-only --extra=TKR1,TKR2 || node scripts/fetch.mjs $DATE --extra=TKR1,TKR2
+node scripts/build.mjs $DATE        # 校准表；dayPct=null → fetch.mjs $DATE --prev-only
+# 2) 盘前（必须在 7:00–9:30 ET 之间跑，表头显示取数时间）
+node scripts/premarket.mjs $DATE
+# 3) 读新闻（§1）+ 查今天的日历（§0.1），写 drafts/$DATE.json（复制昨天的草稿或 drafts/TEMPLATE.json）
+#    snapshots/index.json 末尾追加 "$DATE"（升序、不重复）
+# 4) 生成 + 校验
+node scripts/fill.mjs $DATE         # token 有一个取不到就 exit 1
+node scripts/lint.mjs $DATE         # ERROR 清零；WARN 修掉或在 commit body 写 lint-ack
 node scripts/build-shell.mjs $DATE
 node scripts/verify.mjs
-
-# 4) 预览验收（http 服务下看全量：http://localhost:8000/?date=$DATE）
-#    npx serve .   # 或 python -m http.server
 ```
 
-验收通过后推 GitHub（本 repo：`origin`，分支 `main`）：
+推 GitHub（本 repo：`origin`，分支 `main`）：
 
 ```bash
-git add snapshots/ snapshots/index.json data/$DATE.json index.html agent.md
-git status --short          # 确认只有当天文件 + index.html
-git commit -m "wrap($DATE): <一句话主线，如 Iran rejection sinks stocks, 10Y 5.27%"
+git add drafts/$DATE.json snapshots/ data/$DATE.json data/$DATE.premarket.json index.html
+git commit -m "brief($DATE→$BRIEF): <一句话主线>"
 git push origin main
-git log --oneline -2        # 确认已推上去
 ```
 
-- commit 信息格式固定为 `wrap(YYYY-MM-DD): 主线一句话`，方便回看。
-- `lint.mjs` 有 ERROR 时**禁止 commit**。WARN 要么修掉，要么在 commit body 加 `lint-ack:` 段，逐条写"保留理由 + 用什么新数据验证过"
-  （如 `lint-ack: mtd.chains.0.steps.1 stale — 10/7 5.365% 仍是窗口高点，已核 ^TNX`）。没有理由的 WARN = reviewer 直接记 finding。
-- 若开了 GitHub Pages（源选 main / 根目录），push 后线上自动更新，无需额外操作。
-- 若 `fetch.mjs` 拉不到数（节假日/429）：用收盘帖原文数字手填 `data/$DATE.json`，缺失记 `null`，commit 信息加 `(manual)`。
+- 推上去后页面会显示 **Draft** 横幅，直到 reviewer PASS 或 fixer 修完（`review/status.json` 更新）——读者知道哪些数字还没复核。
+- commit 信息格式：`brief(closeDate→briefFor): 主线一句话`；v1 历史 commit 是 `wrap(...)`。
+- `lint.mjs` 有 ERROR 时**禁止 commit**。WARN 要么修掉，要么在 commit body 加 `lint-ack:` 段逐条写理由。
+- 若 `fetch.mjs` 拉不到数：用收盘帖原文数字手填 `data/$DATE.json`，缺失记 `null`，commit 信息加 `(manual)`；token 取不到时 fill 会报错，对应句子改写成不含该数字。
+- 改了 data（结算价修订、换月基期）后必须重跑 `fill → lint → build-shell → verify`，不要直接改 snapshots。
 
 ## 5. 给 agent 的 prompt 模板
 
-> 今天是 YYYY-MM-DD（周X），美东已收盘。目标 DATE = 最近一个已收盘交易日；若其快照已存在（无新交易日）→ 跳过并说明。按 agent.md 跑：
-> 1) §1 思路收集新闻（主线三连搜 + 必读 Investopedia/Barron's 收盘帖）；
-> 2) §4 跑 fetch+build，数字以校准表为准；
-> 3) 写 `snapshots/YYYY-MM-DD.json`（复制昨天文件改，四档+每链 time+fact+真链接），`snapshots/index.json` 追加日期；跑 `node scripts/fx.mjs YYYY-MM-DD` 注入货币对；
-> 4) 窗口档按 §2.5 五问逐句重写；跑 `lint`（ERROR 清零，WARN 修掉或写进 commit body 的 `lint-ack:`）+ `build-shell` + `verify`，http 服务下 `browser.preview` 验收；
-> 5) §4 的 git 命令推到 `origin main`。
-> 不编 URL，不编数字，对不上就标 `~` 或 `null`。
+**writer（07:00）**
+> 现在是 YYYY-MM-DD 早上（ET）。按 agent.md：
+> 1) `node scripts/lib/calendar.mjs` 定 DATE/BRIEF/MODE；DATE 已有 v2 快照 → 跳过并说明；
+> 2) 读 review/PRINCIPLES.md；§1 收集新闻（上一交易日或上一周），找财报股并在 fetch 时 `--extra`；
+> 3) §4 跑 fetch（或 --ext-only）+ build + premarket；
+> 4) 按 §0.1 写 drafts/DATE.json：What Happened（1 分钟、定调、TSX、显著个股、等权 vs 市值）、Today's Outlook（日历带共识与出处、3–5 条条件→含义）、THESIS 更新、窗口档按 §2.5 重写；数字全部用 {{token}}；
+> 5) fill + lint（ERROR 清零）+ build-shell + verify，push。不编 URL，不编数字，data 没有的数要有出处。
+
+**reviewer（07:45）** —— 见 §7；写完 ledger 跑 `node scripts/review-status.mjs` 并 push（只动 review/）。
+
+**fixer（08:20，仅 REVISE）** —— 改 drafts/DATE.json 或 data，重跑 fill/lint/build-shell/verify；ledger 置 resolved，跑 review-status.mjs，push。须在 9:30 开盘前完成。
 
 ## 6. 坑
 
@@ -193,12 +241,15 @@ git log --oneline -2        # 确认已推上去
 
 - `^TNX`（10Y）：Yahoo 报价可能是 ×10（52.4）、也可能已是百分数（5.24）；`fetch.mjs` 自动判别（>20 才 ÷10），手工取数先看数量级。
 - **Brent 换月陷阱**：Yahoo `BZ=F` 在换月日会切到下一合约——9/29 序列从 105.28 直接跳到 95.76（-9% 是换月假象，不是真实跌幅）。写快照时 Brent 用新闻口径的前月价并标 `~`（如 `~$102.6`），或注明 most-active；**不要**直接引用 Yahoo 的 Brent 日环比 / MTD%。
+- **7:00 流程**：fetch 在次日早上跑，DATE 的期货 bar 一般已修订为结算价，但仍要与通讯社 settled 句核一次（换月日尤其）。
+- **周基期**：`bases.wtdBase` = 上周最后一个交易日（`calendar.mjs wtdBaseOf`），周报的 `.wtd` token 都以它为分母。
+- **FRED 滞后**：HY/IG OAS 与 TIPS 实际利率通常比 DATE 晚一天，页面标 as of；正文引用时写日期。
 - **未收盘日期 fetch 会返回旧数据**：`today` = 上一交易日收盘（期货/加密等 24h 品种 = 进行中的部分 bar）；生成任何快照前先按 §4 判定 DATE，拿不准就看 Yahoo 日线最后一根 bar 的日期是否 = DATE。
 - MTD 基线 = 上月最后**交易日**（不是 1 号），周末 `yahooClose` 自动回退；周一的 today 对比的是上周五。
   `fetch.mjs` 现在还会把 `bases.mtdBase/qtdBase` 的**标签**回退到 ≤ 月末/季末的最后一根真实 bar（2026-10-31 周六 → 10/30），
   FX 卡片的基期标签直接跟 data 的 bases 走；`lint.mjs` 会断言每个货币对序列都含这三个基期日期，标签写成日历月末就报 ERROR。
 - Gold 区分期货/现货，本 repo 用期货并注明口径。
-- **FX 收盘口径**：外汇 24 小时交易，没有"收盘价"。Yahoo FX 日线按伦敦日期归档；DATE 当天那根是 fetch 时点（17:00 多伦多 ≈ 纽约收盘）的报价，
+- **FX 收盘口径**：外汇 24 小时交易，没有"收盘价"。Yahoo FX 日线按伦敦日期归档；7:00 流程里 DATE 那根 bar 已在伦敦午夜定稿（旧 17:00 流程取的是 fetch 时点报价），
   之后 Yahoo 还会继续更新到伦敦午夜——所以**次日重拉时昨天的 FX 值会略有漂移（通常 <0.1%）**，属正常，不算跨日不连续。
   正文写 FX 数字以当天 data 为准，注明 "~NY close" 口径即可。
 - FX 序列只保留周一至周五；美股休市日（感恩节等）外汇照常有 bar，所以 FX 交易日数可能比 S&P 多一天。
@@ -211,7 +262,7 @@ git log --oneline -2        # 确认已推上去
 
 ## 7. 复审流程（writer 之后的闭环）
 
-快照不是生成完就算完。每天的自动流程是 **17:00 writer → 18:30 reviewer → 有 REVISE 则 19:00 fixer**，见 §5.1。
+快照不是生成完就算完。每天的自动流程是 **07:00 writer → 07:45 reviewer → 有 REVISE 则 08:20 fixer**（09:30 开盘前结束），见 §5.1。
 
 ```
 review/
@@ -221,16 +272,17 @@ review/
 
 **职责边界（三者互不越权）**：
 
-- **writer**（17:00）：只生成 + push 快照。开工前读 `review/LESSONS.md` 逐条对照。
-- **reviewer**（18:30）：**只读不写业务文件**。独立复审当天快照，找数据漏洞和前后逻辑错误。
+- **writer**（07:00）：只生成 + push 快照。开工前读 `review/PRINCIPLES.md`（LESSONS.md 是档案，查具体品种/口径时再翻）。
+- **reviewer**（07:45）：**只读不写业务文件**。独立复审当天快照，找数据漏洞和前后逻辑错误。
   - `PASS` → 在 ledger 记一条，结束。
   - `REVISE` → 把每条 finding 写进 ledger（id/severity/category/symptom/evidence/rule），**不改快照**。
-- **fixer**（19:00，有 REVISE 才跑）：读 ledger 里未 resolved 的 findings → 改快照/脚本 →
+- **fixer**（08:20，有 REVISE 才跑）：读 ledger 里未 resolved 的 findings → 改快照/脚本 →
   **把每条 finding 的 rule 追加进 `review/LESSONS.md`**（这是"记住反馈"的唯一落点）→ 重跑 lint + build-shell + verify → push。
   - **按类修，不按点修**：finding 指出的是一个位置，但同类问题通常在四档里各有一份。修之前先 grep 全文件（四档 + HEAT + news）
     找出同一模式的所有出现，一次修完，并在 commit 里列出额外修到的位置。只修 reviewer 点名的那一处 = 半修。
   - **替换句必须带信息**（§2.5）：删掉的具体内容不能换成空话。
-  - **能机械检查的规则写进 `scripts/lint.mjs`，不只写进 LESSONS**：LESSONS 是给人读的长清单，越长越容易被跳过；
+  - **改 `drafts/<DATE>.json` 或 `data/`，然后重跑 fill**——不直接改 snapshots（v2）。
+  - **能机械检查的规则写进 `scripts/lint.mjs`，不只写进 LESSONS**；判断类的新规则先看能否并进 `review/PRINCIPLES.md` 已有条目，PRINCIPLES 保持 ≤30 条：LESSONS 是给人读的长清单，越长越容易被跳过；
     同一类错误第二次出现时，fixer 必须评估能否加一条 lint 规则（加了就在 LESSONS 那一行注明 `[lint]`）。
 
 **reviewer 必查项**（不限于此）：
@@ -255,13 +307,25 @@ review/
 **verdict 判定**：任何 `critical` 或 `major` → `REVISE`；只有 `minor` → `PASS`（但仍写进 ledger 的 findings，
 下次 review 顺手回看有没有恶化）。不允许 reviewer 放宽标准求 PASS。
 
-## 5.1 排期（多伦多时间）
+**重要性门槛（2026-12 改版）**——severity 按对读者决策的影响定，不按偏差有没有：
+
+| severity | 标准 | 例 |
+|---|---|---|
+| critical | 结论或方向错；读者会据此做反向判断 | 涨写成跌；主驱动事实不存在；risk-on/off 定调与数据相反 |
+| major | 关键数字错到会改变解读；事实无出处；漏掉当天最大的事件；日历时间/共识错 | 指数涨跌差 ≥0.10pp；收益率差 ≥3bp；超大盘 ±5% 没提；CPI 时间写错 |
+| minor | 不改变解读的精度/措辞/引用格式问题 | 0.01–0.09pp；1–2bp；期货差几美分；标题措辞；同 URL 重复 |
+
+只有 minor 不触发 REVISE、不叫 fixer，记进 ledger 由次日 writer 顺手处理。reviewer 的时间优先花在：定调对不对、主驱动是否能解释股债油汇的联动、Outlook 是否漏掉今天的重要事件、thesis 的判断有没有证据。
+
+**review 完成后**：`node scripts/review-status.mjs` 更新 `review/status.json`（页面横幅据此消失），与 ledger 一起 push。
+
+## 5.1 排期（多伦多 = 纽约时间）
 
 | 时间 | job | 作用 |
 |---|---|---|
-| 17:00 | `market-wrap-writer` | 生成当天（最近已收盘交易日）快照并 push |
-| 18:30 | `market-wrap-reviewer` | 独立复审，PASS/REVISE，只记录不改 |
-| 19:00 | `market-wrap-fixer` | 仅当 reviewer 判 REVISE 时修 + 把 rule 沉淀进 `review/LESSONS.md` |
+| 07:00 | `morning-brief-writer` | 生成 DATE（上一交易日）的晨报并 push（页面显示 Draft） |
+| 07:45 | `morning-brief-reviewer` | 独立复审，PASS/REVISE，只写 review/ |
+| 08:20 | `morning-brief-fixer` | 仅 REVISE 时修，09:30 开盘前完成 |
 
-三个 job 在 Hermes cron 里，用 `context_from` 把 writer 的输出注入 reviewer、reviewer 的输出注入 fixer。
-
+三个 job 在 Hermes cron 里配置（不在本 repo），用 `context_from` 把 writer 的输出注入 reviewer、reviewer 的输出注入 fixer。
+**改版后需要在 Hermes 里把旧的 17:00/18:30/19:00 三个 job 改成上表的时间和 §5 的 prompt。**

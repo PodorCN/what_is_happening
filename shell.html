@@ -143,6 +143,27 @@ ul.play li::marker{color:var(--claret);font-weight:900}
 .fx-tbl table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums;width:100%;max-width:640px}
 .fx-tbl th,.fx-tbl td{border-bottom:1px solid var(--hair);padding:4px 8px;text-align:right}
 .fx-tbl th:first-child,.fx-tbl td:first-child{text-align:left}
+
+/* ── v2 morning brief ─────────────────────── */
+.draft{display:none;background:#fff4d6;border:1px solid #b8860b;padding:10px 14px;font-size:14px;margin:12px 0;line-height:1.6}
+.draft b{color:#8a5a00;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px;margin-right:8px}
+.tone{display:inline-block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;margin:0 0 0 10px;vertical-align:2px;color:#fff;font-weight:700}
+.tone.on{background:var(--up)}.tone.off{background:var(--down)}.tone.mixed{background:var(--mut)}
+.modetag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:-8px 0 12px}
+h3.sub3{font-size:11.5px;color:var(--mut);margin:20px 0 6px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:5px;font-weight:700}
+table.mt{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.mt th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;text-align:right;padding:4px 6px;border-bottom:1px solid var(--ink)}
+table.mt td{padding:5px 6px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+table.mt th:first-child,table.mt td:first-child{text-align:left;white-space:normal}
+table.mt td.w{white-space:normal;text-align:left;color:#4f4636;font-size:13.5px}
+table.mt a{color:var(--claret);text-decoration:none}
+.note{font-size:12px;color:var(--faint);margin-top:6px;line-height:1.6}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:900px){.cols2{grid-template-columns:1fr}}
+.thesis{border-top:1px solid var(--line);padding:10px 0;font-size:16px;line-height:1.7}
+.thesis .st{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px;margin-right:8px;border:1px solid var(--ink)}
+.thesis .st.strengthened{background:var(--up);color:#fff;border-color:var(--up)}.thesis .st.weakened{background:#b8860b;color:#fff;border-color:#b8860b}
+.thesis .st.invalidated{background:var(--down);color:#fff;border-color:var(--down)}
+.thesis .ev{color:#4f4636;font-size:14.5px;font-style:italic}
 </style>
 </head>
 <body>
@@ -154,12 +175,17 @@ ul.play li::marker{color:var(--claret);font-weight:900}
 <h1 id="headline"></h1><div class="sub" id="deck"></div>
 <div class="daynav"><button id="prevDay" title="Previous trading day">←</button><span class="cur" id="curDay">…</span><button id="nextDay" title="Next trading day">→</button></div>
 <div class="err" id="err"></div>
+<div class="draft" id="draft"></div>
 <div class="tabs" id="tabs"></div>
 <div class="kpi" id="kpi"></div>
 <div class="grid">
-<div class="card"><h2>What Happened</h2><div class="big" id="c1"></div></div>
-<div class="card"><h2>The Playbook</h2><div id="c4"></div></div>
+<div class="card"><h2 id="c1Title">What Happened</h2><div class="modetag" id="modetag"></div><div class="big" id="c1"></div><div id="movers"></div></div>
+<div class="card"><h2 id="c4Title">The Playbook</h2><div id="outlook"></div><div id="c4"></div></div>
 </div>
+<div class="card" id="macroCard" style="margin-top:22px;display:none"><h2>Rates, Credit &amp; Fed Pricing</h2><div id="macro"></div></div>
+<div class="card" id="hoodCard" style="margin-top:22px;display:none"><h2>Under the Hood</h2><div id="hood"></div></div>
+<div class="card" id="thesisCard" style="margin-top:22px;display:none"><h2>Thesis Log</h2><div id="thesis"></div></div>
+<div class="card" id="valCard" style="margin-top:22px;display:none"><h2>Valuation</h2><div id="val"></div></div>
 <div class="card" style="margin-top:22px"><h2>Global Markets</h2><div id="heat"></div></div>
 <div class="card" id="fxCard" style="margin-top:22px;display:none"><h2>Currencies</h2><div class="fx-grid" id="fx"></div>
 <details class="fx-tbl"><summary>Data table</summary><div id="fxTbl"></div></details>
@@ -246,6 +272,109 @@ function renderFX(period) {
   });
 }
 
+// ── v2 helpers ─────────────────────────────
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const fp = (v, u = "%", dp = 2) => v == null ? "—" : `<span class="${cls(v)}">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(dp)}${u}</span>`;
+const fbp = v => v == null ? "—" : `<span class="${cls(-v)}">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}bp</span>`; // 收益率/利差上行 = 红
+const fl = (v, dp = 2) => v == null ? "—" : Number(v).toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+// today 档：日报看 day；周报同时看 Fri 与 1W。窗口档看各自字段
+const fieldsFor = period => period === "today" ? (SNAP.mode === "weekly" ? [["day", "Fri"], ["wtd", "1W"]] : [["day", "1D"]]) : [[period, period.toUpperCase()]];
+function moverTable(rows, fields, opt = {}) {
+  if (!rows || !rows.length) return "";
+  return `<table class="mt"><thead><tr><th>${opt.head || ""}</th>${opt.noLevel ? "" : "<th>Last</th>"}${fields.map(f => `<th>${f[1]}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}${r.sym && opt.sym ? ` <small style="color:var(--faint)">${esc(r.sym)}</small>` : ""}</td>${opt.noLevel ? "" : `<td>${r.ccy === "CAD" && r.group !== "index" ? "C$" : ""}${fl(r.close)}</td>`}${fields.map(f => `<td>${fp(r[f[0]])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+function renderMovers(period) {
+  const A = SNAP.AUTO, box = document.getElementById("movers");
+  if (!A || period !== "today") { box.innerHTML = ""; return; }
+  const F = fieldsFor(period), key = F[F.length - 1][0], M = A.movers;
+  const big = (rows, n) => [...(rows || [])].filter(r => r[key] != null).sort((a, b) => Math.abs(b[key]) - Math.abs(a[key])).slice(0, n);
+  const secs = [...(M.sector || [])].filter(r => r[key] != null).sort((a, b) => b[key] - a[key]);
+  const ew = (M.breadth || []).find(r => r.id === "rsp"), cw = (M.breadth || []).find(r => r.id === "spy");
+  const rel = ew && cw && ew[key] != null && cw[key] != null ? ew[key] - cw[key] : null;
+  const earn = (SNAP.P.today.earnings || []).map(e => { const r = [...(M.extra || []), ...(M.mega || []), ...(M.canada || [])].find(x => x.id === e.key); return { ...e, r }; });
+  box.innerHTML = `<h3 class="sub3">Indexes</h3>${moverTable(M.index, F)}
+${rel != null ? `<div class="note">Equal-weight (RSP) vs cap-weight (SPY), ${F[F.length - 1][1]}: ${fp(rel, "pp")} — ${rel < 0 ? "the average stock lagged the megacaps" : "the average stock beat the megacaps"}.</div>` : ""}
+<div class="cols2"><div><h3 class="sub3">Biggest megacap moves</h3>${moverTable(big(M.mega, 6), F, { sym: 1 })}</div>
+<div><h3 class="sub3">Sectors: best &amp; worst</h3>${moverTable([...secs.slice(0, 3), ...secs.slice(-3)], F, { noLevel: 1 })}</div></div>
+${(M.canada || []).length ? `<h3 class="sub3">TSX heavyweights</h3>${moverTable(big(M.canada, 5), F, { sym: 1 })}` : ""}
+${earn.length ? `<h3 class="sub3">Earnings &amp; company news</h3><table class="mt"><thead><tr><th>Company</th><th>When</th>${F.map(f => `<th>${f[1]}</th>`).join("")}</tr></thead><tbody>${earn.map(e => `<tr><td>${esc(e.tkr)}${e.u ? ` <a href="${esc(e.u)}" target="_blank" rel="noopener">[${esc(e.src || "src")} ↗]</a>` : ""}</td><td>${esc(e.when || "")}</td>${F.map(f => `<td>${e.r ? fp(e.r[f[0]]) : "—"}</td>`).join("")}</tr>${e.note ? `<tr><td class="w" colspan="${2 + F.length}">${esc(e.note)}</td></tr>` : ""}`).join("")}</tbody></table>` : ""}`;
+}
+function renderOutlook(period) {
+  const box = document.getElementById("outlook"), T = document.getElementById("c4Title");
+  const A = SNAP.AUTO, p = SNAP.P.today;
+  if (!A || period !== "today") { box.innerHTML = ""; T.innerText = "The Playbook"; return; }
+  T.innerText = "Today's Outlook";
+  const pm = A.premarket;
+  let h = "";
+  if (pm) {
+    const fut = (pm.futures || []).filter(f => !f.error);
+    h += `<h3 class="sub3">Futures &amp; overnight · as of ${esc(pm.asOfET)} ET</h3><table class="mt"><thead><tr><th></th><th>Last</th><th>vs prior close</th></tr></thead><tbody>${fut.map(f => `<tr><td>${esc(f.name)}${f.stale ? ' <small style="color:var(--faint)">(no trade since close)</small>' : ""}</td><td>${fl(f.last, f.id === "usdcad" ? 4 : 2)}</td><td>${fp(f.pct)}</td></tr>`).join("")}</tbody></table>`;
+    const ov = (pm.overnight || []).filter(o => !o.error);
+    if (ov.length) h += `<h3 class="sub3">Asia &amp; Europe</h3><table class="mt"><thead><tr><th></th><th>Session</th><th>Chg</th></tr></thead><tbody>${ov.map(o => `<tr><td>${esc(o.name)}</td><td>${o.state === "no session yet" ? "last session" : esc(o.state)} ${o.date ? o.date.slice(5).replace("-", "/") : ""}</td><td>${fp(o.pct)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  const cal = p.calendar || [];
+  h += `<h3 class="sub3">Today's calendar (ET)</h3>` + (cal.length ? `<table class="mt"><thead><tr><th>Time · Event</th><th>Cons.</th><th>Prior</th></tr></thead><tbody>${cal.map(c => `<tr><td><b>${esc(c.time)}</b> ${esc(c.event)}${c.u ? ` <a href="${esc(c.u)}" target="_blank" rel="noopener">↗</a>` : ""}</td><td>${esc(c.cons ?? "—")}</td><td>${esc(c.prior ?? "—")}</td></tr>${c.why ? `<tr><td class="w" colspan="3">${esc(c.why)}</td></tr>` : ""}`).join("")}</tbody></table>` : `<div class="note">No scheduled US data or major earnings.</div>`);
+  h += `<h3 class="sub3">What to watch</h3>`;
+  box.innerHTML = h;
+}
+function renderMacro(period) {
+  const card = document.getElementById("macroCard"), A = SNAP.AUTO;
+  if (!A) { card.style.display = "none"; return; }
+  card.style.display = "";
+  const F = fieldsFor(period), R = A.rates || {}, M = A.macro || {};
+  const bpRow = (name, x, isSpread) => x ? `<tr><td>${esc(name)}${x.asOf && x.asOf !== SNAP.date ? ` <small style="color:var(--faint)">as of ${x.asOf.slice(5).replace("-", "/")}</small>` : ""}</td><td>${isSpread ? Math.round(x.close * 100) + "bp" : x.close.toFixed(2) + "%"}</td>${F.map(f => `<td>${fbp(x[f[0]])}</td>`).join("")}</tr>` : "";
+  const head = `<thead><tr><th></th><th>Level</th>${F.map(f => `<th>${f[1]}</th>`).join("")}</tr></thead>`;
+  let h = `<div class="cols2"><div><h3 class="sub3">Treasury curve (par)</h3><table class="mt">${head}<tbody>${["ust3m", "ust2", "ust5", "ust10", "ust30"].map(k => bpRow(R[k]?.name, R[k])).join("")}</tbody></table>`;
+  const t2 = R.ust2, t10 = R.ust10;
+  if (t2 && t10) {
+    const lv = Math.round((t10.close - t2.close) * 100), k = F[F.length - 1][0];
+    const ch = t10[k] != null && t2[k] != null ? t10[k] - t2[k] : null;
+    h += `<div class="note">2s10s ${lv >= 0 ? "+" : ""}${lv}bp${ch != null ? ` (${F[F.length - 1][1]} ${ch > 0 ? "steepened" : ch < 0 ? "flattened" : "unchanged"} ${Math.abs(ch)}bp)` : ""}.</div>`;
+  }
+  const real = M.real10, be = M.be10, k = F[F.length - 1][0];
+  if (real && be && t10 && real[k] != null && be[k] != null) h += `<div class="note">10Y move split (${F[F.length - 1][1]}): nominal ${fbp(t10[k])} ≈ real ${fbp(real[k])} + breakeven ${fbp(be[k])}${real.asOf !== be.asOf ? " (series dates differ; FRED lags a day)" : ""}.</div>`;
+  h += `</div><div><h3 class="sub3">Credit &amp; inflation</h3><table class="mt">${head}<tbody>${bpRow("HY OAS", M.hyoas, 1)}${bpRow("IG OAS", M.igoas, 1)}${bpRow("10Y real (TIPS)", M.real10)}${bpRow("10Y breakeven", M.be10)}</tbody></table>`;
+  if ((A.credit || []).length) h += moverTable(A.credit, F, { head: "Credit-sensitive ETFs" });
+  h += `</div></div>`;
+  const fed = A.premarket?.fed;
+  if (period === "today" && fed && (fed.months || []).some(m => !m.error)) {
+    h += `<h3 class="sub3">Fed funds futures · EFFR ${fed.effr ?? "—"}%${fed.effrAsOf ? ` (${fed.effrAsOf.slice(5).replace("-", "/")})` : ""}</h3><table class="mt"><thead><tr><th>Contract month</th><th>Implied avg rate</th><th>vs EFFR</th><th>1D chg</th></tr></thead><tbody>${fed.months.filter(m => !m.error).map(m => `<tr><td>${m.month}</td><td>${m.implied.toFixed(3)}%</td><td>${fbp(m.vsEffrBp)}</td><td>${fbp(m.dayBp)}</td></tr>`).join("")}</tbody></table><div class="note">${esc(fed.note)}.</div>`;
+  }
+  document.getElementById("macro").innerHTML = h;
+}
+function renderHood(period) {
+  const card = document.getElementById("hoodCard"), A = SNAP.AUTO;
+  if (!A) { card.style.display = "none"; return; }
+  card.style.display = "";
+  const F = fieldsFor(period), k = F[F.length - 1][0], M = A.movers;
+  const spy = (M.breadth || []).find(r => r.id === "spy");
+  const rel = rows => (rows || []).map(r => ({ ...r, ...Object.fromEntries(F.map(f => [f[0], r[f[0]] != null && spy?.[f[0]] != null ? +(r[f[0]] - spy[f[0]]).toFixed(2) : null])) }));
+  const relHead = F.map(f => [f[0], f[1] + " vs SPY"]);
+  const secs = [...(M.sector || [])].filter(r => r[k] != null).sort((a, b) => b[k] - a[k]);
+  document.getElementById("hood").innerHTML = `<div class="cols2"><div><h3 class="sub3">Factors (ETF proxies, excess vs SPY, pp)</h3>${moverTable(rel(M.factor), relHead, { noLevel: 1 }).replace(/%<\/span>/g, "pp</span>")}
+<h3 class="sub3">Breadth</h3>${moverTable(M.breadth, F)}</div>
+<div><h3 class="sub3">All 11 sectors</h3>${moverTable(secs, F, { noLevel: 1 })}</div></div>`;
+}
+function renderThesis() {
+  const card = document.getElementById("thesisCard"), T = SNAP.THESIS;
+  if (!T || !T.length) { card.style.display = "none"; return; }
+  card.style.display = "";
+  document.getElementById("thesis").innerHTML = T.map(t => `<div class="thesis"><span class="st ${esc(t.status)}">${esc(t.status)}</span><b>${esc(t.thesis)}</b>${t.since ? ` <small style="color:var(--faint)">since ${esc(t.since)}</small>` : ""}<div class="ev">${esc(t.evidence || "")}</div></div>`).join("");
+  const v = SNAP.VAL, vc = document.getElementById("valCard");
+  if (v && (v.rows || []).length) { vc.style.display = ""; document.getElementById("val").innerHTML = `<table class="mt"><thead><tr><th></th><th>Now</th><th>Reference</th></tr></thead><tbody>${v.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2] || "")}</td></tr>`).join("")}</tbody></table><div class="note">As of ${esc(v.asOf || "")} · <a href="${esc(v.u || "#")}" target="_blank" rel="noopener">${esc(v.src || "source")} ↗</a></div>`; }
+  else vc.style.display = "none";
+}
+async function renderDraftBanner() {
+  const box = document.getElementById("draft");
+  if (!SNAP.v) return; // 只对 v2 早报生效；历史快照都已复审
+  let st = null;
+  try { const r = await fetch("review/status.json", { cache: "no-store" }); if (r.ok) st = (await r.json())[SNAP.date]; } catch (e) { /* file:// */ }
+  if (st === "pass" || st === "fixed") { box.style.display = "none"; return; }
+  box.style.display = "block";
+  box.innerHTML = st === "revise" ? "<b>Under revision</b>The reviewer flagged issues in this brief; corrections are being applied. Treat figures as provisional." : "<b>Draft</b>This brief has not been reviewed yet. Treat figures as provisional until the review completes.";
+}
+
 function render(period) {
   PERIOD = period;
   const P = SNAP.P, HEAT = SNAP.HEAT, d = P[period];
@@ -255,6 +384,10 @@ function render(period) {
   deck.style.display = d.d ? "" : "none";
   document.getElementById("c1").innerHTML = d.c1;
   document.getElementById("c4").innerHTML = d.c4;
+  const tone = period === "today" && d.tone ? `<span class="tone ${d.tone === "risk-on" ? "on" : d.tone === "risk-off" ? "off" : "mixed"}">${esc(d.tone)}</span>` : "";
+  document.getElementById("c1Title").innerHTML = (SNAP.v && period === "today" ? (SNAP.mode === "weekly" ? "Last Week" : "Yesterday") : "What Happened") + tone;
+  document.getElementById("modetag").innerText = SNAP.v && period === "today" ? (SNAP.mode === "weekly" ? `Week to ${formatDate(SNAP.date, { month: "short", day: "numeric" })} · 1-minute read` : `${formatDate(SNAP.date, { weekday: "long", month: "short", day: "numeric" })} close · 1-minute read`) : "";
+  renderMovers(period); renderOutlook(period); renderMacro(period); renderHood(period); renderThesis();
   document.getElementById("kpi").innerHTML = d.kpi.map(x => { const t = String(x[2]); const ar = t.startsWith("+") ? "<i>▲</i>" : t.startsWith("-") ? "<i>▼</i>" : ""; return `<div class="k"><div><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div><div class="c ${x[3] ? "pos" : "neg"}">${ar}${t}</div></div>`; }).join("");
   document.getElementById("chTitle").innerText = "The Chains";
   document.getElementById("chains").innerHTML = d.chains.map(c => `<div class="chain-card ${c.main ? "main" : ""}"><div class="t">${c.main ? "<i>MAIN</i>" : ""}${c.t}</div><div class="steps">${c.steps.map((s, i) => `${i ? '<span class="arrow">↓</span>' : ""}<span class="node">${s}</span>`).join("")}</div><div class="cdesc">${c.d}</div><ul class="facts">${(c.news || []).map(n => `<li class="fact"><b class="time">${n.time}</b>${n.fact} <a href="${n.u}" target="_blank" rel="noopener">[${n.src} ↗]</a></li>`).join("")}</ul></div>`).join("");
@@ -296,7 +429,9 @@ async function init() {
   }
   SNAP = snap;
   document.title = `Bay Street Updates · ${snap.date}`;
-  document.getElementById("topdate").innerHTML = `${formatDate(snap.date, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}<span>U.S. Close</span>`;
+  document.getElementById("topdate").innerHTML = snap.v
+    ? `${formatDate(snap.briefFor, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}<span>Morning Brief · ${snap.mode === "weekly" ? "week to" : "close of"} ${formatDate(snap.date, { month: "short", day: "numeric" })}</span>`
+    : `${formatDate(snap.date, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}<span>U.S. Close</span>`;
   const i = list.indexOf(date);
   document.getElementById("curDay").innerText = formatDate(date, { month: "short", day: "numeric", year: "numeric" });
   const prev = document.getElementById("prevDay"), next = document.getElementById("nextDay");
@@ -308,6 +443,7 @@ async function init() {
   tabs.innerHTML = PERIODS.map(([k, label]) => `<button class="tab" data-p="${k}">${k === "today" ? formatDate(SNAP.date, { month: "short", day: "numeric" }) : label}</button>`).join("");
   tabs.querySelectorAll(".tab").forEach(b => b.onclick = () => render(b.dataset.p));
   render("today");
+  renderDraftBanner();
 }
 init();
 </script>
