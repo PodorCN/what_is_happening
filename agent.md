@@ -30,7 +30,7 @@ scripts/lint.mjs            # 文案/数字/完整性 lint（ERROR 阻断 commit
 scripts/build-shell.mjs     # shell.html + 最新快照 → index.html
 scripts/verify.mjs          # 校验 index.html
 scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Under revision 横幅读它），并重建最新一天的打印版
-scripts/print.mjs           # 一页黑白打印版（只看股票）：print/<DATE>.html + .pdf（Letter，自动缩放到一页）
+scripts/print.mjs           # 一页黑白讲稿：print/<DATE>.html + .pdf（Letter，按讲的顺序，自动缩放到一页）
 print/YYYY-MM-DD.html|.pdf  # 晨会打印用；网页 "Print one-pager" 按钮打开它
 scripts/fx.mjs              # 单独重注 FX 块（v2 里 fill 已自动做）
 review/PRINCIPLES.md        # ≤30 条长期规则（写手与 reviewer 必读，先读这个）
@@ -175,7 +175,7 @@ v2 由 fill.mjs 自动生成（`"HEAT": "auto"`）：US & Canada 指数（含 TS
       "c1": "<p>1 分钟口播…</p>",
       "speak": "20 秒 Outlook 口播…{{pm.es}}…",
       "overseas": false,
-      "earnings": [{ "tkr": "AVGO", "key": "avgo", "when": "12/10 after close", "note": "…", "src": "Reuters", "u": "https://…" }],
+      "earnings": [{ "tkr": "AVGO", "name": "Broadcom", "key": "avgo", "when": "12/10 after close", "note": "…", "src": "Reuters", "u": "https://…" }],
       "calendar": [{ "time": "8:30", "event": "US CPI (Nov)", "cons": "+0.3% m/m", "prior": "+0.2%", "why": "…", "src": "…", "u": "https://…" }],
       "c4": "<ul class='play'><li>…</li></ul>",
       "kpi": "auto", "tbl": "auto", "labels": "auto", "data": "auto",
@@ -226,7 +226,10 @@ git commit -m "brief($DATE→$BRIEF): <一句话主线>"
 git push origin main
 ```
 
-- **打印版只看股票**：Letter 竖版、黑白、一页（字号 11pt→8pt 自动缩）。内容 = 标题与定调、Yesterday/Last week 总结、指数（含等权 vs 市值）、S&P 11 个板块、个股（`earnings[]` 里的公司优先，再按涨跌幅取超大盘/TSX 权重股，共 8 行）、20 秒开盘口播 + 北美股指期货。利率/信用/FX/商品/日历/thesis 只在网页版——所以 c1 和 speak 本身要能单独读懂。没装 playwright 的机器只生成 HTML，浏览器打开 Ctrl/Cmd+P 也是一页。
+- **打印版 = 会上用的讲稿（speaker sheet）**：Letter 竖版、黑白、一页，按讲的顺序排——
+  ① Yesterday / Last week：标题、c1 口播稿（大字，行情数字自动加粗，标注约几秒/几词）、指数数字条（S&P、Nasdaq、Russell、TSX、等权 vs 市值）、个股一行（`earnings[]` 优先，可加 `name` 字段显示公司名）、板块最好/最差各 3 个；
+  ② Today：speak 口播稿（大字）、北美股指期货数字条（含取数时间）、关键时间（calendar 前 4 条）、"If asked" 观察点（c4，小字）；
+  剩余空间是 Notes 横线，会上手写。只看股票，利率/信用/FX/商品在网页版——所以 c1 和 speak 要能直接照着念。字号 11pt→8pt 自动缩，PDF 必须 1 页。没装 playwright 的机器只生成 HTML，浏览器 Ctrl/Cmd+P 也是一页。
   页眉印着 Draft / Reviewed；reviewer、fixer 跑 `review-status.mjs` 时会自动重建，会前打印的就是最终版。
 - 推上去后页面会显示 **Draft** 横幅，直到 reviewer PASS 或 fixer 修完（`review/status.json` 更新）——读者知道哪些数字还没复核。
 - commit 信息格式：`brief(closeDate→briefFor): 主线一句话`；v1 历史 commit 是 `wrap(...)`。

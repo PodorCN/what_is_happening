@@ -1,8 +1,9 @@
-// 一页黑白打印版（只看股票）：snapshots/<DATE>.json（v2）→ print/<DATE>.html（+ print/<DATE>.pdf，若本机有 playwright/Chromium）
+// 一页黑白讲稿（speaker sheet）：snapshots/<DATE>.json（v2）→ print/<DATE>.html（+ print/<DATE>.pdf，若本机有 playwright/Chromium）
 // 用法: node scripts/print.mjs YYYY-MM-DD [--no-pdf]
-// 内容：标题与定调、Yesterday/Last week 总结、指数（含等权 vs 市值）、S&P 板块、个股（财报股优先 + 涨跌最大的超大盘/TSX 权重股）、
-//      20 秒开盘口播与北美股指期货。利率/信用/FX/商品/日历只在网页版。
-// 版面：Letter 竖版、0.6in 边距、纯黑白（▲▼ 与正负号）。加载时字号 11pt→8pt 自动缩到一页。
+// 按讲的顺序排：① Yesterday / Last week —— 口播稿（大字、数字加粗、标注约几秒）+ 指数数字条 + 个股 + 板块；
+//              ② Today —— 20 秒口播 + 北美股指期货数字条 + 关键时间 + "If asked" 观察点（小字）；
+//              剩余空间给 Notes 横线（会上手写）。只看股票；利率/信用/FX/商品在网页版。
+// 版面：Letter 竖版、纯黑白（▲▼ 与正负号）。加载时字号 11pt→8pt 自动缩到一页。
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import { pathToFileURL } from "url";
 import { resolve } from "path";
@@ -23,80 +24,108 @@ export function buildPrint(DATE, { root = "." } = {}) {
   const st = existsSync(`${root}/review/status.json`) ? JSON.parse(readFileSync(`${root}/review/status.json`, "utf8"))[DATE] : null;
   const T = snap.P.today, A = snap.AUTO || {}, M = A.movers || {}, pm = A.premarket;
   const wk = snap.mode === "weekly";
-  const F = wk ? [["day", "Fri"], ["wtd", "Week"]] : [["day", "Chg"]];
-  const key = F[F.length - 1][0];
+  const key = wk ? "wtd" : "day";
   const status = st === "pass" || st === "fixed" ? "Reviewed" : st === "revise" ? "Under revision" : "Draft";
-  const tr = (cells) => `<tr>${cells.map((c, i) => `<td${i ? ' class="r"' : ""}>${c}</td>`).join("")}</tr>`;
-  const table = (head, rows) => `<table><thead><tr>${head.map((h, i) => `<th${i ? ' class="r"' : ""}>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  // 口播稿里的数字加粗，讲的时候一眼找到
+  // 只加粗"像行情数字"的：带 % / bp / pp / $、有小数点或千分位；S&P 500、Russell 2000、2027、Q4、10-Q 这类整数不加粗
+  const NUM_RE = /(?<![A-Za-z0-9.])([+\-−]?(?:C?\$)?(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+(?:%|bp|pp|k)?|\d+(?:%|bp|pp))(?:-\d+(?:\.\d+)?%)?)(?![A-Za-z0-9])/g;
+  const boldNums = (h) => clean(h).replace(/(^|>)([^<]+)/g, (m, a, txt) => a + txt.replace(NUM_RE, "<b>$1</b>"));
+  const words = (h) => String(h || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  const secs = (h) => Math.round(words(h) / 2.5); // ≈150 词/分钟
 
-  // 指数（含等权 − 市值加权）
-  const idx = (M.index || []).map((r) => tr([esc(r.name), num(r.close), ...F.map((f) => chg(r[f[0]]))]));
+  // 数字条：主值 = 日报的当日 / 周报的整周；周报附周五
+  const cell = (name, last, r) => `<div class="cell"><div class="n">${esc(name)}</div><div class="v">${chg(r[key])}</div><div class="s">${last ?? ""}${wk && r.day != null ? ` · Fri ${chg(r.day)}` : ""}</div></div>`;
+  const idxCells = (M.index || []).filter((r) => r.id !== "sox").map((r) => cell(r.name, num(r.close), r));
   const rsp = (M.breadth || []).find((r) => r.id === "rsp"), spy = (M.breadth || []).find((r) => r.id === "spy");
-  if (rsp && spy) idx.push(tr(["Equal-wt vs cap-wt", "", ...F.map((f) => (rsp[f[0]] != null && spy[f[0]] != null ? chg(+(rsp[f[0]] - spy[f[0]]).toFixed(2), "pp") : "—"))]));
-  // 个股：超大盘 + TSX 权重股 + 财报/异动股，按 |涨跌| 取前 8
+  if (rsp && spy && rsp[key] != null && spy[key] != null) idxCells.push(`<div class="cell"><div class="n">Equal-wt vs cap-wt</div><div class="v">${chg(+(rsp[key] - spy[key]).toFixed(2), "pp")}</div><div class="s">RSP − SPY</div></div>`);
   const earnIds = new Set((T.earnings || []).map((e) => e.key));
+  const tkrName = Object.fromEntries((T.earnings || []).map((e) => [e.key, e.name || e.tkr]));
   const stocks = [...(M.mega || []), ...(M.canada || []), ...(M.extra || [])].filter((r) => r[key] != null);
-  const movers = [...stocks.filter((r) => earnIds.has(r.id)), ...stocks.filter((r) => !earnIds.has(r.id)).sort((a, b) => Math.abs(b[key]) - Math.abs(a[key]))].slice(0, 8)
-    .map((r) => tr([`${esc(r.name)}${earnIds.has(r.id) ? " *" : ""}`, ...F.map((f) => chg(r[f[0]]))]));
-  // 板块：11 个按涨跌排序
-  const secs = [...(M.sector || [])].filter((r) => r[key] != null).sort((a, b) => b[key] - a[key]).map((r) => tr([esc(r.name), ...F.map((f) => chg(r[f[0]]))]));
-  // 北美股指期货
-  const fut = (pm?.futures || []).filter((f) => !f.error && (f.group || "na") === "na").map((f) => tr([esc(f.name.replace(" fut", " futures")), num(f.last), chg(f.pct)]));
+  const movers = [...stocks.filter((r) => earnIds.has(r.id)), ...stocks.filter((r) => !earnIds.has(r.id)).sort((a, b) => Math.abs(b[key]) - Math.abs(a[key]))].slice(0, 6)
+    .map((r) => `${esc(tkrName[r.id] || r.name)}${earnIds.has(r.id) ? "*" : ""} ${chg(r[key])}`).join(" &nbsp;·&nbsp; ");
+  const sec = [...(M.sector || [])].filter((r) => r[key] != null).sort((a, b) => b[key] - a[key]);
+  const secLine = sec.length ? `<b>Best</b> ${sec.slice(0, 3).map((r) => `${esc(r.name)} ${chg(r[key])}`).join(" · ")} &nbsp;&nbsp; <b>Worst</b> ${sec.slice(-3).reverse().map((r) => `${esc(r.name)} ${chg(r[key])}`).join(" · ")}` : "";
+  const futCells = (pm?.futures || []).filter((f) => !f.error && (f.group || "na") === "na").map((f) => `<div class="cell"><div class="n">${esc(f.name.replace(" fut", " futures"))}</div><div class="v">${chg(f.pct)}</div><div class="s">${num(f.last)}${f.stale ? " · no trade" : ""}</div></div>`);
+  const cal = (T.calendar || []).slice(0, 4).map((c) => `<li><b>${esc(c.time)}</b> ${esc(c.event)}${c.cons && c.cons !== "—" ? ` <span class="s">(cons. ${esc(c.cons)}${c.prior && c.prior !== "—" ? `, prior ${esc(c.prior)}` : ""})</span>` : ""}</li>`).join("");
 
   const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><title>Equity Brief ${esc(snap.briefFor)} (print)</title>
+<html lang="en"><head><meta charset="UTF-8"><title>Morning Update ${esc(snap.briefFor)} (print)</title>
 <style>
-@page{size:letter;margin:.6in}
+@page{size:letter;margin:.55in .6in}
 *{box-sizing:border-box}
 html{font-size:11pt}
 body{margin:0;color:#000;background:#fff;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;-webkit-print-color-adjust:economy;print-color-adjust:economy}
-@media screen{body{background:#ddd;padding:20px}#page{background:#fff;margin:0 auto;padding:.6in;box-shadow:0 0 8px rgba(0,0,0,.3);width:8.5in}.bar{width:8.5in;margin:0 auto 10px;font:13px sans-serif}}
+@media screen{body{background:#ddd;padding:20px}#page{background:#fff;margin:0 auto;padding:.55in .6in;box-shadow:0 0 8px rgba(0,0,0,.3);width:8.5in}.bar{width:8.5in;margin:0 auto 10px;font:13px sans-serif}}
 @media print{.bar{display:none}}
-#page>.in{width:7.3in}
-.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:4px}
-.mast .nm{font-weight:700;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
-.mast .dt{font-size:.9rem}
-h1{font-size:1.45rem;line-height:1.2;margin:14px 0 4px}
-.meta{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-.meta b{border:1.5px solid #000;padding:0 6px;margin-right:8px}
-h2{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;margin:16px 0 4px;padding-bottom:2px;border-bottom:1px solid #000}
-.c1 p{margin:0 0 6px;font-size:1rem;line-height:1.5}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:.4in}
-table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
-th{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:400;text-align:left;padding:2px 0}
-td{padding:2.5px 0;border-top:.5px solid #bbb}
-.r{text-align:right;white-space:nowrap;padding-left:10px}
-.speak{font-size:.95rem;line-height:1.45;margin:0 0 8px}
-.note{font-size:.72rem;margin-top:3px}
-.foot{margin-top:18px;font-size:.66rem;border-top:.5px solid #000;padding-top:3px}
+#page>.in{width:7.3in;display:flex;flex-direction:column}
+.mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:3px}
+.mast .nm{font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase}
+.mast .dt{font-size:.95rem;font-weight:700}
+.meta{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:6px 0 0}
+.tone{border:1.5px solid #000;padding:0 6px;margin-right:8px;font-weight:700}
+.sec{margin-top:14px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:6px}
+.sh .t{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.sh .t .no{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;border:1.5px solid #000;border-radius:50%;margin-right:6px;letter-spacing:0}
+.sh .cue{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.hl{font-weight:700;font-size:1.05rem;margin:0 0 4px;line-height:1.3}
+.script{font-size:1.12rem;line-height:1.55}
+.script p{margin:0 0 5px}
+.strip{display:flex;gap:0;margin:8px 0 4px;border-top:.5px solid #000;border-bottom:.5px solid #000}
+.cell{flex:1;padding:4px 6px;border-left:.5px solid #999}
+.cell:first-child{border-left:none;padding-left:0}
+.cell .n{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase}
+.cell .v{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cell .s{font-size:.68rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line{font-size:.84rem;line-height:1.45;margin:3px 0}
+.s{font-size:.8em}
+ul{margin:2px 0 0;padding-left:1.1em;font-size:.88rem;line-height:1.4}
+li{margin-bottom:2px}
+.lbl{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-top:7px}
+.watch li b{font-weight:700}
+.notes{flex:1;margin-top:12px;border-top:1px solid #000;padding-top:2px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(.32in - 1px),#bbb calc(.32in - 1px),#bbb .32in);background-position:0 .3in;background-repeat:repeat-y}
+@media print{.notes{background:none}.notes .rule{border-bottom:.5px solid #999;height:.32in}}
+@media screen{.notes .rule{display:none}}
+.foot{font-size:.6rem;border-top:.5px solid #000;padding-top:2px;margin-top:4px}
 </style></head><body>
-<div class="bar">Equity one-pager · Letter · <a href="javascript:print()">Print</a> · <a href="${DATE}.pdf">PDF</a> · <a href="../?date=${DATE}">Full web version</a> · <span id="fitinfo"></span></div>
+<div class="bar">Speaker sheet · Letter · <a href="javascript:print()">Print</a> · <a href="${DATE}.pdf">PDF</a> · <a href="../?date=${DATE}">Full web version</a> · <span id="fitinfo"></span></div>
 <div id="page"><div class="in">
-<div class="mast"><div class="nm">Bay Street Updates · Equities</div><div class="dt">${esc(fmtDate(snap.briefFor, { weekday: "long", month: "long", day: "numeric", year: "numeric" }))}</div></div>
-<h1>${esc(T.h)}</h1>
-<div class="meta"><b>${esc(T.tone || "")}</b>${wk ? "Week to" : "Close of"} ${esc(fmtDate(DATE, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(status)}</div>
-<h2>${wk ? "Last week" : "Yesterday"}</h2><div class="c1">${clean(T.c1)}</div>
-<div class="cols">
-<div>
-<h2>Indexes</h2>${table(["", "Last", ...F.map((f) => f[1])], idx)}
-<h2>S&amp;P sectors</h2>${table(["", ...F.map((f) => f[1])], secs)}
+<div class="mast"><div class="nm">Bay Street Updates · Morning Update</div><div class="dt">${esc(fmtDate(snap.briefFor, { weekday: "long", month: "long", day: "numeric", year: "numeric" }))}</div></div>
+<div class="meta"><span class="tone">${esc(T.tone || "")}</span>${wk ? "Week to" : "Close of"} ${esc(fmtDate(DATE, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(status)}</div>
+
+<div class="sec">
+<div class="sh"><div class="t"><span class="no">1</span>${wk ? "Last week" : "Yesterday"}</div><div class="cue">~${secs(T.c1)} sec · ${words(T.c1)} words</div></div>
+<p class="hl">${esc(T.h)}</p>
+<div class="script">${boldNums(T.c1)}</div>
+<div class="strip">${idxCells.join("")}</div>
+<p class="line"><b>Stocks</b> ${movers}${earnIds.size ? ` <span class="s">(* earnings / company news)</span>` : ""}</p>
+<p class="line">${secLine}</p>
 </div>
-<div>
-<h2>Stocks</h2>${movers.length ? table(["", ...F.map((f) => f[1])], movers) : ""}${earnIds.size ? `<div class="note">* earnings or company news</div>` : ""}
-<h2>Today's open</h2>${T.speak ? `<p class="speak">${clean(T.speak).replace(/<\/?p>/g, "")}</p>` : ""}
-${fut.length ? table([`Futures · ${esc((pm.asOfET || "").slice(11))} ET`, "Last", "Chg"], fut) : ""}
-</div></div>
-<div class="foot">Closes as of ${esc(DATE)}; futures vs prior close (Yahoo Finance). Rates, credit, FX, commodities, calendar and sources: web version. For information only, not investment advice.</div>
+
+<div class="sec">
+<div class="sh"><div class="t"><span class="no">2</span>Today</div><div class="cue">~${secs(T.speak)} sec · ${words(T.speak)} words</div></div>
+<div class="script">${T.speak ? `<p>${boldNums(T.speak).replace(/<\/?p>/g, "")}</p>` : ""}</div>
+${futCells.length ? `<div class="strip">${futCells.join("")}<div class="cell"><div class="n">As of</div><div class="v">${esc((pm.asOfET || "").slice(11))} ET</div><div class="s">vs prior close</div></div></div>` : ""}
+${cal ? `<div class="lbl">Key times (ET)</div><ul>${cal}</ul>` : ""}
+${T.c4 ? `<div class="lbl">If asked — what we're watching</div><div class="watch">${clean(T.c4)}</div>` : ""}
+</div>
+
+<div class="notes" id="notes">Notes${Array.from({ length: 30 }, () => '<div class="rule"></div>').join("")}</div>
+<div class="foot">Closes as of ${esc(DATE)}; futures vs prior close (Yahoo Finance). Rates, credit, FX, commodities and sources: web version. For information only, not investment advice.</div>
 </div></div>
 <script>
-// 自动缩放到一页：Letter 11in − 2×0.6in 边距 = 9.8in
+// 一页：Letter 11in − 2×0.55in = 9.9in。先缩字号让正文放下（Notes 至少留 0.9in），剩余空间全给 Notes 横线
 (function fit(){
-  const page = document.querySelector("#page>.in"), H = 9.8 * 96, info = document.getElementById("fitinfo");
+  const page = document.querySelector("#page>.in"), notes = document.getElementById("notes"), H = 9.9 * 96, MIN_NOTES = 0.9 * 96, info = document.getElementById("fitinfo");
+  notes.style.flex = "none"; notes.style.height = MIN_NOTES + "px"; notes.style.overflow = "hidden";
   const fits = () => page.scrollHeight <= H;
   let size = 11;
   for (const s of [11, 10.5, 10, 9.5, 9, 8.5, 8]) { document.documentElement.style.fontSize = s + "pt"; size = s; if (fits()) break; }
-  document.body.dataset.fit = JSON.stringify({ size, dropped: [], fits: fits(), h: page.scrollHeight, max: H });
-  if (info) info.textContent = \`font \${size}pt\${fits() ? "" : " — STILL OVER ONE PAGE"}\`;
+  if (!fits()) notes.style.display = "none";
+  else notes.style.height = (MIN_NOTES + H - page.scrollHeight - 2) + "px";
+  document.body.dataset.fit = JSON.stringify({ size, dropped: fits() ? [] : ["notes"], fits: page.scrollHeight <= H, h: page.scrollHeight, max: H });
+  if (info) info.textContent = \`font \${size}pt\${page.scrollHeight <= H ? "" : " — STILL OVER ONE PAGE"}\`;
 })();
 </script>
 </body></html>`;
