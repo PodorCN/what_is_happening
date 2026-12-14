@@ -27,10 +27,10 @@
   },
   {
    "id": "toronto-ai-weight",
-   "thesis": "Toronto outperforms when AI leads the selling, because its index carries less AI and more energy",
+   "thesis": "Toronto outperforms when AI leads the selling, because its index carries less AI",
    "since": "2026-10",
    "status": "strengthened",
-   "evidence": "TSX fell 2.11% on the week against 3.16% for the S&P 500; Shopify's Toronto line rose +14.81% and energy fell 6.50%."
+   "evidence": "TSX fell 2.11% on the week against 3.16% for the S&P 500; Shopify's Toronto line rose 14.81%, cushioning an energy sector that fell 6.50%."
   },
   {
    "id": "credit-tell",
@@ -43,7 +43,7 @@
  "P": {
   "today": {
    "h": "The Week Broke on AI Financing; Friday Was Only a Chip Bounce",
-   "d": "A paused $45 billion Anthropic data centre, a hawkish Fed and Nvidia's late filing took the S&P 500 down 3.16% on the week; Friday's rebound was chips and cheaper oil, not breadth.",
+   "d": "A paused $45 billion Anthropic data centre, a hawkish Fed and Nvidia's investigation disclosure took the S&P 500 down 3.16% on the week; Friday's rebound was chips and cheaper oil, not breadth.",
    "tone": "risk-off",
    "badges": [
     "S&P 7,066.17 -3.16%",
@@ -52,8 +52,8 @@
     "10Y 4.88% -13bp",
     "WTI $77.20 -7.16%"
    ],
-   "c1": "<p><b>Risk-off:</b> the week's damage came from the financing leg of the AI trade, not from demand. The S&amp;P 500 fell 3.16% to 7,066.17 and the Nasdaq 2.48%; the Russell 2000 fell 4.57% and the TSX fell 2.11% to 34,712. Monday set the tone: Nvidia fell 8.13% on the week after it delayed its 10-Q over material weaknesses, Tesla fell 14.97% after merger talks with SpaceX ended, and Alphabet fell 5.80%. Wednesday the Fed hiked a quarter point to 4.00-4.25% and projected two more hikes in 2027, with eight of 18 officials at three. Thursday broke it: Nscale paused its $45 billion Anthropic data centre in West Virginia for lack of financing, all 11 S&amp;P sectors fell more than 1%, and the VIX closed at 26.23. Friday was a chip-and-oil bounce — Broadcom +8.72% on a blowout quarter and a $125 billion 2027 AI outlook, the PHLX semis index +4.24%, Brent 6.00% lower at $84.77 — but of the mega-caps only Meta +9.85% and Broadcom +10.60% were up more than 5% on the week, and energy lost 6.50%. Credit is the tell: high-yield spreads widened 21bp to 3.76% while the 10-year fell 13bp to 4.88% — a growth scare, not an inflation one.</p>",
-   "speak": "<p>Futures are firmer: S&amp;P +0.66%, Nasdaq +0.53% and Russell +1.43% as of 12/14, 04:22 ET. The first test is Canada's November CPI at 8:30; a hot print keeps the Bank of Canada's hike path alive and pressures rate-sensitive Toronto names. After the close, Oracle is the next read on who is still financing AI. Watch the S&amp;P's 11/20 low of 6,910 — a close below it reopens the October gap.</p>",
+   "c1": "<p><b>Risk-off:</b> the week's damage came from the financing leg of the AI trade, not from AI demand. The S&amp;P 500 fell 3.16% to 7,066.17 and the Nasdaq 2.48%; the Russell 2000 fell 4.57% and the TSX fell 2.11% to 34,712. Monday set the tone: Nvidia fell 8.13% on the week after it delayed its 10-Q over material weaknesses and then filed it on 12/9 disclosing SEC, DOJ and Commerce investigations; Tesla fell 14.97% after merger talks with SpaceX ended, and Alphabet fell 5.80%. Wednesday the Fed hiked a quarter point to 4.00-4.25% and projected two more hikes in 2027, with eight of 18 officials at three. Thursday broke it: Nscale paused its $45 billion Anthropic data centre in West Virginia for lack of financing, all 11 S&amp;P sectors fell more than 1%, and the VIX closed at 26.23. Friday was a chip-and-oil bounce — Broadcom +8.72% on a blowout quarter and a $125 billion 2027 AI outlook, the PHLX semis index +4.24%, Brent 6.00% lower at $84.77 — but of the mega-caps only Meta +9.85% and Broadcom +10.60% were up more than 5% on the week, and energy lost 6.50%. Adobe and Costco also beat on revenue but guided soft and sold off. Credit is the tell: high-yield spreads widened 21bp to 3.76% while the 10-year fell 13bp to 4.88% — a growth scare, not an inflation one.</p>",
+   "speak": "<p>Futures point higher: S&amp;P +1.14%, Russell +1.07%, with Nasdaq futures flat. The first macro test is Canada's November CPI at 8:30; a hot print keeps the Bank of Canada's hike path alive and pressures rate-sensitive Toronto names. After the close, Oracle is the next read on who is still financing AI. Watch the S&amp;P's 11/20 low of 6,910 — a close below it reopens the October gap.</p>",
    "overseas": false,
    "earnings": [
     {
@@ -61,16 +61,43 @@
      "name": "Broadcom",
      "key": "avgo",
      "when": "12/09 after close",
-     "note": "Revenue $35.4bn (+97% y/y) and non-GAAP EPS $3.91 beat; Q1 revenue guided to $38.7bn against $37.2bn expected, FY27 AI revenue outlook raised to $125bn from $115bn. The stock rose +8.72% on Friday after falling with the sector on Thursday.",
+     "note": "Revenue $35.4bn (+97% y/y) and non-GAAP EPS $3.91 beat; Q1 revenue guided to $38.7bn against $37.2bn expected, FY27 AI revenue outlook raised to $125bn from $115bn. The stock rose 8.72% on Friday after falling with the sector on Thursday.",
      "src": "CNBC",
      "u": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html"
+    },
+    {
+     "tkr": "ADBE",
+     "name": "Adobe",
+     "key": "adbe",
+     "when": "12/09 after close",
+     "note": "Revenue $6.87bn (+11% y/y) and adjusted EPS $6.38 beat; fiscal 2027 revenue guided to $27.9-28.1bn against $29.05bn expected, with ARR growth seen slowing to about 3%. The stock fell 1.90% on Friday and 4.90% on the week.",
+     "src": "StockAnalysis",
+     "u": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
+    },
+    {
+     "tkr": "COST",
+     "name": "Costco",
+     "key": "cost",
+     "when": "12/10 after close",
+     "note": "Revenue $75.77bn against $75.04bn expected (LSEG); adjusted EPS $4.93, two cents light, after $0.73 of tax and tariff-refund benefits in the reported $5.66. The stock fell 1.64% on Friday and 5.08% on the week.",
+     "src": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/10/stocks-moving-the-most-today-live-updates.html"
     }
    ],
    "calendar": [
     {
+     "time": "05:00",
+     "event": "OPEC Monthly Oil Market Report",
+     "cons": "—",
+     "prior": "—",
+     "why": "The first producer-side read on 2027 balances after the IEA cut its supply outlook on Friday; a softer demand call would reinforce the post-war-premium move in crude.",
+     "src": "Bent Pine week-ahead calendar",
+     "u": "https://www.bentpinecapital.com/post/economic-calendar-for-the-week-of-12-14-through-12-18"
+    },
+    {
      "time": "8:30",
      "event": "Canada CPI (Nov)",
-     "cons": "+2.6% y/y, -0.4% m/m",
+     "cons": "+2.6% y/y",
      "prior": "+3.1% y/y",
      "why": "First inflation read since the BoC's 12/9 hike to 2.75%. A 2.8%+ print would undo the gasoline-driven relief, revive the 2027 hike path and hit banks, utilities and REITs harder than the index; 2.5% or below would let the front end rally.",
      "src": "Statistics Canada release via Canadian Press; Reuters/LSEG poll",
@@ -93,18 +120,9 @@
      "why": "The quarter is a financing read rather than a growth read: guidance was already 30-34% revenue growth, so what matters is capex and any new debt-funding detail behind the AI backlog.",
      "src": "Cedar Global Markets week-ahead",
      "u": "https://cedarglobalmarkets.com/2026/12/12/week-ahead-producer-prices-retail-sales-micron/"
-    },
-    {
-     "time": "05:00",
-     "event": "OPEC Monthly Oil Market Report",
-     "cons": "—",
-     "prior": "—",
-     "why": "The first producer-side read on 2027 balances after the IEA cut its supply outlook on Friday; a softer demand call would reinforce the post-war-premium move in crude.",
-     "src": "Bent Pine week-ahead calendar",
-     "u": "https://www.bentpinecapital.com/post/economic-calendar-for-the-week-of-12-14-through-12-18"
     }
    ],
-   "c4": "<ul class='play'><li><b>Canada CPI, 8:30 ET.</b> 2.6% consensus against 3.1% in October; a 2.8%+ print reverses the gas-driven relief, revives the Bank's 2027 path and hits rate-sensitives (banks, utilities, REITs) harder than the index.</li><li><b>Oracle after the close.</b> Guidance was already +30-34% revenue: without new debt-funding detail the Nscale problem stays where Thursday left it, and AI beta stays a trading vehicle, not a hold.</li><li><b>The 11/20 low of 6,910.39.</b> The S&amp;P closed at 7,066.17, 2.25% above it; a close below would put the October gap back in play and force another de-risking in AI beta.</li><li><b>Oil's next $5.</b> Brent $84.77 after falling 7.49% on the week; a break of $80 finishes the war premium and takes energy's +31.56% YTD lead with it.</li><li><b>Bills at 11:30.</b> $177bn of 13- and 26-week supply into a PPI and retail-sales week; soft demand shows in the front end first, where the 2-year sits at 4.74%.</li></ul>",
+   "c4": "<ul class='play'><li><b>Canada CPI, 8:30 ET.</b> 2.6% consensus against 3.1% in October; a 2.8%+ print reverses the gas-driven relief, revives the Bank's 2027 path and hits rate-sensitives (banks, utilities, REITs) harder than the index.</li><li><b>Oracle after the close.</b> Guidance was already +30-34% revenue: without new debt-funding detail the Nscale problem stays where Thursday left it, and AI beta stays a trading vehicle, not a hold.</li><li><b>The 11/20 low of 6,910.39.</b> The S&amp;P closed at 7,066.17, 2.25% above it; a close below would put the October gap back in play and force another de-risking in AI beta.</li><li><b>Oil's next $5.</b> Brent $84.77 after falling 7.49% on the week; a break of $80 would confirm demand weakness rather than just finish the war premium, and it would take energy's +31.56% YTD lead with it.</li><li><b>Bills at 11:30.</b> $177bn of 13- and 26-week supply into a PPI and retail-sales week; soft demand shows in the front end first, where the 2-year sits at 4.74%.</li></ul>",
    "kpi": [
     [
      "S&P · 1W",
@@ -217,11 +235,11 @@
    ],
    "chains": [
     {
-     "t": "① The Week Broke on AI Financing, Not on Demand",
+     "t": "① The Week Broke on AI Financing, Not on AI Demand",
      "main": 1,
      "steps": [
       "The S&P 500 fell 3.16% on the week to 7,066.17, the Nasdaq 2.48% to 23,587.96, the Russell 2000 fell 4.57% and the TSX fell 2.11% to 34,712.",
-      "Monday: Nvidia fell 8.13% on the week after it delayed its 10-Q over material weaknesses in internal controls, and Tesla fell 14.97% after Tesla and SpaceX ended merger talks without agreement on valuation.",
+      "Monday: Nvidia fell 8.13% on the week; it had delayed its 10-Q over material weaknesses in internal controls, then filed it on 12/9 disclosing SEC, DOJ and Commerce investigations. Tesla fell 14.97% after Tesla and SpaceX ended merger talks without agreement on valuation.",
       "Wednesday: the Fed raised rates a quarter point to 4.00-4.25% on a 12-0 vote and projected at least two more hikes in 2027; the median dot rose to 4.6% from 4.1% in September, and eight of 18 officials penciled in three.",
       "Thursday: Nscale paused construction of its $45 billion Anthropic data centre in West Virginia for lack of financing; all 11 S&P sectors fell more than 1%, the first time since April 2025, and the VIX closed at 26.23.",
       "Friday: Broadcom +8.72% led a chip rebound (PHLX semis +4.24%), but the equal-weight S&P 500 (RSP) -0.16% against SPY +0.25% — megacaps, not breadth.",
@@ -272,10 +290,16 @@
        "u": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
       },
       {
+       "time": "12/07",
+       "fact": "Tesla said in an 8-K that its special committee and SpaceX's ended merger talks after failing to agree on terms, including valuation, and that discussions were terminated.",
+       "src": "Tesla 8-K",
+       "u": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm"
+      },
+      {
        "time": "12/07 close",
-       "fact": "Tesla fell 10.36% to $368.12 after Tesla and SpaceX said in a filing that merger talks had ended without agreement on valuation.",
-       "src": "Swingfolio",
-       "u": "https://swingfolio.com/daily/us/2026-12-07/afternoon"
+       "fact": "Tesla fell 10.36% to $368.12 on 12/7.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/TSLA/history"
       },
       {
        "time": "12/09",
@@ -358,21 +382,21 @@
      ]
     },
     {
-     "t": "② Brent Lost Its War Premium",
+     "t": "② Brent Lost the War Premium, and Demand Doubts Came Back",
      "steps": [
       "Brent's February contract settled 6.00% lower at $84.77 on Friday, its lowest since August, and 7.49% lower on the week; WTI's January contract settled at $77.20, 7.16% lower on the week.",
       "The trigger was political: the House voted 213-208 on 12/10 for a war-powers resolution that would end US military action in Iran without congressional authorisation, and Israel's Knesset swore in Gadi Eisenkot as prime minister, replacing Benjamin Netanyahu.",
       "Energy was the week's worst sector, down 6.50% (XLE $58.82); Chevron fell 6.52% to $198.47 and Canadian Natural fell 5.01% in Toronto.",
       "Airlines were the mirror: United +5.82% on the week and +10.81% on Friday to $113.19 as jet-fuel costs fell.",
-      "Supply is not the constraint yet: the IEA cut its 2027 supply outlook on Friday and US crude inventories rose more than expected, which is why the risk premium came out so fast."
+      "Even as the IEA cut its 2027 supply outlook on Friday — a tightening signal, not a loosening one — crude fell on rising US inventories, a hawkish Fed, a stronger dollar and concern about slowing demand."
      ],
-     "d": "Brent's 7.49% weekly slide was a de-escalation trade, not a demand call: the premium that had supported crude since March came out, energy led on both sides of the border, and airlines were the offset.",
+     "d": "Brent's 7.49% weekly slide had two legs, not one: the war premium came out after the House vote and the Netanyahu exit, and demand doubts — rising US inventories, a hawkish Fed, a stronger dollar and a slowing economy — did the rest; energy fell most on both sides of the border and airlines were the offset.",
      "news": [
       {
        "time": "12/11 settle",
-       "fact": "Brent's February contract settled $5.41 lower, or 6.0%, at $84.77 a barrel, its lowest since August; WTI's January contract settled 5.75% lower at $77.20.",
-       "src": "Reuters",
-       "u": "https://www.investing.com/news/commodities-news/oil-falls-after-us-house-vote-to-curb-iran-war-netanyahu-ouster-5080882"
+       "fact": "Crude fell to its lowest since August, pressured by rising inventories and concerns about a slowing US economy, while political developments in Israel and Washington raised the prospect of easing tensions with Iran; Brent's February contract settled $5.41 lower, or 6.0%, at $84.77 and WTI's January contract settled 5.75% lower at $77.20.",
+       "src": "Reuters (AOL syndication)",
+       "u": "https://www.aol.com/articles/oil-falls-us-house-vote-020045000.html"
       },
       {
        "time": "12/10",
@@ -419,15 +443,16 @@
      ]
     },
     {
-     "t": "③ Broadcom Was the Only Clean Beat",
+     "t": "③ Broadcom Was the Clean Beat-and-Raise",
      "steps": [
       "Broadcom reported on 12/9 after the close: revenue of $35.4 billion, up 97% from a year earlier; AI semiconductor revenue of $22.3 billion, up 245%; and first-quarter guidance of $38.7 billion against roughly $37.2 billion expected.",
       "On the call management raised its fiscal 2027 AI revenue outlook to $125 billion from $115 billion and lifted the dividend 11%.",
       "The stock closed 8.72% higher at $350.80 on Friday after falling with the sector on Thursday, and is still about 27% below its June record close of $481.57; Citi kept a Buy and a $515 target, saying Google demand is increasing.",
       "The neoclouds did not recover: CoreWeave fell 15.00% and Nebius fell 17.08% on the week, both still falling on Friday while Broadcom rallied.",
-      "The distinction is contractual: Broadcom's AI revenue is committed with five frontier model customers, while the neoclouds are the ones that still have to raise the money."
+      "The distinction is contractual: Broadcom's AI revenue is committed with five frontier model customers, while the neoclouds are the ones that still have to raise the money.",
+      "Adobe beat — revenue $6.87 billion, adjusted EPS $6.38 — but guided fiscal 2027 revenue to $27.9-28.1 billion against $29.05 billion expected, and the stock fell 5.66% on 12/9 and another 1.96% on 12/10; Costco beat revenue at $75.77 billion, missed adjusted EPS by two cents and fell 1.38% on its report day and 1.64% on Friday."
      ],
-     "d": "Broadcom proved demand is real and financing is the constraint: its backlog is contracted, the neoclouds' is not, so the market paid for the first and sold the second.",
+     "d": "Broadcom was the week's only clean beat-and-raise: its AI backlog is contracted, the neoclouds' is not, and the two other large prints, Adobe and Costco, beat on revenue but guided soft, so the market paid for the first and sold the rest.",
      "news": [
       {
        "time": "12/09",
@@ -470,6 +495,30 @@
        "fact": "Nebius closed at $84.29, down 6.58% on Friday and 17.08% on the week.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/NBIS/history"
+      },
+      {
+       "time": "12/09",
+       "fact": "Adobe reported fourth-quarter revenue of $6.87 billion, up 11%, and adjusted EPS of $6.38, both above consensus, but guided fiscal 2027 revenue to $27.90-28.10 billion against $29.05 billion expected.",
+       "src": "StockAnalysis",
+       "u": "https://stockanalysis.com/news/adbe-q4-fy2026-earnings-weak-outlook/"
+      },
+      {
+       "time": "12/10 close",
+       "fact": "Adobe closed at $208.10 on 12/9, down 5.66% from $220.58, and at $204.02 on 12/10, down 1.96%.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ADBE/history"
+      },
+      {
+       "time": "12/10",
+       "fact": "Costco reported first-quarter revenue of $75.77 billion against the $75.04 billion LSEG consensus, and adjusted EPS of $4.93, two cents below consensus.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/10/stocks-moving-the-most-today-live-updates.html"
+      },
+      {
+       "time": "12/11 close",
+       "fact": "Costco closed at $1,066.32 on 12/10, down 1.38%, and at $1,048.88 on 12/11, down 1.64%.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/COST/history"
       }
      ]
     },
@@ -477,7 +526,7 @@
      "t": "④ Toronto Outperformed, and Shopify Did the Work",
      "steps": [
       "The TSX fell 2.11% on the week against 3.16% for the S&P 500, and only 0.68% for December; energy was the drag, with the TSX energy subgroup down 5.4% on Friday.",
-      "Shopify's Toronto line rose +14.81% on the week and +9.74% on Friday to C$231.45 on holiday sales momentum, after merchants sold $18.1 billion over the Black Friday weekend, up 24% from a year earlier.",
+      "Shopify's Toronto line rose 14.81% on the week and +9.74% on Friday to C$231.45 on holiday sales momentum, after merchants sold $18.1 billion over the Black Friday weekend, up 24% from a year earlier.",
       "The Bank of Canada raised its overnight rate 25 basis points to 2.75% on 12/9, its second consecutive increase, and said rates are now \"well positioned\" for energy-driven inflation.",
       "The Canadian dollar closed at 1.4382 per US dollar, +0.65% on Friday, with the hike failing to lift it.",
       "Prime Minister Mark Carney said the US and Canada have made no progress on a trade deal since last month's leaders' meeting."
@@ -778,7 +827,7 @@
    "d": "The S&P 500 is 7.65% below its 9/30 base, the Nasdaq 12.19%; eight of 11 sectors are higher, led by staples, while technology is 20.27% lower.",
    "badges": [],
    "c1": "<p>Q4 is a technology drawdown with a thinner bid underneath. The S&amp;P 500 is 7.65% below its 9/30 base at 7,066.17, the Nasdaq 12.19% below and the Russell 2000 5.39% lower; the TSX is only 1.49% lower. Eight of 11 sectors are higher, led by staples +10.77% (XLP) and health +6.56% (XLV), while technology 20.27% (XLK), energy 4.36% (XLE) and industrials 2.07% (XLI) are down. The quarter's low was 6,910.39 on 11/20 and the S&amp;P is 2.25% above it. The 10-year is 41bp lower at 4.88%, the 2-year 14bp lower and the 30-year 38bp lower; 2s10s has flattened from 41bp to 14bp. Brent is 5.14% lower on a roll-adjusted base, WTI 12.09%, gold 11.22% and the dollar index 3.99% higher.</p>",
-   "c4": "<ul class='play'><li><b>Eight sectors are above their 9/30 levels.</b> Staples +10.77% and health +6.56% lead.</li><li><b>Technology is 20.27% lower.</b> Energy 4.36% and industrials 2.07% have also slipped below the line.</li><li><b>The Q4 low was 6,910.39 on 11/20.</b> The S&amp;P is 2.25% above it with two weeks and three policy events left.</li><li><b>The 10-year is 41bp lower.</b> The long end paid the most and the curve flattened 27bp.</li></ul>",
+   "c4": "<ul class='play'><li><b>Eight sectors are above their 9/30 levels.</b> Staples +10.77% and health +6.56% lead.</li><li><b>Technology is 20.27% lower.</b> Energy 4.36% and industrials 2.07% have also slipped below the line.</li><li><b>The Q4 low was 6,910.39 on 11/20.</b> The S&amp;P is 2.25% above it with three weeks, or 13 sessions, left; the only policy events are the Bank of Japan on 12/17 and the FOMC minutes on 12/30.</li><li><b>The 10-year is 41bp lower.</b> The long end paid the most and the curve flattened 27bp.</li></ul>",
    "kpi": [
     [
      "S&P",
@@ -960,7 +1009,7 @@
       "Technology is 20.27% lower (XLK $156.07); energy 4.36% and industrials 2.07% are also below the line, leaving eight of 11 sectors higher.",
       "Staples +10.77% (XLP $89.28) and health +6.56% (XLV $179.46) lead the quarter.",
       "The 11/20 low of 6,910.39 is the quarter's floor; the S&P now sits 155.78 points, or 2.25%, above it.",
-      "The quarter has two weeks and three policy events left: the Bank of Japan on 12/17, the FOMC minutes on 12/30, and Q4 earnings from mid-January."
+      "The quarter has three weeks and 13 trading sessions left; the only policy events on the calendar are the Bank of Japan on 12/17 and the FOMC minutes on 12/30, with Q4 earnings season starting in mid-January."
      ],
      "d": "The quarter's damage is still technology's, but the cushion is thinner: energy and industrials have slipped below the line, leaving eight sectors up on a 6,910 floor.",
      "news": [
@@ -1011,6 +1060,18 @@
        "fact": "The S&P 500 closed at 6,910.39 on 11/20, its lowest close of the quarter; it is 155.78 points above that level at 7,066.17.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/11 close",
+       "fact": "The Russell 2000 closed at 2,646.16, down 5.39% from its 9/30 level of 2,796.86.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/11 close",
+       "fact": "The S&P/TSX Composite closed at 34,711.97, down 1.49% from 35,235.90 on 9/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history"
       }
      ]
     },
@@ -1098,7 +1159,7 @@
    "h": "Energy Still Leads, and Toronto Beat New York",
    "d": "The S&P 500 is +3.22% for the year, the TSX +9.46% and the Russell 2000 +6.62%; energy +31.56% leads and communications -5.73% is the worst sector.",
    "badges": [],
-   "c1": "<p>2026 is still a positive year for the S&amp;P and barely one for the Nasdaq. The S&amp;P 500 is 3.22% higher at 7,066.17 after peaking at +14.22% on 10/6, keeping less than a quarter of the year's best gain; the Nasdaq is +1.49%, the Russell 2000 +6.62% and the TSX +9.46%, the best of the four. Seven sectors are ahead of the index, led by energy +31.56% (XLE), health +15.93% (XLV) and staples +14.93% (XLP); communications -5.73% (XLC) is the worst, with consumer discretionary -3.47% (XLY) also lower. The 10-year is 70bp higher at 4.88%, the 30-year 42bp higher and the 2-year 127bp higher; 2s10s has flattened from 71bp to 14bp. Gold is 14.38% lower at $3,743.70 and bitcoin 46.66% lower, while Brent is 47.35% higher and WTI 34.45% higher; the dollar index is 7.34% higher.</p>",
+   "c1": "<p>2026 is still a positive year for the S&amp;P and barely one for the Nasdaq. The S&amp;P 500 is 3.22% higher at 7,066.17 after peaking at +14.22% on 10/6, keeping less than a quarter of the year's best gain; the Nasdaq is +1.49%, the Russell 2000 +6.62% and the TSX +9.46%, the best of the four. Seven sectors are ahead of the index, led by energy +31.56% (XLE), health +15.93% (XLV) and staples +14.93% (XLP); communications -5.73% (XLC) is the worst, and consumer discretionary -3.47% (XLY), utilities -2.06% (XLU) and financials -0.84% (XLF) are also below the index. The 10-year is 70bp higher at 4.88%, the 30-year 42bp higher and the 2-year 127bp higher; 2s10s has flattened from 71bp to 14bp. Gold is 14.38% lower at $3,743.70 and bitcoin 46.66% lower, while Brent is 47.35% higher and WTI 34.45% higher; the dollar index is 7.34% higher.</p>",
    "c4": "<ul class='play'><li><b>Energy is still the year's leader.</b> +31.56%, far ahead of the index.</li><li><b>The Nasdaq gave back most of its year.</b> It is 14.5% below its 10/6 record.</li><li><b>The 2-year is 127bp higher.</b> That is the year's tightening bill; the 10-year added 70bp.</li><li><b>Gold and bitcoin failed as hedges.</b> They fell 14.38% and 46.66% against a +3.22% index.</li></ul>",
    "kpi": [
     [
@@ -1289,7 +1350,7 @@
      "steps": [
       "The S&P is 3.22% higher for the year after peaking at +14.22% on 10/6, keeping less than a quarter of the year's best gain.",
       "Seven sectors are ahead of the index, led by energy +31.56% (XLE), health +15.93% (XLV) and staples +14.93% (XLP).",
-      "Communications -5.73% (XLC) is the biggest loser; consumer discretionary -3.47% (XLY) is also lower.",
+      "Communications -5.73% (XLC) is the biggest loser; consumer discretionary -3.47% (XLY), utilities -2.06% (XLU) and financials -0.84% (XLF) are also below the line.",
       "The Nasdaq is 1.49% higher and 14.5% below its 10/6 record; the Russell 2000 is 6.62% higher and the TSX 9.46% higher, the best of the four indexes."
      ],
      "d": "The year's lead is energy's, not AI's: the S&P kept less than a quarter of its best gain, and energy, health and staples are all well ahead of the index.",
@@ -1347,6 +1408,18 @@
        "fact": "The Russell 2000 closed at 2,646.16, up 6.62% this year.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/11 close",
+       "fact": "The utilities ETF (XLU) closed at $41.81, down 2.06% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history"
+      },
+      {
+       "time": "12/11 close",
+       "fact": "The financials ETF (XLF) closed at $54.31, down 0.84% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history"
       }
      ]
     },
@@ -2117,7 +2190,7 @@
  },
  "v": 2,
  "mode": "weekly",
- "updatedAt": "2026-12-14T09:47:21.999Z",
+ "updatedAt": "2026-12-14T11:16:24.115Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-11",
@@ -2717,6 +2790,19 @@
      "ytd": -50.14
     },
     {
+     "id": "cost",
+     "name": "COST",
+     "sym": "COST",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 1048.88,
+     "day": -1.64,
+     "wtd": -5.08,
+     "mtd": -2.86,
+     "qtd": 15.22,
+     "ytd": 21.63
+    },
+    {
      "id": "adbe",
      "name": "ADBE",
      "sym": "ADBE",
@@ -2877,8 +2963,8 @@
    }
   ],
   "premarket": {
-   "asOf": "2026-12-14T09:32:58.396Z",
-   "asOfET": "2026-12-14 04:32",
+   "asOf": "2026-12-14T11:02:03.136Z",
+   "asOfET": "2026-12-14 06:02",
    "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
    "futures": [
     {
@@ -2886,36 +2972,36 @@
      "name": "S&P 500 fut",
      "sym": "ES=F",
      "group": "na",
-     "last": 7115.75,
+     "last": 7149.5,
      "ref": 7068.75,
      "refDate": "2026-12-11",
-     "chg": 47,
-     "pct": 0.66,
-     "time": "12/14, 04:22"
+     "chg": 80.75,
+     "pct": 1.14,
+     "time": "12/14, 05:51"
     },
     {
      "id": "nq",
      "name": "Nasdaq 100 fut",
      "sym": "NQ=F",
      "group": "na",
-     "last": 26462.75,
+     "last": 26321.75,
      "ref": 26322.5,
      "refDate": "2026-12-11",
-     "chg": 140.25,
-     "pct": 0.53,
-     "time": "12/14, 04:22"
+     "chg": -0.75,
+     "pct": 0,
+     "time": "12/14, 05:51"
     },
     {
      "id": "rty",
      "name": "Russell 2000 fut",
      "sym": "RTY=F",
      "group": "na",
-     "last": 2684.2,
+     "last": 2674.6,
      "ref": 2646.3999,
      "refDate": "2026-12-11",
-     "chg": 37.8001,
-     "pct": 1.43,
-     "time": "12/14, 04:22"
+     "chg": 28.2001,
+     "pct": 1.07,
+     "time": "12/14, 05:51"
     },
     {
      "id": "zn",
@@ -2923,84 +3009,84 @@
      "sym": "ZN=F",
      "group": "cross",
      "note": "price; up = yields down",
-     "last": 106.578125,
+     "last": 106.65625,
      "ref": 106.8438,
      "refDate": "2026-12-11",
-     "chg": -0.2657,
-     "pct": -0.25,
-     "time": "12/14, 04:22"
+     "chg": -0.1876,
+     "pct": -0.18,
+     "time": "12/14, 05:51"
     },
     {
      "id": "cl",
      "name": "WTI",
      "sym": "CL=F",
      "group": "cross",
-     "last": 77.98,
+     "last": 78.37,
      "ref": 77.2,
      "refDate": "2026-12-11",
-     "chg": 0.78,
-     "pct": 1.01,
-     "time": "12/14, 04:22"
+     "chg": 1.17,
+     "pct": 1.52,
+     "time": "12/14, 05:51"
     },
     {
      "id": "gc",
      "name": "Gold",
      "sym": "GC=F",
      "group": "cross",
-     "last": 3713.6,
+     "last": 3707.3,
      "ref": 3743.7,
      "refDate": "2026-12-11",
-     "chg": -30.1,
-     "pct": -0.8,
-     "time": "12/14, 04:22"
+     "chg": -36.4,
+     "pct": -0.97,
+     "time": "12/14, 05:51"
     },
     {
      "id": "usdcad",
      "name": "USD/CAD",
      "sym": "CAD=X",
      "group": "cross",
-     "last": 1.4391,
+     "last": 1.4392,
      "ref": 1.4407,
      "refDate": "2026-12-11",
-     "chg": -0.0016,
-     "pct": -0.11,
-     "time": "12/14, 04:32"
+     "chg": -0.0015,
+     "pct": -0.1,
+     "time": "12/14, 06:02"
     },
     {
      "id": "dxy",
      "name": "DXY",
      "sym": "DX-Y.NYB",
      "group": "cross",
-     "last": 105.723,
+     "last": 105.709,
      "ref": 105.51,
      "refDate": "2026-12-11",
-     "chg": 0.213,
-     "pct": 0.2,
-     "time": "12/14, 04:22"
+     "chg": 0.199,
+     "pct": 0.19,
+     "time": "12/14, 05:51"
     },
     {
      "id": "bz",
      "name": "Brent",
      "sym": "BZ=F",
      "group": "other",
-     "last": 83.86,
+     "last": 86.06,
      "ref": 84.77,
      "refDate": "2026-12-11",
-     "chg": -0.91,
-     "pct": -1.07,
-     "time": "12/14, 04:22"
+     "chg": 1.29,
+     "pct": 1.52,
+     "time": "12/14, 05:50"
     },
     {
      "id": "btc",
      "name": "Bitcoin",
      "sym": "BTC-USD",
      "group": "other",
-     "last": 46851.75,
+     "last": 46836.82,
      "ref": 46930.4453,
      "refDate": "2026-12-11",
-     "chg": -78.6953,
-     "pct": -0.17,
-     "time": "12/14, 04:32"
+     "chg": -93.6253,
+     "pct": -0.2,
+     "time": "12/14, 06:01"
     }
    ],
    "overnight": [
@@ -3053,33 +3139,33 @@
      "name": "Euro Stoxx 50",
      "region": "Europe",
      "date": "2026-12-14",
-     "last": 6105.98,
+     "last": 6085.32,
      "prev": 6075.4302,
-     "pct": 0.5,
+     "pct": 0.16,
      "state": "trading",
-     "time": "12/14, 04:17"
+     "time": "12/14, 05:47"
     },
     {
      "id": "dax",
      "name": "DAX",
      "region": "Europe",
      "date": "2026-12-14",
-     "last": 25434.41,
+     "last": 25321.91,
      "prev": 25315.5996,
-     "pct": 0.47,
+     "pct": 0.02,
      "state": "trading",
-     "time": "12/14, 04:17"
+     "time": "12/14, 05:47"
     },
     {
      "id": "ftse",
      "name": "FTSE 100",
      "region": "Europe",
      "date": "2026-12-14",
-     "last": 10811.73,
+     "last": 10788.29,
      "prev": 10790.9004,
-     "pct": 0.19,
+     "pct": -0.02,
      "state": "trading",
-     "time": "12/14, 04:17"
+     "time": "12/14, 05:47"
     }
    ],
    "fed": {
@@ -3090,10 +3176,10 @@
      {
       "month": "2026-12",
       "sym": "ZQZ26.CBT",
-      "price": 95.9375,
-      "implied": 4.063,
+      "price": 95.935,
+      "implied": 4.065,
       "dayBp": 0,
-      "vsEffrBp": -8
+      "vsEffrBp": -7
      },
      {
       "month": "2027-01",
@@ -3114,34 +3200,34 @@
      {
       "month": "2027-03",
       "sym": "ZQH27.CBT",
-      "price": 95.575,
-      "implied": 4.425,
-      "dayBp": 1,
-      "vsEffrBp": 29
+      "price": 95.58,
+      "implied": 4.42,
+      "dayBp": 0,
+      "vsEffrBp": 28
      },
      {
       "month": "2027-04",
       "sym": "ZQJ27.CBT",
-      "price": 95.475,
-      "implied": 4.525,
-      "dayBp": 2,
-      "vsEffrBp": 39
+      "price": 95.485,
+      "implied": 4.515,
+      "dayBp": 1,
+      "vsEffrBp": 38
      },
      {
       "month": "2027-05",
       "sym": "ZQK27.CBT",
-      "price": 95.395,
-      "implied": 4.605,
-      "dayBp": 2,
-      "vsEffrBp": 47
+      "price": 95.405,
+      "implied": 4.595,
+      "dayBp": 1,
+      "vsEffrBp": 46
      },
      {
       "month": "2027-06",
       "sym": "ZQM27.CBT",
-      "price": 95.335,
-      "implied": 4.665,
-      "dayBp": 2,
-      "vsEffrBp": 53
+      "price": 95.35,
+      "implied": 4.65,
+      "dayBp": 1,
+      "vsEffrBp": 51
      }
     ]
    }

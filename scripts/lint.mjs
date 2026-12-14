@@ -83,6 +83,8 @@ for (const tier of WIN) {
     if (tier !== "ytd" || /Q4|quarter|October|month/i.test(s))
       for (const m of s.matchAll(/\b(\d+|[a-z]+(?:-[a-z]+)?) sessions\b/gi)) {
         const n = num(m[1]);
+        // "N sessions left / remaining / to go / until X" 描述的是剩余交易日，不是窗口长度
+        if (/^[\s,;—-]*(left|remaining|to go|until|before)\b/i.test(s.slice(m.index + m[0].length))) continue;
         if (n && n >= 3 && n !== sessions.mtd && n !== sessions.qtd)
           W(at, `"${m[0]}" 与窗口交易日数不符（MTD ${sessions.mtd} / QTD ${sessions.qtd}）——是否抄自前几天未更新？`);
       }
@@ -576,6 +578,8 @@ if (snap.v >= 2) {
   if (!sw) E("today.speak", "缺 20 秒 Outlook 口播（speak）");
   else if (sw > 90) E("today.speak", `${sw} 词，20 秒口播上限约 70 词`);
   else if (sw < 35 || sw > 70) W("today.speak", `${sw} 词，20 秒口播建议 35–70 词`);
+  // 讲稿只留一个盘前时间：引用单个期货的 quote time 会与页眉的 fetch time 打架
+  if (/\{\{pm\.[a-z0-9]+\.time\}\}/.test(T.speak)) W("today.speak", "speak 引用了单个期货的 quote time——与 print/网页的 as-of fetch time 不一致，删掉时间或统一用页眉时间");
   const dowHits = [];
   if (/\bDow\b/.test(plain(T.speak))) dowHits.push("today.speak");
   for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) if (/\bDow\b/.test(txt)) dowHits.push(`${tier}.${k}`);
@@ -594,6 +598,10 @@ if (snap.v >= 2) {
     if (!c.u) W(`today.calendar.${i}`, `${c.event}: 缺来源链接（经济日历/公司 IR 页）`);
     if (/CPI|PPI|payroll|jobs|PCE|GDP|retail sales|ISM|claims|PMI|sentiment|housing|durable/i.test(c.event || "") && (c.cons == null || c.cons === "—"))
       W(`today.calendar.${i}`, `${c.event}: 数据发布应给出市场共识（cons）`);
+    // 时间必须升序（05:00 的 OPEC 不能排在 16:05 之后；print Key Times 照抄此顺序）
+    const mins = (s) => { const m = String(s || "").match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+    const p = T.calendar[i - 1], a = mins(p && p.time), b = mins(c.time);
+    if (a != null && b != null && b < a) W(`today.calendar.${i}`, `${c.time} ${c.event} 排在 ${p.time} 之后——calendar/print Key Times 按时间升序`);
   });
   // ---------- 33. 一页打印版 ----------
   if (!existsSync(`print/${DATE}.html`)) W("print", `缺 print/${DATE}.html——跑 node scripts/print.mjs ${DATE}`);

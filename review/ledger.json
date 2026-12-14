@@ -4212,10 +4212,15 @@
        "rule": "print 只保留一个取数时间；若必须并列，写明 'quote 04:22 / fetch 04:32'，speak 与表用同一个。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false,
-   "note": "v2 weekly rewrite for briefFor 2026-12-14 (writer commit 245dbe2); this entry supersedes the 2026-12-11 v1 PASS for status purposes."
+   "resolved": true,
+   "note": "fixer 2026-12-14 06:00: R1-R11 all applied in drafts/2026-12-11.json (oil two-leg cause; ADBE/COST added to ③ + earnings[]; qtd 13 sessions; qtd RUT/TSX facts; Nvidia 10-Q follow-through; Tesla 8-K; CPI cons y/y only; calendar ascending; thesis without more-energy; ytd four laggards; print single as-of time). lint 0 ERROR / 0 WARN; print 1 page; premarket refreshed 06:02 ET."
   }
  ]
 }

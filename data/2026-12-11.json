@@ -150,10 +150,11 @@
     "tnxYahoo": {
       "today": 4.88,
       "prev": 4.93,
+      "wtdBase": 5.01,
       "mtdBase": 4.93,
       "qtdBase": 5.29,
       "ytdBase": 4.18,
-      "wtdBase": 5.016
+      "src": "Treasury par"
     }
   },
   "computed": {
@@ -5245,7 +5246,7 @@
     }
   },
   "ext": {
-    "asOf": "2026-12-14T09:32:23.356Z",
+    "asOf": "2026-12-14T11:04:49.619Z",
     "bases": {
       "wtd": "2026-12-04",
       "mtd": "2026-11-30",
@@ -6126,6 +6127,25 @@
         "mtd": -12.01,
         "qtd": -29.22,
         "ytd": -50.14
+      },
+      "cost": {
+        "sym": "COST",
+        "name": "COST",
+        "group": "extra",
+        "ccy": "USD",
+        "asOf": "2026-12-11",
+        "close": 1048.88,
+        "prev": 1066.3199,
+        "prevDate": "2026-12-10",
+        "wtdBase": 1105.04,
+        "mtdBase": 1079.73,
+        "qtdBase": 910.34,
+        "ytdBase": 862.34,
+        "day": -1.64,
+        "wtd": -5.08,
+        "mtd": -2.86,
+        "qtd": 15.22,
+        "ytd": 21.63
       },
       "adbe": {
         "sym": "ADBE",
