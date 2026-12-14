@@ -442,7 +442,7 @@ async function init() {
     }
   }
   SNAP = snap;
-  document.title = `Bay Street Updates · ${snap.date}`;
+  document.title = `Bay Street Updates · ${snap.briefFor || snap.date}`;
   document.getElementById("topdate").innerHTML = snap.v
     ? `${formatDate(snap.briefFor, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}<span>Morning Brief · ${snap.mode === "weekly" ? "week to" : "close of"} ${formatDate(snap.date, { month: "short", day: "numeric" })}</span>`
     : `${formatDate(snap.date, { weekday: "long", year: "numeric", month: "long", day: "numeric" })}<span>U.S. Close</span>`;
