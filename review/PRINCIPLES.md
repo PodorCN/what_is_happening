@@ -23,6 +23,7 @@
 12. **阈值、区间、计数断言**（"held below 5%"、"three times"、"five-day run"）要用全时段极值或收盘序列逐日核对；本档任何一个数落在区间外，区间断言就不能留。
 13. **前一天已经说过的状态不能写成今天的新事件**（例：熊市已经确认，第二天又写"entered a bear market"）。写 first / entered 前先 grep 上一份快照。
 14. **窗口档每天重写**：时间词按今天的窗口重新数；"tonight / this morning"只属于 today 档；连续 ≥3 天没改过的论断，用今天的数据重新验证。`[lint]`
+14b. **价格主因按原文的 pressure 列表逐项归类**。通讯社首句列了 inventories / slowing demand / Fed·dollar 就不能写 "not a demand call"；供应收紧（IEA 下调供应展望、OPEC 减产）不是价格下跌的原因，只能写成 "even as …" 的对照。
 
 ## C. 结构
 
