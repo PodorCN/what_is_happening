@@ -95,7 +95,7 @@ li{margin-bottom:2px}
 <div class="meta"><span class="tone">${esc(T.tone || "")}</span>${wk ? "Week to" : "Close of"} ${esc(fmtDate(DATE, { weekday: "short", month: "short", day: "numeric" }))} · ${esc(status)}</div>
 
 <div class="sec">
-<div class="sh"><div class="t"><span class="no">1</span>${wk ? "Last week" : "Yesterday"}</div><div class="cue">~${secs(T.c1)} sec · ${words(T.c1)} words</div></div>
+<div class="sh"><div class="t"><span class="no">1</span>${wk ? "Last week" : "Yesterday"}</div><div class="cue">~${secs(T.c1)} sec · ${words(T.c1)} words · target 40</div></div>
 <p class="hl">${esc(T.h)}</p>
 <div class="script">${boldNums(T.c1)}</div>
 <div class="strip">${idxCells.join("")}</div>
@@ -104,7 +104,7 @@ li{margin-bottom:2px}
 </div>
 
 <div class="sec">
-<div class="sh"><div class="t"><span class="no">2</span>Today</div><div class="cue">~${secs(T.speak)} sec · ${words(T.speak)} words</div></div>
+<div class="sh"><div class="t"><span class="no">2</span>Today</div><div class="cue">~${secs(T.speak)} sec · ${words(T.speak)} words · target 20</div></div>
 <div class="script">${T.speak ? `<p>${boldNums(T.speak).replace(/<\/?p>/g, "")}</p>` : ""}</div>
 ${futCells.length ? `<div class="strip">${futCells.join("")}<div class="cell"><div class="n">As of</div><div class="v">${esc(pm.asOfET ? fmtDate(pm.asOfET.slice(0, 10), { weekday: "short", month: "short", day: "numeric" }) + " · " + pm.asOfET.slice(11) : "")} ET</div><div class="s">vs prior close</div></div></div>` : ""}
 ${cal ? `<div class="lbl">Key times (ET)</div><ul>${cal}</ul>` : ""}
