@@ -4221,6 +4221,92 @@
    ],
    "resolved": true,
    "note": "fixer 2026-12-14 06:00: R1-R11 all applied in drafts/2026-12-11.json (oil two-leg cause; ADBE/COST added to ③ + earnings[]; qtd 13 sessions; qtd RUT/TSX facts; Nvidia 10-Q follow-through; Tesla 8-K; CPI cons y/y only; calendar ascending; thesis without more-energy; ytd four laggards; print single as-of time). lint 0 ERROR / 0 WARN; print 1 page; premarket refreshed 06:02 ET."
+  },
+  {
+   "date": "2026-12-14",
+   "reviewedAt": "2026-12-15T05:48:47-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "渲染",
+       "symptom": "交付未完成：writer 在 05:25 前未 commit/push（自述工具调用额度耗尽）。reviewer 到达时 origin/main 停在 0b5475b（12/11）；snapshots/2026-12-14.json、data/2026-12-14.json、data/2026-12-14.premarket.json、drafts/2026-12-14.json、print/2026-12-14.* 均 untracked，index.html、snapshots/index.json 只在工作区，线上仍展示 12/11 快照；且 print/2026-12-14.html|pdf 与 index.html 是 04:54 的旧 fill（print 的 c1 仍 154 词、无 BMS 句），snapshot 是 04:55。reviewer 只提交 review/ 与 print/，12/14 的 snapshot/data/index.html 仍需 fixer 入库。",
+       "evidence": "git rev-parse --short origin/main=0b5475b；git status --short：M index.html、M snapshots/index.json、?? data/2026-12-14.json、?? data/2026-12-14.premarket.json、?? drafts/2026-12-14.json、?? print/2026-12-14.html、?? print/2026-12-14.pdf、?? snapshots/2026-12-14.json；stat：print/index 04:54，snapshot 04:55。",
+       "rule": "fixer 06:00 完整收尾并入库：fill → print（1 页）→ lint 0 → build-shell → verify → git add drafts/2026-12-14.json data/2026-12-14.json data/2026-12-14.premarket.json snapshots/2026-12-14.json snapshots/index.json index.html print/ → commit → push origin main → git log --oneline -1 与 git rev-parse --short origin/main 双确认；不能只提交 premarket 文件。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today c4 最后一条写 'Macklem at 14:35 ET, then the G20 dinner … the Trump-Xi dinner in Miami is the day's headline risk'：G20/Miami/Xi 在 today 档 46 条 news.fact 与 5 行 calendar 里 0 次出现（只在 c4）；且时间错位——G20 峰会 12/14-15 在 Miami，12/14 晚是 G20 leaders' dinner（Mar-a-Lago），12/15 晚（今天）是 Trump 在 Doral 的 Trump-Xi 双边晚宴，没有 'G20 dinner'。",
+       "evidence": "grep P.today：G20/Miami/Xi 各 1 次、全在 c4，today news 0 条，calendar 5 行无 G20。Reuters 12/12 https://usnews.com/news/world/articles/2026-12-12/trump-to-host-xi-for-dinner-at-end-of-g20-summit ：summit in Miami on Monday and Tuesday；dinner with Xi on Tuesday night at Trump National Doral。AP 12/12：leaders dinner Monday night at Mar-a-Lago。",
+       "rule": "在 calendar[] 补一行（time 傍晚 ET；event 'G20 Leaders Summit, Miami — final day; Trump-Xi bilateral dinner, evening (Doral)'；src Reuters/AP；u 挂上述链接）并在 today 链挂一条对应 fact；c4 改写为 'the G20 closing day, then the Trump-Xi dinner'。c4/calendar 的每个日期或事件必须有同档 news.fact 或 calendar 行背书。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "日历",
+       "symptom": "calendar[] 漏两项 12/15 的事件：① Fed 官方 12 月日历列 2:15 p.m. ET 'Speech - Governor Lisa D. Cook — Continuous Improvement in Financial Stability Analysis (NYABE, New York)'，日历只列了 10:00 的 Bowman 听证；② TreasuryDirect：12/15 有 $90bn 6-week bill 拍卖（912797VU8，announced 12/10，settle 12/17），周一 12/14 的 calendar 有 13/26-week bill 而今天没有拍卖行。",
+       "evidence": "federalreserve.gov/newsevents/2026-december.htm（12/15 2:15 p.m. Cook speech；10:00 Bowman testimony）；treasurydirect.gov/auctions/auction-announcements（6-Week 90 Billion, Auction Date 12/15/2026）；snapshot P.today.calendar 5 行无此二项。",
+       "rule": "定稿前把 Fed 官方月历当天的 speeches/testimony 与 TreasuryDirect 当天 auction 逐项对齐 calendar（按时间升序），缺项补上 time/event/cons '—'/prior/src/u。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today ④ s3 'The same report kept the 2027 surplus in view' 把 2027 供给过剩归到 OPEC 月报（'same report' = 前一句的 OPEC monthly report）；实际过剩预测是 IEA 12/11 的（IEA 把 2027 surplus 从 3.8 下调到 2.5 mb/d），OPEC 12/14 MOMR 是需求端 outlier（2027 demand growth +2.6 mb/d 不变；Newsquawk：EIA 和 IEA 才预测 sizeable surpluses next year）。同链 n1（Reuters）只写 'oil near four-month lows on predictions of a crude surplus in 2027'，没说是 OPEC 报告。",
+       "evidence": "P.today.chains[3].steps[3]；n1/n3 fact；Newsquawk 2026-12-14 'OPEC MOMR (Dec) … EIA and IEA also project sizeable surpluses next year'；Reuters 12/14 原文末段 'The International Energy Agency said on Friday that the world oil market is likely to see a smaller surplus in 2027'。",
+       "rule": "把 2027 surplus 的主语还给 IEA（'Oil stayed near four-month lows on the IEA's 2.5 mb/d 2027 surplus forecast'）并挂 IEA 来源；OPEC 月报只写 Saudi 产量 9.30 vs 10.56 mb/d 与 2027 需求 +2.6 mb/d。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "qtd c1 首句 'Q4 is a technology drawdown with a thinner bid underneath.' 已连续 3 份快照（12/10、12/11、12/14）原句未改；今天同档数据反证：7/11 板块季度为正、RSP +1.06% vs SPY −8.55%（同档 s4 自己写 'the drawdown is in the megacaps, not in the average stock'）。按 §2.5 五问第 4 条（连续 ≥3 天未改的论断用今日窗口重验）该分句不再成立。",
+       "evidence": "P.qtd.c1；同句见 snapshots/2026-12-10.json、2026-12-11.json 的 P.qtd.c1；P.qtd.chains[0].steps[4]；data ext.equity RSP qtd +1.06、SPY -8.55；HEAT qtd S&P Sectors 7 green。",
+       "rule": "删掉 'with a thinner bid underneath'（或改成 'while the average stock is still up'），并对窗口档 c1/c4 里连续 ≥3 份快照未改的措辞做一遍 §2.5 #4 重验（lint 第 8 条只查 chains.steps/d，不查 c1/c4）。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① s4 的 'Nvidia-backed Nscale paused its $45 billion West Virginia data centre' 与 THESIS ai-financing 的 'a $45 billion Anthropic site'：'$45 billion' 与 'Anthropic' 在 today 档 46 条 news.fact 里 0 次（today ① n4 只写 paused construction due to a funding crunch）；金额来自 12/10 报道（12/10 快照 today ①：Bloomberg / CNBC 均写 'a $45 billion contract with Anthropic'）。",
+       "evidence": "P.today.chains[0].steps[4]；P.today.chains[0].news n4；THESIS[0].evidence；snapshots/2026-12-10.json today ① news（CNBC 12/9 live: 'Nscale's West Virginia campus … $45 billion contract with Anthropic'；Bloomberg 12/9）。",
+       "rule": "在 today ① news 补一条 12/10 的 fact（CNBC https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html 或 Bloomberg 原文）写明 '$45 billion contract with Anthropic'，或把 s4/THESIS 的金额与 Anthropic 删掉；步骤里的数字必须能在本档 news.fact 里找到。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "渲染",
+       "symptom": "today ③ s4 'they had closed at $98.60, up +1.46% on the day' 与 ④ s0 'Brent settled +0.01% at $84.78'：token 自带 '+' 号，句子又保留 up / settled 的方向词，印出 'up +1.46%'。",
+       "evidence": "P.today.chains[2].steps[4]；P.today.chains[3].steps[0]；drafts 用 {{orcl.day}}（fill 输出 +1.46%）、{{brent.day}}（+0.01%）。",
+       "rule": "带符号 token 不要跟在 up/rose 后面：改 'closed at $98.60, +1.46% on the day'（或 {{orcl.day|abs}} 配 rose）；'settled +0.01%' 改 'settled at $84.78, +0.01%'；grep 'up \\+|rose \\+|settled \\+' 应为 0。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① n17 挂 MarketBeat（'Meta stock falls 4.1% on analyst downgrade' 聚合页）、③ n3 挂 Meyka 博客；两份在其余 53 份快照里 0 次使用，属聚合/博客源（PRINCIPLES #22）。同一事实有一线源：Wells Fargo 下调 Meta PT 至 $900（from $995，维持 Overweight）见 Benzinga/TheFly；Oracle RPO 环比 $664 billion 在 CNBC 12/14 正文已有（'down about 4% from $664 billion in the previous quarter'）。",
+       "evidence": "P.today.chains[0].news n17 u=https://www.marketbeat.com/instant-alerts/price-meta-platforms-nasdaq-meta-stock-falls-41-on-analyst-downgrade-2026-12-14/；P.today.chains[2].news n3 u=https://meyka.com/blog/oracle-earnings-q2-fiscal-2027；Benzinga 12/14 'Meta Stock Slides After Weekend Outages, Wells Fargo Target Cut'；CNBC 12/14 Oracle article。",
+       "rule": "n17 换 Benzinga/TheFly 原文（或 Reuters/CNBC），n3 合并进 CNBC n2 的 fact（补 'RPO down from $664bn last quarter'）后删除 Meyka；聚合站与博客只做线索，不做唯一 URL。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "qtd ① s5 与 qtd c4 列 'the ECB and Bank of England on 12/17, the Bank of Japan on 12/18 and the FOMC minutes on 12/30'，本档 qtd 23 条 news 无一条背书 ECB/BoE/BoJ 日期（qtd ② n1 只有 minutes 12/30）；today ⑤ s3 的 'its next decision is January 27'（BoC）也没有 today-tier 来源。日期本身对（BoJ 12/17-18 决定 12/18；ECB 12/16-17；BoE 12/17；BoC 2027-01-27；Fed minutes 12/30），但按 12-09 的规则别的档有源不等于本档有源。",
+       "evidence": "P.qtd.chains[0].steps[5]、P.qtd.c4；grep qtd news 无 ECB/BoE/BoJ；P.today.chains[4].steps[3]；BoJ 官网 MPM 表 12/17-18；ECB 12/16-17；BoE MPC 12/17；BoC 2027 日程 1/27；Fed 日历 12/30 2:00 p.m. FOMC minutes。",
+       "rule": "在 qtd ①/② 的 news 挂一条官方日程 fact（Fed 2026-december 日历页 + ECB/BoE/BoJ 日程），today ⑤ 的 BoC 下一次决议日期挂 bankofcanada.ca 2027 日程或删掉日期。"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
