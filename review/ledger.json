@@ -4304,9 +4304,16 @@
        "rule": "在 qtd ①/② 的 news 挂一条官方日程 fact（Fed 2026-december 日历页 + ECB/BoE/BoJ 日程），today ⑤ 的 BoC 下一次决议日期挂 bankofcanada.ca 2027 日程或删掉日期。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false
+   "resolved": true,
+   "fixedAt": "2026-12-15T11:08:13.275Z",
+   "fixNote": "F1-F9 已修：F3 部分驳回——Fed 12 月日历 2:15 p.m. Cook speech 在 12/11（day 列 11，演讲已发生），不在 12/15；按规则补齐 12/15 官方日历实际缺项：7:00 a.m. Bowman 预录发言 + TreasuryDirect $90bn 6-week bill（11:30，912797VU8）。另按类修：F7 同模式共 3 处（含 THESIS toronto-ai-weight 的 rose {{shop.day}}）；F8 的 RPO $664bn 并入 CNBC n0 fact；F9 官方日程挂 qtd ①（Fed/ECB/BoE/BoJ 四条）与 today ⑤（BoC 2027 schedule）。premarket 06:01 ET 已刷新（ES +1.26% / NQ +1.39% / RTY +1.01%，speak「Futures point higher」仍成立）。"
   }
  ]
 }
