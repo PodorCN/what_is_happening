@@ -1,8 +1,8 @@
 # Agent — 每日 Morning Brief（Bay Street Updates）生成流程
 
 > **目标**：每个交易日早上 **6:30（多伦多/纽约时间）前全部就绪**（网页 + 一页打印讲稿，已复审、期货已刷新）的晨报：
-> ① **What Happened** —— 上一交易日（周一 = 上一整周）的股市 1 分钟口播总结；
-> ② **Today's Outlook** —— 股指期货与隔夜海外、今天的数据/财报日历、今天要盯的 3–5 件事；
+> ① **What Happened** —— 上一交易日（周一 = 上一整周）的股市 **40 秒**口播总结；
+> ② **Today's Outlook** —— **20 秒**口播 + 股指期货与隔夜海外、今天的数据/财报日历、今天要盯的 3–5 件事；
 > 其余（MTD/QTD/YTD 窗口、链、热力图、利率/信用/Fed 定价、因子/广度、thesis log）是支撑材料。
 > 架构：**`shell.html` → `index.html` 是壳（不存数据）+ `snapshots/*.json` 是数据**。加新的一天 = 加一个 json，不改网页。
 > **数字原则（2026-12 改版）**：正文里的数字一律写 `{{token}}`，由 `scripts/fill.mjs` 从 `data/` 填入；kpi/tbl/HEAT/序列写 `"auto"`。
@@ -33,6 +33,7 @@ scripts/review-status.mjs   # ledger → review/status.json（页面的 Draft/Un
 scripts/print.mjs           # 一页黑白讲稿：print/<DATE>.html + .pdf（Letter，按讲的顺序，自动缩放到一页）
 print/YYYY-MM-DD.html|.pdf  # 晨会打印用；网页 "Print one-pager" 按钮打开它
 scripts/fx.mjs              # 单独重注 FX 块（v2 里 fill 已自动做）
+WRITING.md                  # 怎么写口播（c1 / speak / c4 / calendar）：预算、结构、include/exclude、怎么把信息串起来、好坏范例。writer/fixer/reviewer 每次必读
 review/PRINCIPLES.md        # ≤30 条长期规则（写手与 reviewer 必读，先读这个）
 review/LESSONS.md           # 逐条历史错误档案（查证用，不必每天通读）
 review/ledger.json          # 每天的 review 记录
@@ -46,8 +47,17 @@ review/known-gaps.json      # 已知缺快照/缺 review 的日期（lint 规则
 > 所以：讲人话、给结论；用公司名而不只是 ticker；术语第一次出现给一句解释；每段至少一句"这对其他资产意味着什么"。
 > **不看 Dow**：正文、自动表格、热力图、期货表都不放 Dow（lint 规则 28b 会提醒）；指数用 S&P 500、Nasdaq、Russell 2000、TSX。
 
+> **怎么写以 [`WRITING.md`](WRITING.md) 为准**（结构、取舍、衔接、范例、自检清单）。本节只列"必须有什么"；两者冲突时以 WRITING.md 为准。
+
+| 段落 | 时长 | 词数 | 数字 | lint |
+|---|---|---|---|---|
+| What Happened `c1` | **40 秒** | 日报 90–110，周报 90–115（>140 ERROR） | ≤8 个 | 28 / 28c |
+| Outlook `speak` | **20 秒** | 40–55（>70 ERROR） | ≤4 个 | 28b / 28c |
+| `c4` What to watch | 不念，被问到才用 | ≤3 条（>4 WARN） | — | 28c |
+| `calendar` | 不念，看表 | ≤5 行，只放 tier 1/2 | — | 28c / 30 |
+
 ### What Happened（`P.today.c1` + `tone`）
-- 按 **1 分钟口播**写：日报 110–200 词，周报（周一）130–240 词（lint 规则 28）。一段，不用列表。
+- 按 **40 秒口播**写（≈150 词/分钟 → 约 100 词）：日报 90–110 词，周报（周一）90–115 词（lint 规则 28）。一段，不用列表；5–7 句，每句 ≤22 词。
 - **第一句定调**：`Risk-on` / `Risk-off` / `Mixed` + 一句为什么（同时把 `tone` 字段设成 risk-on / risk-off / mixed）。
 - 必须覆盖（lint 规则 29 会提醒漏项）：
   1. **主驱动**：涨/跌的原因，一条主线（能同时解释股、债、油、美元的那条）；
@@ -56,16 +66,17 @@ review/known-gaps.json      # 已知缺快照/缺 review 的日期（lint 规则
   4. **相对表现**：等权 vs 市值加权差 ≥0.5pp 时必须写（`{{rel.rsp.spy.day}}`）；小盘 vs 大盘、成长 vs 价值有意思时写；
   5. 一句跨资产（给其他资产类别的同事）：10Y（Treasury par）、信用利差、油、美元 / USD/CAD 里与主线有关的那个，说清方向和含义。
 - 周报模式（briefFor 是周一或周首交易日，`calendar.mjs` 给出 mode=weekly）：讲整周，数字用 `.wtd`，按"周初→周中关键日→周五"顺序；KPI 自动切成 1W。
-- 不写：没有结论的流水账、只有方向没有原因的句子、页面表格里已经有的长串数字（表格自动生成，正文只挑 3–6 个关键数）。
+- 40 秒放不下全部 → 按 WRITING.md §3 的删减顺序砍；砍掉的数字留在页面表格里（自动生成），不进口播。
+- 不写：没有结论的流水账、只有方向没有原因的句子、ticker（说公司名）、`up +1.2%` 这种双重符号、页面表格里已经有的长串数字（正文最多 8 个数）。
 
 ### Today's Outlook（`P.today.speak` + `calendar` + `c4`）
-- **先是 20 秒口播 `speak`**（35–70 词，lint 规则 28b）：期货怎么开、今天最重要的一件事（带时间）、一个要盯的点位。会上先念这一段，再看表。
+- **先是 20 秒口播 `speak`**（40–55 词，≤4 个数，3 句，lint 规则 28b）：① 期货怎么开（一句，最多 2 个数）② 今天最重要的一件事（带 ET 时间，以及什么结果算 surprise）③ 一个要盯的点位或接住 What Happened 的那条线。会上先念这一段，再看表。
 - **只关注北美期货**：主表是 S&P 500 / Nasdaq 100 / Russell 2000 期货，下面是 10Y 国债期货、WTI、黄金、USD/CAD、DXY（TSX 开盘方向靠这几项判断，Yahoo 没有 TSX 60 期货）。
   亚洲、欧洲、Brent、比特币默认**折叠**；任何一项 |涨跌| ≥2% 页面会自动展开，或者 writer 把 `overseas` 设成 true（例如日本央行意外、欧洲银行危机）。海外只有在这种情况下才进 speak。
 - **期货/隔夜/Fed 定价表全自动**（premarket.mjs），writer 不手填；正文引用用 `{{pm.es}}`、`{{pm.nq}}`、`{{pm.rty}}`、`{{pm.cl}}`、`{{pm.usdcad}}`。
-- `calendar[]`：今天（ET）所有会动市场的事件——美国数据（时间、共识、前值）、加拿大数据、Fed/BoC 讲话与会议、国债拍卖、重要财报（盘前/盘后）。每条 `{time, event, cons, prior, why, src, u}`，`why` 写"什么结果会改变今天的交易"。
+- `calendar[]`：今天（ET）会动市场的事件，**最多 5 行**，只放 WRITING.md §6 的 tier 1/2（tier 3：预录讲话、短期国债拍卖、TIC 等不放）——美国数据（时间、共识、前值）、加拿大数据、Fed/BoC 讲话与会议、国债拍卖、重要财报（盘前/盘后）。每条 `{time, event, cons, prior, why, src, u}`，`why` 写"什么结果会改变今天的交易"。
   来源优先级：官方发布日程（BLS/BEA/Census/Statistics Canada/Fed/BoC）定时间；共识用 Reuters/Bloomberg/MarketWatch/Econoday 的日历；财报日用公司 IR 页或 Nasdaq 财报日历。没有共识写 "—"，不编。
-- `c4`：3–5 条 "What to watch"，每条写成**条件 → 含义**，并给**关键点位**（如 "S&P Q4 low 6,910"、"Brent $80"）；最后一条可以是今天的风险点。不要复述昨天。
+- `c4`：**最多 3 条** "What to watch"，每条写成**条件 → 含义**，并给**关键点位**（如 "S&P Q4 low 6,910"、"Brent $80"）；最后一条可以是今天的风险点。不要复述昨天。
 - 没有重要数据的日子，calendar 可以只写财报或空数组，c4 写清"今天由什么驱动"。
 
 ### 支撑材料
@@ -105,7 +116,7 @@ review/known-gaps.json      # 已知缺快照/缺 review 的日期（lint 规则
 ## 2. 思路：我是怎么整理的
 
 ### 2.1 四问即四节
-v2 today 档：`What Happened`（1 分钟定调）→ `Today's Outlook`（期货/日历/要盯什么）→ 利率信用与 Fed 定价 → 结构（因子/广度/板块）→ thesis → 热力图 → 链（因果证据）。窗口档沿用：`1·发生了什么` → `2·热力图` → `3·多链+Facts` → `4·怎么办`。
+v2 today 档：`What Happened`（40 秒定调）→ `Today's Outlook`（期货/日历/要盯什么）→ 利率信用与 Fed 定价 → 结构（因子/广度/板块）→ thesis → 热力图 → 链（因果证据）。窗口档沿用：`1·发生了什么` → `2·热力图` → `3·多链+Facts` → `4·怎么办`。
 顺序是刻意的：先给结论，再给证据，最后给动作。
 
 ### 2.2 Chain 设计原则
@@ -172,8 +183,8 @@ v2 由 fill.mjs 自动生成（`"HEAT": "auto"`）：US & Canada 指数（含 TS
   "VAL": { "asOf": "…", "rows": [["…","…","…"]], "src": "…", "u": "https://…" },
   "P": {
     "today": { "h": "…", "d": "…", "tone": "risk-off", "badges": ["S&P {{spx.close}} {{spx.day}}"],
-      "c1": "<p>1 分钟口播…</p>",
-      "speak": "20 秒 Outlook 口播…{{pm.es}}…",
+      "c1": "<p>40 秒口播，90–110 词，见 WRITING.md…</p>",
+      "speak": "20 秒 Outlook 口播，40–55 词…{{pm.es}}…",
       "overseas": false,
       "earnings": [{ "tkr": "AVGO", "name": "Broadcom", "key": "avgo", "when": "12/10 after close", "note": "…", "src": "Reuters", "u": "https://…" }],
       "calendar": [{ "time": "8:30", "event": "US CPI (Nov)", "cons": "+0.3% m/m", "prior": "+0.2%", "why": "…", "src": "…", "u": "https://…" }],
@@ -243,17 +254,18 @@ Hermes 里每个任务的 prompt 只写一句"按 agent.md §5 的 <writer|revie
 
 ### writer（04:30）
 1. `node scripts/lib/calendar.mjs` → today / closeDate / briefFor / mode。briefFor ≠ today（休市）→ 回复"今天休市"结束；`snapshots/<closeDate>.json` 已是 v2 → 回复"已发过"结束；是 v1 → 按 §4 升级。下文 DATE = closeDate。
-2. 读 `review/PRINCIPLES.md`。按 §1 收集上一交易日（weekly = 整周）的新闻：主驱动、显著个股、财报股；以及今天 ET 的数据/财报/Fed·BoC 讲话（时间、共识、前值、出处）。
+2. 读 `WRITING.md` 和 `review/PRINCIPLES.md`。按 §1 收集上一交易日（weekly = 整周）的新闻：主驱动、显著个股、财报股；以及今天 ET 的数据/财报/Fed·BoC 讲话（时间、共识、前值、出处）。
 3. 拉数：`data/DATE.json` 已存在 → `fetch.mjs DATE --ext-only --extra=<财报股>`，否则 `fetch.mjs DATE --extra=<财报股>`；再跑 `build.mjs DATE`、`premarket.mjs DATE`。
-4. 按 §0.1 写 `drafts/DATE.json`（复制上一份草稿或 TEMPLATE）：tone、c1（1 分钟）、speak（20 秒）、calendar、c4、earnings（含 name）、THESIS、窗口档按 §2.5 重写。数字全用 `{{token}}`，表格写 `"auto"`；不编 URL 不编数字。
+4. **第一阶段：先写会上要念的东西**（复制上一份草稿或 TEMPLATE 成 `drafts/DATE.json`）：tone、c1（40 秒）、speak（20 秒）、calendar（≤5 行）、c4（≤3 条）、earnings（含 name）、today 档主链。照 WRITING.md 的结构写，写完按 WRITING.md §9 自检。数字全用 `{{token}}`，表格写 `"auto"`；不编 URL 不编数字。
 5. `snapshots/index.json` 追加 DATE → `fill` → `print`（必须 1 页）→ `lint`（0 ERROR；WARN 修掉或写 lint-ack）→ `build-shell` → `verify`。
-6. 按 §4 的 git 命令提交 `brief(DATE→briefFor): 主线一句话` 并 push，最晚 05:25。
+6. 按 §4 的 git 命令提交 `brief(DATE→briefFor): 主线一句话` 并 push，**目标 05:05**——讲稿先上线，后面出问题也有东西可打印。
+6b. **第二阶段（时间允许）**：THESIS、窗口档按 §2.5 重写、额外的链。改完重跑第 5 步，提交 `brief(DATE): support sections` 并 push，**最晚 05:25**。到 05:20 还没做完就停，未做的写进给 reviewer 的输出。
 7. 输出给 reviewer：DATE、briefFor、mode、commit、WARN/ack、最没把握的 1–3 处。
 
 ### reviewer（05:30）
 writer 跳过 → 回复"无需复审"结束。只读不写业务文件（drafts/、snapshots/、data/）。
 1. `lint.mjs DATE`：ERROR 记 major；WARN 没有成立的 lint-ack → 记 finding。
-2. 按 §7 必查项复审，时间优先给：定调 vs 数据方向 → 主驱动能否解释股债油汇 → 是否漏掉重大事件或超大盘大幅异动 → Outlook 日历时间/共识/出处、speak 能否照念 → 无 data 来源的数字是否有出处 → 窗口档 §2.5 → `print/DATE.pdf` 是否 1 页可读。
+2. 按 §7 必查项和 `WRITING.md` §9 自检清单复审，时间优先给：定调 vs 数据方向 → 主驱动能否解释股债油汇 → 是否漏掉重大事件或超大盘大幅异动 → c1/speak 能否在 40/20 秒内照念（结构、衔接、数字个数、有没有 ticker）→ Outlook 日历时间/共识/出处 → 无 data 来源的数字是否有出处 → 窗口档 §2.5 → `print/DATE.pdf` 是否 1 页可读。
 3. 按 §7 重要性门槛定 severity；只有 minor → PASS。
 4. 在 `review/ledger.json` 追加记录（resolved:false），跑 `node scripts/review-status.mjs`，提交 `review(DATE): PASS|REVISE (N findings, M major)`（只 add review/ 与 print/），push。
 5. 输出给 fixer：verdict 与每条 finding 的位置和应改值。
@@ -264,7 +276,7 @@ writer 跳过（休市/已发过）→ 回复"无需处理"结束。**06:25 前�
    speak / c4 里描述期货方向的措辞（"flat" "higher" "lower"）如果与新数字不符，就改 `drafts/DATE.json` 里的措辞（数字本身是 token，会自动更新）。
    reviewer 判 PASS 时：跳过下面的 1、2、4、5，只做 3，然后 `git add drafts/DATE.json data/DATE.premarket.json snapshots/ index.html print/`，commit `premarket(DATE): refresh HH:MM ET` 并 push（不动 ledger）。
 1. 读 ledger 里 DATE 未 resolved 的 findings，按类修（grep 全草稿同一模式一次修完）。
-2. 只改 `drafts/DATE.json` 或 `data/DATE.json`，不直接改 snapshots/；替换句必须仍带可核对的对象/数字/日期。
+2. 只改 `drafts/DATE.json` 或 `data/DATE.json`，不直接改 snapshots/；替换句必须仍带可核对的对象/数字/日期。改 c1/speak 时按 WRITING.md 的预算写，改完不能超时。
 3. `fill` → `print` → `lint` → `build-shell` → `verify`（0 ERROR、1 页）。
 4. 每条 rule 追加进 `review/LESSONS.md`；同类第二次出现评估写进 lint；判断类规则并进 PRINCIPLES（≤30 条）。
 5. ledger 追加一轮 PASS、resolved:true，跑 `review-status.mjs`，`git add drafts/ data/ snapshots/ index.html print/ review/ scripts/`，提交 `fix(DATE): F1-Fn 一句话` 并 push，`git log --oneline -1` 确认。

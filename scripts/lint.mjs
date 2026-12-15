@@ -557,11 +557,11 @@ if (snap.v >= 2) {
   const wantMode = briefMode(DATE, snap.briefFor || nextTradingDay(DATE));
   if (snap.mode !== wantMode) E("mode", `briefFor ${snap.briefFor} 对应 ${wantMode}（周一/周首交易日 = weekly），快照写的是 ${snap.mode}`);
   if (snap.briefFor !== nextTradingDay(DATE)) W("briefFor", `${snap.briefFor} ≠ ${DATE} 的下一交易日 ${nextTradingDay(DATE)}`);
-  // ---------- 28. What Happened = 1 分钟口播（≈150 词/分钟）----------
+  // ---------- 28. Yesterday = 40 秒口播（≈150 词/分钟 → ~100 词；WRITING.md §1）----------
   const words = plain(T.c1).split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length;
-  const [lo, hi] = snap.mode === "weekly" ? [130, 240] : [110, 200];
-  if (words > 280) E("today.c1", `${words} 词，超过 1 分钟口播上限（${hi}）太多——砍到 ${lo}-${hi} 词`);
-  else if (words < lo || words > hi) W("today.c1", `${words} 词，1 分钟口播建议 ${lo}-${hi} 词`);
+  const [lo, hi] = snap.mode === "weekly" ? [90, 115] : [90, 110];
+  if (words > 140) E("today.c1", `${words} 词 ≈ ${Math.round(words / 2.5)} 秒，远超 40 秒——按 WRITING.md §3 的删减顺序砍到 ${lo}-${hi} 词`);
+  else if (words < lo || words > hi) W("today.c1", `${words} 词 ≈ ${Math.round(words / 2.5)} 秒，40 秒口播建议 ${lo}-${hi} 词（平淡日可更短，写 lint-ack）`);
   // ---------- 29. What Happened 必须覆盖：基调、TSX、显著的等权/市值分化、超大盘大幅异动 ----------
   const c1 = plain(T.c1), key = snap.mode === "weekly" ? "wtd" : "day";
   if (!/risk[- ]?(on|off)|risk appetite|defensive|mixed/i.test(c1)) W("today.c1", "没有点明 risk-on / risk-off 基调");
@@ -573,11 +573,30 @@ if (snap.v >= 2) {
   const big = snap.mode === "weekly" ? 5 : 3;
   for (const m of M.mega || []) if (m[key] != null && Math.abs(m[key]) >= big && !new RegExp(`\\b(${m.name}|${m.sym})\\b`, "i").test(c1))
     W("today.c1", `${m.name} ${m[key] > 0 ? "+" : ""}${m[key]}%（≥${big}%）未在 What Happened 里提到`);
-  // ---------- 28b. Outlook 20 秒口播（≈50 词）；晨报不看 Dow ----------
+  // ---------- 28b. Outlook 20 秒口播（40–55 词）；晨报不看 Dow ----------
   const sw = plain(T.speak).split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length;
   if (!sw) E("today.speak", "缺 20 秒 Outlook 口播（speak）");
-  else if (sw > 90) E("today.speak", `${sw} 词，20 秒口播上限约 70 词`);
-  else if (sw < 35 || sw > 70) W("today.speak", `${sw} 词，20 秒口播建议 35–70 词`);
+  else if (sw > 70) E("today.speak", `${sw} 词 ≈ ${Math.round(sw / 2.5)} 秒，20 秒口播上限 55 词`);
+  else if (sw < 40 || sw > 55) W("today.speak", `${sw} 词 ≈ ${Math.round(sw / 2.5)} 秒，20 秒口播建议 40–55 词`);
+  // ---------- 28c. 口语化（WRITING.md §5）：双重正负号、ticker、数字密度、长句 ----------
+  const DOUBLE = /\b(up|down|rose|fell|gained|lost|higher|lower|added|dropped|climbed|slid|jumped|advanced|declined|rallied)\s+(by\s+)?[+\-−]\s?\$?\d/i;
+  const dbl = [];
+  if (DOUBLE.test(plain(T.speak))) dbl.push("today.speak");
+  for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) if (DOUBLE.test(txt)) dbl.push(`${tier}.${k}`);
+  if (dbl.length) W("双重正负号", `方向词后面又带了 +/−（如 "up +1.46%"）：${dbl.slice(0, 8).join(", ")}——token 加 |abs，例 up {{x.day|abs}}`);
+  const SAYABLE = new Set(["TSX", "VIX", "AI", "US", "UK", "EU", "CPI", "PPI", "GDP", "PCE", "ISM", "PMI", "FOMC", "Fed", "BoC", "ECB", "BoJ", "BoE", "OPEC", "IEA", "ET", "CEO", "CFO", "EPS", "SEC", "DOJ", "ETF", "IPO", "WTI", "LNG", "EV", "IBM", "AMD", "GE", "HP", "GM", "UPS", "AT&T", "NYSE", "PHLX", "OK", "YTD"]);
+  for (const [k, txt] of [["c1", T.c1], ["speak", T.speak]]) {
+    const t = plain(txt);
+    const tick = [...new Set((t.match(/\b[A-Z]{2,5}\b/g) || []).filter(x => !SAYABLE.has(x)))];
+    if (tick.length) W(`today.${k}`, `口播稿里有 ticker/缩写：${tick.join(", ")}——念出来听不懂，换成公司名或说法（RSP → the equal-weight S&P）`);
+    // 只数"行情数字"：去掉 S&P 500、Russell 2000、10-year、8:30 这类名字/时间，年份不算
+    const tn = t.replace(/S&P 500|Russell 2000|Nasdaq 100|S&P\/TSX 60/g, "").replace(/\b\d+-(year|week|month|day)\b/gi, "").replace(/\b\d{1,2}:\d{2}\b/g, "");
+    const nums = (tn.match(/(?<![A-Za-z\d])[+\-−]?\$?\d{1,3}(?:,\d{3})*(?:\.\d+)?(?!\d|,\d|st|nd|rd|th)/g) || []).filter(n => !/^(19|20)\d\d$/.test(n.replace(/[+\-−$]/g, "")));
+    const cap = k === "c1" ? 8 : 4;
+    if (nums.length > cap) W(`today.${k}`, `${nums.length} 个数字（上限 ${cap}）——听众记不住；表格里有的数不用念`);
+    const longS = t.split(/(?<=[.!?])\s+(?=[A-Z])/).map(x => [x, x.split(" ").filter(w => /[A-Za-z0-9]/.test(w)).length]).filter(([, n]) => n > 30);
+    for (const [x, n] of longS) W(`today.${k}`, `一句 ${n} 词（建议 ≤22）——念不完一口气，拆开：「${cut(x, 70)}」`);
+  }
   // 讲稿只留一个盘前时间：引用单个期货的 quote time 会与页眉的 fetch time 打架
   if (/\{\{pm\.[a-z0-9]+\.time\}\}/.test(T.speak)) W("today.speak", "speak 引用了单个期货的 quote time——与 print/网页的 as-of fetch time 不一致，删掉时间或统一用页眉时间");
   const dowHits = [];
@@ -593,6 +612,13 @@ if (snap.v >= 2) {
     else if (hm < "04:00" || hm > "09:30") W("AUTO.premarket", `盘前取数时间 ${hm} ET 不在 04:00–09:30`);
   }
   if (!plain(T.c4)) E("today.c4", "What to watch 为空");
+  const c4n = (String(T.c4).match(/<li/g) || []).length;
+  if (c4n > 4) W("today.c4", `${c4n} 条，What to watch 建议 3 条（最多 4 条，WRITING.md §6）`);
+  if ((T.calendar || []).length > 5) W("today.calendar", `${T.calendar.length} 行，日历最多 5 行；第三档事件（预录讲话、短期 bill、TIC）不进（WRITING.md §6）`);
+  const TIER3 = /pre-?recorded|6-week|8-week|4-week|13-week|26-week|\bbills?\b|TIC|Treasury International Capital/i;
+  (T.calendar || []).forEach((c, i) => { if (TIER3.test(c.event || "")) W(`today.calendar.${i}`, `「${cut(c.event, 50)}」属第三档事件，除非 why 写明特别理由，否则删掉`); });
+  const th = snap.THESIS || [];
+  if (th.length >= 3 && th.every(t => t.status === "strengthened")) W("THESIS", `${th.length} 条全部 strengthened——只有今天出了新证据的才改状态，其余写 unchanged`);
   (T.calendar || []).forEach((c, i) => {
     if (!c.time || !c.event) E(`today.calendar.${i}`, "缺 time 或 event");
     if (!c.u) W(`today.calendar.${i}`, `${c.event}: 缺来源链接（经济日历/公司 IR 页）`);
