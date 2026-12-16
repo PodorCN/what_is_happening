@@ -610,6 +610,11 @@ if (snap.v >= 2) {
     const [d, hm] = String(pm.asOfET || "").split(" ");
     if (d !== snap.briefFor) W("AUTO.premarket", `盘前取数日期 ${d} ≠ briefFor ${snap.briefFor}（补发/回填可忽略，否则重跑 premarket.mjs）`);
     else if (hm < "04:00" || hm > "09:30") W("AUTO.premarket", `盘前取数时间 ${hm} ET 不在 04:00–09:30`);
+    // ref 必须是 closeDate 当天、同一合约的前结算：refDate 落后说明日线缺 bar 或换月拿了旧合约
+    for (const f of pm.futures || []) {
+      if (f.refDate && f.refDate !== snap.date) W("AUTO.premarket", `${f.id}: refDate ${f.refDate} ≠ closeDate ${snap.date}（换月或日线缺 bar——ref 要同一合约前结算，或回退 data 定稿收盘）`);
+      if (f.last != null && f.ref != null && f.pct != null) { const p = (f.last / f.ref - 1) * 100; if (Math.abs(p - f.pct) > 0.02) E("AUTO.premarket", `${f.id}: pct ${f.pct}% ≠ last/ref−1 ${p.toFixed(2)}%`); }
+    }
   }
   if (!plain(T.c4)) E("today.c4", "What to watch 为空");
   const c4n = (String(T.c4).match(/<li/g) || []).length;

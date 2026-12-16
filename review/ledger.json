@@ -4405,9 +4405,16 @@
        "rule": "补一条 Nasdaq/公司 IR 的财报日历 fact（写明 mid-January 起始），或删掉该分句。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false
+   "resolved": true,
+   "fixedAt": "2026-12-16T11:07:45.379Z",
+   "fixNote": "F1-F10 已修：premarket.mjs 的 futures ref 改用 meta.fulldayChange 反推同一合约前结算（es +0.45% / nq +0.81% / rty +0.14%，并同修 BZ 换月假跌、ZN 换月差；DXY 缺 12/15 日线回退 data 105.807、refDate 12/15）；lint 增 refDate≠closeDate 检查与 pct 现算。draft：Oracle-led 措辞 h/c1/d/链标题；sox 补 down；c4 fully priced→priced 与 without an announced extension；HEICO note 改 GAAP diluted、3.5%；Jabil 换 Jabil IR；Trump-Xi 换 Reuters；qtd n13 改 then its lowest close；删 qtd s5 mid-January 分句。06:04 ET 盘前已刷新，speak「Futures are up 0.5%」同向。"
   }
  ]
 }

@@ -9,7 +9,7 @@
 1. **正文数字只写 token**。凡是 data 里有的数（收盘、涨跌、bp、基期），一律写 `{{key.field}}`，不手抄。data 里没有的数（共识、盘中价、指引、纪录高点）必须在同链 news 或 calendar 里给出处。`[auto]`
 2. **一个数只有一个来源、一个值**。同一标的、同一天、同一口径，全文件只出现一个值；必须引用另一个口径时（Bloomberg 10Y 和 Treasury par），在同一句写明两个口径和差值。
 3. **收益率以 Treasury par curve 为准**，^TNX 只做盘中参考；OAS、实际利率与 breakeven 取 FRED，注明 as-of 日期。`[auto]`
-4. **期货以官方结算价为准**（通讯社 "settled at" 句，或结算窗 1m VWAP），不用电子盘最后一笔或 Yahoo 未修订的日线。写完用"前结算 + 变动 = 今结算"倒推核对。
+4. **期货以官方结算价为准**（通讯社 "settled at" 句，或结算窗 1m VWAP），不用电子盘最后一笔或 Yahoo 未修订的日线。写完用"前结算 + 变动 = 今结算"倒推核对。盘前涨跌的 ref 也必须是同一合约的前结算（换月日不能拿连续序列里的旧合约收盘）；closeDate 日线缺失时用 data 的定稿收盘。`[lint]`
 5. **百分比的分母要和基期同口径**：日变动用上一交易日定稿收盘；换月品种的窗口变动用回补后的连续基期，raw 基期配 raw 百分比，adjusted 基期配 adjusted 百分比；"roll-adjusted"只用于确实经过比例回补的基期。`[lint]`
 6. **换月和基期一旦定稿就继承**，不得回退到更早的合约价。fetch 会自动沿用上一交易日的 `*BaseNote` 基期；真正换月时，在 data 里写 raw、回补值和算式三项。`[lint][auto]`
 7. **修订上一交易日的数时三处同步**：`data/<prev>`、`drafts`/`snapshots/<prev>`、当日 prev。改完 grep 旧值应为 0。v2 流程改 data 后重跑 fill 即可。
@@ -19,7 +19,7 @@
 
 9. **定调必须和数据同向**。Risk-on/off 要和指数、VIX、收益率、信用的方向一致；如果股涨而信用走阔，就写 mixed 并说明原因。
 10. **主语点名**。"record / highest since / first since"在同一子句点名指数和口径（S&P 还是 Nasdaq，收盘还是盘中，m/m 还是 y/y），并且要能在序列里核对。`[lint]`
-11. **"only / never / first / all"类全称断言**，先把同档的所有对象数一遍（11 个板块、4 个商品、窗口内全部收盘）。标题也适用。
+11. **"only / never / first / all"类全称断言**，先把同档的所有对象数一遍（11 个板块、4 个商品、窗口内全部收盘）。标题也适用。概率类：<99% 不写 fully priced（写 priced / firmly in play）。
 12. **阈值、区间、计数断言**（"held below 5%"、"three times"、"five-day run"）要用全时段极值或收盘序列逐日核对；本档任何一个数落在区间外，区间断言就不能留。
 13. **前一天已经说过的状态不能写成今天的新事件**（例：熊市已经确认，第二天又写"entered a bear market"）。写 first / entered 前先 grep 上一份快照。
 14. **窗口档每天重写**：时间词按今天的窗口重新数；"tonight / this morning"只属于 today 档；连续 ≥3 天没改过的论断，用今天的数据重新验证。`[lint]`

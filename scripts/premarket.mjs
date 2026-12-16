@@ -20,16 +20,30 @@ async function quote(sym, refDate) {
   const { series, meta } = await dailySeries(sym, addDays(refDate, -10), addDays(briefFor, 1));
   const ref = series.filter(([d]) => d <= refDate).pop();
   const last = meta.regularMarketPrice, t = meta.regularMarketTime;
+  // 换月：Yahoo 的连续日线在换月日仍把旧合约的收盘留在 closeDate（如 ES=F 12/15=6,899 是 12 月合约，报价已是 3 月合约）。
+  // 期货的 ref 用 meta.fulldayChange 反推「当前合约」的上一结算（last − fulldayChange），refDate 记 closeDate。
+  if (meta.instrumentType === "FUTURE" && last != null && meta.fulldayChange != null) {
+    const prev = last - meta.fulldayChange;
+    return { ref: +prev.toFixed(4), refDate, last, time: etTime(t), ts: t, pct: pct(last, prev), series };
+  }
   return { ref: ref?.[1] ?? null, refDate: ref?.[0] ?? null, last, time: etTime(t), ts: t, pct: pct(last, ref?.[1]), series };
 }
+
+// closeDate 的日线缺失（如 DX-Y.NYB 12/15）时，用 data/<closeDate>.json 里已定稿的 close 当 ref
+const DATA = existsSync(`data/${closeDate}.json`) ? JSON.parse(readFileSync(`data/${closeDate}.json`, "utf8")) : null;
+const dataClose = (id) => DATA?.closes?.[id]?.today ?? null;
 
 const futures = [];
 for (const f of FUTURES) {
   try {
     const q = await quote(f.sym, closeDate);
     const stale = q.ts * 1000 < Date.now() - 6 * 3600e3; // 6 小时没成交 = 休市/未开盘
-    futures.push({ id: f.id, name: f.name, sym: f.sym, group: f.group, ...(f.note ? { note: f.note } : {}), last: q.last, ref: q.ref, refDate: q.refDate, chg: q.ref == null ? null : +(q.last - q.ref).toFixed(4), pct: q.pct, time: q.time, ...(stale ? { stale: true } : {}) });
-    console.log(`${f.name.padEnd(16)} ${q.last} vs ${q.refDate} ${q.ref} → ${q.pct}% @ ${q.time} ET${stale ? " (stale)" : ""}`);
+    let ref = q.ref, refDate = q.refDate;
+    if (refDate !== closeDate && dataClose(f.id) != null) { ref = dataClose(f.id); refDate = closeDate; }
+    const chg = ref == null ? null : +(q.last - ref).toFixed(4);
+    const p = pct(q.last, ref);
+    futures.push({ id: f.id, name: f.name, sym: f.sym, group: f.group, ...(f.note ? { note: f.note } : {}), last: q.last, ref, refDate, chg, pct: p, time: q.time, ...(stale ? { stale: true } : {}) });
+    console.log(`${f.name.padEnd(16)} ${q.last} vs ${refDate} ${ref} → ${p}% @ ${q.time} ET${stale ? " (stale)" : ""}`);
   } catch (e) { console.error(`WARN ${f.sym}: ${e.message}`); futures.push({ id: f.id, name: f.name, sym: f.sym, group: f.group, error: e.message }); }
 }
 

@@ -295,6 +295,17 @@
 | 2026-12-14 | 引用 | today ① n17 挂 MarketBeat（聚合页）、③ n3 挂 Meyka（博客）——两份在其余 53 份快照里 0 次使用，不属一线源；同一事实一线源已有 | n17 换 Benzinga 原文（Wells Fargo 下调 Meta PT $900 from $995，维持 Overweight）；Meyka 的「RPO down from $664bn last quarter」并入 CNBC n0 fact（同页有 down about 4% from $664 billion）后删 Meyka；聚合站/博客只做线索，不做唯一 URL |
 | 2026-12-14 | 引用 | qtd ① s5 与 qtd c4 的 ECB/BoE 12/17、BoJ 12/18、FOMC minutes 12/30 在 qtd 23 条 news 里无出处；today ⑤ s3 的 BoC「next decision is January 27」也无今日来源（日期本身对） | 给 qtd ① news 挂官方日程 fact（Fed 2026-december 日历页、ECB mgcgc 页、BoE upcoming-mpc-dates、BoJ mpmsche_minu），today ⑤ 挂 BoC 2027 日程 press release；「别的档有源」不等于本档有源 |
 
+| 2026-12-15 | 取数 | F1 期货 ref 跨换月合约：pm.es 用 12 月合约 12/15 收盘 6,899 配 3 月合约报价得 +1.67%（同合约 6,959.75 应 +0.79%），nq +2.24% vs +1.19%，rty +1.21% vs +0.49%；同类 BZ=F 已切 3 月（ref 旧 83.17 显示 −1.47%，同合约 81.78 应 +0.99%）、ZN 也有 0.11 点换月差 | `premarket.mjs` 的 futures ref 用 `meta.fulldayChange` 反推当前合约前结算（last − fulldayChange，refDate=closeDate），不得拿 `dailySeries` 里换月日遗留的旧合约 bar；换月日与 Bloomberg/Reuters 的 futures % 核一次 `[lint]` |
+| 2026-12-15 | 数字 | F2 today ③ s5「the Philadelphia semiconductor index closed …」用 sox.day 的 abs 修饰却缺方向词，把 −0.52% 印成 +0.52% | abs 修饰的 token 必须配方向动词（closed down / fell / slid）；定稿前 grep「closed {{…abs」逐个核对 |
+| 2026-12-15 | 逻辑 | F3 h「snuffed out Oracle's rebound」、c1「snuffed out Oracle's rebound」、d「erased Oracle's early lift」让读者以为 Oracle 自己的上涨失败；Oracle 实收 +9.86% 至 $108.32、是当日 S&P 500 最佳，被抹掉的是它带动的开盘涨幅（S&P 曾 +0.6%） | 写成「an Oracle-led rebound / an early Oracle-led lift」或「Oracle's lift faded」，不要用所有格把被抹掉的对象写成 Oracle 本身；h/c1/d/链标题同步改 |
+| 2026-12-15 | 数字 | F4 today c4「keeps the January hike fully priced」但当日 CME FedWatch 的 1 月加息概率 82.7%（12/03 已立规则：<99% 不得写 fully priced） | <99% 只写 priced / firmly in play；grep「fully priced」逐条对同档概率数字 |
+| 2026-12-15 | 引用 | F5 earnings[0].note 写「adjusted EPS $1.77」（HEICO 12/15 稿的 $1.77 是 GAAP diluted，净利 $250.4m）且盘后跌幅 3.4% 与同档 n23「around 3.5%」两个值 | 同一事实只留一个值（取所挂源 3.5%）；EPS 口径照原稿写 GAAP diluted，不得加 adjusted；grep 同事实的两个百分数 |
+| 2026-12-15 | 引用 | F6 calendar[1] Jabil 仍挂 MarketBeat（12/14 F8 同一聚合站已记过）；该页也没有 8:30 ET call 与 prior 季度细节 | 日历 URL 用公司 IR/官方公告（Jabil IR 12/2 稿，before open、call 8:30 ET）；共识数另挂 Benzinga/AlphaStreet；聚合站只做线索 |
+| 2026-12-15 | 引用 | F7 today ① n24 Trump-Xi 晚餐唯一 URL 是 economyworldwide.com（聚合站，自标 Original source: Xinhua）；c4 据此写「ending without a truce extension」超出原文 | 换 Reuters/AP/CNBC/Bloomberg 12/16 一线源；措辞降为「without an announced extension」；聚合站页面不作唯一 URL |
+| 2026-12-15 | 引用 | F8 qtd ① n13 写 11/20 的 6,910.39 是「its lowest close of the quarter」；12/15 收 6,893.46 后季度最低收盘已换人，同档 s3 自己承认前低已破 | 历史低点写「then its lowest close of the quarter」或「the quarter's prior low」，不得用现在时称季度最低；写 lowest/low 前先对 data 序列末值 |
+| 2026-12-15 | 取数 | F9 premarket DXY ref 落 12/14（105.92、+0.30%），因 DX-Y.NYB 的 12/15 日线 close 为 null；本档 data 的 12/15 收盘 105.807 应为 +0.41% | 日线没有 closeDate 的 bar 时用 `data/<DATE>.json` 的 closes[id].today 当 ref 并标 refDate=closeDate；`premarket.mjs` 已加 fallback，lint 查 refDate≠closeDate `[lint]` |
+| 2026-12-15 | 引用 | F10 qtd ① s5「with Q4 earnings season starting in mid-January」在本档 31 条 qtd news 无来源（同句其他日历项已挂官方日程） | 窗口档的日历断言必须本档挂得到官方日历/财报日历 fact，否则删该分句；不要把今天档或常识当来源 |
+
 ## 链结构（主链 / 辅链）
 
 | 日期 | 类别 | 症状 | 规则 |

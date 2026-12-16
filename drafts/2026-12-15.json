@@ -42,8 +42,8 @@
  ],
  "P": {
   "today": {
-   "h": "A Hot PPI and Nvidia's China Halt Snuffed Out Oracle's Rebound",
-   "d": "A hot core PPI print and Nvidia's halt of China chip shipments erased Oracle's early lift; the S&P 500 fell {{spx.day|abs}} to {{spx.close}}, its lowest close since April, and every sector closed lower.",
+   "h": "A Hot PPI and Nvidia's China Halt Snuffed Out an Oracle-Led Rebound",
+   "d": "A hot core PPI print and Nvidia's halt of China chip shipments erased an early Oracle-led lift; the S&P 500 fell {{spx.day|abs}} to {{spx.close}}, its lowest close since April, and every sector closed lower.",
    "tone": "risk-off",
    "badges": [
     "S&P {{spx.close}} {{spx.day}}",
@@ -52,7 +52,7 @@
     "10Y {{tnx.close}} {{tnx.day}}",
     "WTI {{wti.close}} {{wti.day}}"
    ],
-   "c1": "<p><b>Risk-off:</b> a hot core PPI and Nvidia's China chip halt snuffed out Oracle's rebound. The S&amp;P 500 fell {{spx.day|abs|1}} to {{spx.close|0}}, its lowest close since April, the Nasdaq {{ixic.day|abs|1}} and the TSX {{tsx.day|abs|1}}. Nvidia fell {{nvda.day|abs|1}} after suspending shipments of chips it is allowed to sell to China. Oracle rose {{orcl.day|abs|1}} on a cloud beat, but every sector fell, energy leading as Brent slid {{brent.day|abs|1}}. For other desks: the 10-year eased to {{tnx.close}} and gold rose on a haven bid. The S&amp;P closed below its November low, so the correction now has the upper hand.</p>",
+   "c1": "<p><b>Risk-off:</b> a hot core PPI and Nvidia's China chip halt snuffed out an Oracle-led rebound. The S&amp;P 500 fell {{spx.day|abs|1}} to {{spx.close|0}}, its lowest close since April, the Nasdaq {{ixic.day|abs|1}} and the TSX {{tsx.day|abs|1}}. Nvidia fell {{nvda.day|abs|1}} after suspending shipments of chips it is allowed to sell to China. Oracle rose {{orcl.day|abs|1}} on a cloud beat, but every sector fell, energy leading as Brent slid {{brent.day|abs|1}}. For other desks: the 10-year eased to {{tnx.close}} and gold rose on a haven bid. The S&amp;P closed below its November low, so the correction now has the upper hand.</p>",
    "speak": "<p>Futures are up {{pm.es|abs|1}}, led by a bounce in AI shares. The test is November retail sales at 8:30 ET: sales are seen flat, and a stronger print keeps the January hike priced. The line is the S&amp;P's November low near 6,910; a failed retest keeps the correction in charge.</p>",
    "overseas": false,
    "earnings": [
@@ -61,7 +61,7 @@
      "name": "Heico",
      "key": "hei",
      "when": "12/15 after close",
-     "note": "Q4 FY26 adjusted EPS $1.77 vs $1.65 expected; net sales $1,459.1 million, up 21%, vs $1,432.1 million expected; record quarter with an 8% dividend raise. Shares fell about 3.4% after hours.",
+     "note": "Q4 FY26 GAAP diluted EPS $1.77 vs $1.65 expected; net sales $1,459.1 million, up 21%, vs $1,432.1 million expected; record quarter with an 8% dividend raise. Shares fell about 3.5% after hours.",
      "src": "Investing.com",
      "u": "https://finance.yahoo.com/markets/stocks/articles/heico-stock-drops-despite-fourth-223626133.html"
     }
@@ -82,8 +82,8 @@
      "cons": "EPS $4.05; revenue $11.0bn",
      "prior": "Q4 EPS $4.40; revenue $10.62bn",
      "why": "AI-infrastructure supplier; checks whether data-centre orders are holding after a strong fiscal 2026.",
-     "src": "MarketBeat",
-     "u": "https://marketbeat.com/earnings/reports/2026-12-16-jabil-inc-stock"
+     "src": "Jabil IR",
+     "u": "https://investors.jabil.com/news/news-details/2026/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set"
     },
     {
      "time": "9:00",
@@ -113,14 +113,14 @@
      "u": "https://www.activatrade.ca/go/news/64153922/Top+Wall+Street+Forecasters+Revamp+Lennar+Expectations+Ahead+Of+Q4+Earnings"
     }
    ],
-   "c4": "<ul class='play'><li><b>Retail sales, 8:30 ET.</b> Consensus 0.0% m/m and −0.1% core; a core above +0.3% keeps the January hike fully priced and lifts the 2-year from {{ust2.close}}; a negative print feeds the growth scare.</li><li><b>The 6,910 line.</b> The S&amp;P closed at {{spx.close}}, below its 11/20 low of 6,910.39; a failed retest keeps the correction in charge with 6,800 the next round number, while a close back above 7,000 would ease the pressure.</li><li><b>Nvidia and the truce.</b> Nvidia's {{nvda.day|abs}} drop came on its China shipping halt; a chip bounce can fade, and with the Trump-Xi dinner ending without a truce extension the 1/10 deadline is the tail risk.</li></ul>",
+   "c4": "<ul class='play'><li><b>Retail sales, 8:30 ET.</b> Consensus 0.0% m/m and −0.1% core; a core above +0.3% keeps the January hike priced and lifts the 2-year from {{ust2.close}}; a negative print feeds the growth scare.</li><li><b>The 6,910 line.</b> The S&amp;P closed at {{spx.close}}, below its 11/20 low of 6,910.39; a failed retest keeps the correction in charge with 6,800 the next round number, while a close back above 7,000 would ease the pressure.</li><li><b>Nvidia and the truce.</b> Nvidia's {{nvda.day|abs}} drop came on its China shipping halt; a chip bounce can fade, and with the Trump-Xi dinner ending without an announced extension the 1/10 deadline is the tail risk.</li></ul>",
    "kpi": "auto",
    "tbl": "auto",
    "labels": "auto",
    "data": "auto",
    "chains": [
     {
-     "t": "① A Hot PPI, Nvidia's China Halt, and a Failed Oracle Bounce",
+     "t": "① A Hot PPI, Nvidia's China Halt, and an Oracle-Led Rebound That Faded",
      "main": 1,
      "steps": [
       "The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}} — its lowest close since April 13 and 11.84% below the October 6 record after giving back an opening gain.",
@@ -279,9 +279,9 @@
       },
       {
        "time": "12/15",
-       "fact": "China confirmed the meeting on the sidelines of the G20, but neither side had published new terms for the tariff truce due to expire January 10; the Associated Press, citing the White House, reported that their dinner and discussions lasted about two and a half hours; no new agreement or tariff schedule was verified in the immediate aftermath.",
-       "src": "Economy Worldwide / Xinhua",
-       "u": "https://economyworldwide.com/en/2026-12-16/trump-xi-miami-trade-truce/"
+       "fact": "Trump hosted Xi for a private dinner at the G20 summit in Miami on Tuesday night; no new extension of the US-China trade truce, which is set to expire January 10, was announced after the dinner.",
+       "src": "Reuters",
+       "u": "https://www.reuters.com/world/g20-summit-live-trump-dine-with-xi-final-day-trade-deals-ukraine-row-dominate-2026-12-15/"
       },
       {
        "time": "11/20 close",
@@ -361,7 +361,7 @@
       "Oracle guided Q3 cloud revenue growth of 75-81%, about $15.8 billion against $15.21 billion expected, and total revenue growth of 36-40%.",
       "The bill: negative free cash flow of $24.4 billion in the quarter, with negative $5 billion seen for the second half of fiscal 2027, and RPO of $638 billion, down from $664 billion in Q1 and below the $691.83 billion consensus.",
       "The shares rose {{orcl.day|abs}} to {{orcl.close}}, the S&P 500's best performer and their biggest gain since November 23; they are still {{orcl.ytd|abs}} lower for the year.",
-      "Cloudflare rose 10.27% after a seven-year artificial-intelligence agreement worth more than $8.6 billion; the Philadelphia semiconductor index closed {{sox.day|abs}} at {{sox.close}}."
+      "Cloudflare rose 10.27% after a seven-year artificial-intelligence agreement worth more than $8.6 billion; the Philadelphia semiconductor index closed down {{sox.day|abs}} at {{sox.close}}."
      ],
      "d": "Oracle proved demand is there — revenue beat, $42 billion of new contracts, cloud guided up 75-81% — but its stock gain was the only one of size, and the cash burn is the other side of the AI trade.",
      "news": [
@@ -752,7 +752,7 @@
       "Staples {{xlp.qtd}} (XLP {{xlp.close}}), real estate {{xlre.qtd}} (XLRE {{xlre.close}}), utilities {{xlu.qtd}} (XLU {{xlu.close}}), health {{xlv.qtd}} (XLV {{xlv.close}}) and consumer discretionary {{xly.qtd}} (XLY {{xly.close}}) are the five that remain up.",
       "The 11/20 low of 6,910.39 gave way; the S&amp;P closed at {{spx.close}}, 0.24% below it.",
       "The equal-weight S&amp;P 500 (RSP) {{rsp.qtd}} for the quarter against SPY {{spy.qtd}}: the drawdown is in the megacaps, not in the average stock.",
-      "The quarter has 11 trading sessions left; the calendar has the ECB and Bank of England on 12/17, the Bank of Japan on 12/18 and the FOMC minutes on 12/30, with Q4 earnings season starting in mid-January."
+      "The quarter has 11 trading sessions left; the calendar has the ECB and Bank of England on 12/17, the Bank of Japan on 12/18 and the FOMC minutes on 12/30."
      ],
      "d": "The quarter's damage is still technology's; energy, industrials and communications have slipped below the line too, leaving five sectors up, and the S&amp;P is now below its 11/20 floor.",
      "news": [
@@ -836,7 +836,7 @@
       },
       {
        "time": "11/20 close",
-       "fact": "The S&P 500 closed at 6,910.39 on 11/20, its lowest close of the quarter; it closed at 6,893.46 on 12/15, 0.24% below that level.",
+       "fact": "The S&P 500 closed at 6,910.39 on 11/20, then its lowest close of the quarter; it closed at 6,893.46 on 12/15, 0.24% below that level.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
       },
