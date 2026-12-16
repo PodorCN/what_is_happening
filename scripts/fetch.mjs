@@ -47,8 +47,11 @@ async function yahooSeries(symbol, fromStr, toStr) {
   const res = (await r.json()).chart.result?.[0];
   if (!res) throw new Error(`${symbol} no result`);
   const byDate = new Map();
+  // Yahoo 当日最后一根日线的 close 偶尔为 null（盘中/结算前），用 meta.regularMarketPrice 顶上
+  const metaDate = res.meta?.regularMarketTime ? londonDate(res.meta.regularMarketTime) : null;
   res.timestamp.forEach((t, i) => {
-    const c = res.indicators.quote[0].close[i], d = londonDate(t);
+    let c = res.indicators.quote[0].close[i]; const d = londonDate(t);
+    if (c == null && d === metaDate && res.meta?.regularMarketPrice != null) c = res.meta.regularMarketPrice;
     const wd = new Date(d + "T12:00:00Z").getUTCDay();
     if (c != null && d <= toStr && wd !== 0 && wd !== 6) byDate.set(d, c); // 同日多根取最后一根
   });
@@ -86,11 +89,15 @@ async function yahooClose(symbol, dateStr) {
   if (!res) throw new Error(`${symbol} no result`);
   const ts = res.timestamp, closes = res.indicators.quote[0].close;
   const target = new Date(dateStr + "T16:00:00-04:00").getTime() / 1000;
+  const nyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });
+  const metaDate = res.meta?.regularMarketTime ? nyFmt.format(new Date(res.meta.regularMarketTime * 1000)) : null;
   let best = null;
   // 取 <= target（date 当天收盘时刻）的最后一根 bar。勿加 +86400 余量：
   // 会过冲到次一交易日的 bar（MTD/QTD 基线因此差一天，9/29 修复）。
   for (let i = 0; i < ts.length; i++) {
-    if (ts[i] <= target && closes[i] != null) best = { t: ts[i], c: closes[i] };
+    let c = closes[i];
+    if (c == null && metaDate && nyFmt.format(new Date(ts[i] * 1000)) === metaDate && res.meta?.regularMarketPrice != null) c = res.meta.regularMarketPrice;
+    if (ts[i] <= target && c != null) best = { t: ts[i], c };
   }
   if (!best) throw new Error(`${symbol} no close <= ${dateStr}`);
   return best.c;

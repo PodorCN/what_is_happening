@@ -1,0 +1,273 @@
+{
+  "closeDate": "2026-12-15",
+  "briefFor": "2026-12-16",
+  "mode": "daily",
+  "asOf": "2026-12-16T09:37:33.141Z",
+  "asOfET": "2026-12-16 04:37",
+  "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
+  "futures": [
+    {
+      "id": "es",
+      "name": "S&P 500 fut",
+      "sym": "ES=F",
+      "group": "na",
+      "last": 7014.5,
+      "ref": 6899,
+      "refDate": "2026-12-15",
+      "chg": 115.5,
+      "pct": 1.67,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "nq",
+      "name": "Nasdaq 100 fut",
+      "sym": "NQ=F",
+      "group": "na",
+      "last": 26326,
+      "ref": 25748.5,
+      "refDate": "2026-12-15",
+      "chg": 577.5,
+      "pct": 2.24,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "rty",
+      "name": "Russell 2000 fut",
+      "sym": "RTY=F",
+      "group": "na",
+      "last": 2620,
+      "ref": 2588.6001,
+      "refDate": "2026-12-15",
+      "chg": 31.3999,
+      "pct": 1.21,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "zn",
+      "name": "10Y note fut",
+      "sym": "ZN=F",
+      "group": "cross",
+      "note": "price; up = yields down",
+      "last": 107.078125,
+      "ref": 107.1875,
+      "refDate": "2026-12-15",
+      "chg": -0.1094,
+      "pct": -0.1,
+      "time": "12/16, 04:26"
+    },
+    {
+      "id": "cl",
+      "name": "WTI",
+      "sym": "CL=F",
+      "group": "cross",
+      "last": 76.18,
+      "ref": 76.08,
+      "refDate": "2026-12-15",
+      "chg": 0.1,
+      "pct": 0.13,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "gc",
+      "name": "Gold",
+      "sym": "GC=F",
+      "group": "cross",
+      "last": 3676.4,
+      "ref": 3738.1001,
+      "refDate": "2026-12-15",
+      "chg": -61.7001,
+      "pct": -1.65,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "usdcad",
+      "name": "USD/CAD",
+      "sym": "CAD=X",
+      "group": "cross",
+      "last": 1.4462,
+      "ref": 1.4427,
+      "refDate": "2026-12-15",
+      "chg": 0.0035,
+      "pct": 0.24,
+      "time": "12/16, 04:37"
+    },
+    {
+      "id": "dxy",
+      "name": "DXY",
+      "sym": "DX-Y.NYB",
+      "group": "cross",
+      "last": 106.241,
+      "ref": 105.92,
+      "refDate": "2026-12-14",
+      "chg": 0.321,
+      "pct": 0.3,
+      "time": "12/16, 04:27"
+    },
+    {
+      "id": "bz",
+      "name": "Brent",
+      "sym": "BZ=F",
+      "group": "other",
+      "last": 81.95,
+      "ref": 83.17,
+      "refDate": "2026-12-15",
+      "chg": -1.22,
+      "pct": -1.47,
+      "time": "12/16, 04:26"
+    },
+    {
+      "id": "btc",
+      "name": "Bitcoin",
+      "sym": "BTC-USD",
+      "group": "other",
+      "last": 43854.92,
+      "ref": 44234.3945,
+      "refDate": "2026-12-15",
+      "chg": -379.4745,
+      "pct": -0.86,
+      "time": "12/16, 04:37"
+    }
+  ],
+  "overnight": [
+    {
+      "id": "n225",
+      "name": "Nikkei 225",
+      "region": "Asia",
+      "date": "2026-12-16",
+      "last": 58033.11,
+      "prev": 58683.5586,
+      "pct": -1.11,
+      "state": "closed",
+      "time": "12/16, 01:45"
+    },
+    {
+      "id": "kospi",
+      "name": "Kospi",
+      "region": "Asia",
+      "date": "2026-12-16",
+      "last": 5039.69,
+      "prev": 5131.2402,
+      "pct": -1.78,
+      "state": "closed",
+      "time": "12/16, 01:30"
+    },
+    {
+      "id": "hsi",
+      "name": "Hang Seng",
+      "region": "Asia",
+      "date": "2026-12-16",
+      "last": 21956.81,
+      "prev": 22332.3691,
+      "pct": -1.68,
+      "state": "closed",
+      "time": "12/16, 03:08"
+    },
+    {
+      "id": "sse",
+      "name": "Shanghai Comp",
+      "region": "Asia",
+      "date": "2026-12-16",
+      "last": 3622.139,
+      "prev": 3632.585,
+      "pct": -0.29,
+      "state": "closed",
+      "time": "12/16, 02:00"
+    },
+    {
+      "id": "sx5e",
+      "name": "Euro Stoxx 50",
+      "region": "Europe",
+      "date": "2026-12-16",
+      "last": 5984.32,
+      "prev": 6075.1499,
+      "pct": -1.5,
+      "state": "trading",
+      "time": "12/16, 04:22"
+    },
+    {
+      "id": "dax",
+      "name": "DAX",
+      "region": "Europe",
+      "date": "2026-12-16",
+      "last": 25015.44,
+      "prev": 25358.3203,
+      "pct": -1.35,
+      "state": "trading",
+      "time": "12/16, 04:22"
+    },
+    {
+      "id": "ftse",
+      "name": "FTSE 100",
+      "region": "Europe",
+      "date": "2026-12-16",
+      "last": 10547.51,
+      "prev": 10757.7002,
+      "pct": -1.95,
+      "state": "trading",
+      "time": "12/16, 04:22"
+    }
+  ],
+  "fed": {
+    "effr": 4.14,
+    "effrAsOf": "2026-12-14",
+    "note": "implied = 100 − price = market-expected average EFFR over that calendar month; vs EFFR < 0 = cuts priced, > 0 = hikes priced. The current month blends days already fixed, so read the path from the next contract on",
+    "months": [
+      {
+        "month": "2026-12",
+        "sym": "ZQZ26.CBT",
+        "price": 95.935,
+        "implied": 4.065,
+        "dayBp": 0,
+        "vsEffrBp": -7
+      },
+      {
+        "month": "2027-01",
+        "sym": "ZQF27.CBT",
+        "price": 95.835,
+        "implied": 4.165,
+        "dayBp": 0,
+        "vsEffrBp": 3
+      },
+      {
+        "month": "2027-02",
+        "sym": "ZQG27.CBT",
+        "price": 95.655,
+        "implied": 4.345,
+        "dayBp": 0,
+        "vsEffrBp": 21
+      },
+      {
+        "month": "2027-03",
+        "sym": "ZQH27.CBT",
+        "price": 95.58,
+        "implied": 4.42,
+        "dayBp": 0,
+        "vsEffrBp": 28
+      },
+      {
+        "month": "2027-04",
+        "sym": "ZQJ27.CBT",
+        "price": 95.495,
+        "implied": 4.505,
+        "dayBp": -1,
+        "vsEffrBp": 37
+      },
+      {
+        "month": "2027-05",
+        "sym": "ZQK27.CBT",
+        "price": 95.43,
+        "implied": 4.57,
+        "dayBp": -1,
+        "vsEffrBp": 43
+      },
+      {
+        "month": "2027-06",
+        "sym": "ZQM27.CBT",
+        "price": 95.385,
+        "implied": 4.615,
+        "dayBp": -1,
+        "vsEffrBp": 48
+      }
+    ]
+  }
+}

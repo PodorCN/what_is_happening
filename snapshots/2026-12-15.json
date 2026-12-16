@@ -1,0 +1,8422 @@
+{
+ "date": "2026-12-15",
+ "briefFor": "2026-12-16",
+ "label": "2026-12-15 Morning Brief",
+ "foot": "Closes as of 12/15; yields from the U.S. Treasury par curve; futures settlements per Reuters/AP; sector and single-name returns from Yahoo closes; OAS and real yields from FRED, which can lag a day (OAS and real yields as of 12/14, breakeven as of 12/15). FX quotes are ~NY close on London-date bars, so DXY and the USD pairs can point different ways on the same day. Pre-market futures as of the time shown in Today's Outlook. For information only, not investment advice.",
+ "THESIS": [
+  {
+   "id": "ai-financing",
+   "thesis": "AI capex has outrun the financing that supports it, so every credit scare in the buildout is an equity event",
+   "since": "2026-10",
+   "status": "strengthened",
+   "evidence": "Oracle's cloud beat came with $24.4 billion of negative free cash flow in the quarter and a plan to stay cash-negative into fiscal 2027; Nvidia suspended China shipments of AI chips it was allowed to sell; HY OAS 385bp (as of 12/14), 25bp wider for December."
+  },
+  {
+   "id": "fed-2027",
+   "thesis": "The 2027 dots, not the December hike, are the cap on the equity multiple",
+   "since": "2026-09",
+   "status": "strengthened",
+   "evidence": "November core PPI rose 0.4% against 0.2% expected, keeping a January hike at 82.7% priced, and New York Fed President Williams said 'some further tightening' will likely be appropriate next year; the 2-year closed at 4.67%."
+  },
+  {
+   "id": "oil-premium",
+   "thesis": "Brent's war premium, not OPEC supply, is what has held crude up since March",
+   "since": "2026-11",
+   "status": "weakened",
+   "evidence": "Brent fell 1.90% to $83.17, its lowest close in four months, even as attacks on shipping in the Middle East continued; the IEA's 2027 surplus forecast is doing the pricing."
+  },
+  {
+   "id": "toronto-ai-weight",
+   "thesis": "Toronto outperforms when AI leads the selling, because its index carries less AI",
+   "since": "2026-10",
+   "status": "strengthened",
+   "evidence": "The TSX fell 0.50% on 12/15 against 1.30% for the S&P 500; Shopify rose 2.60% and the TSX's technology sector rose 1.2%."
+  },
+  {
+   "id": "credit-tell",
+   "thesis": "As long as HY OAS stays below 4%, an AI-led equity selloff stays an equity event rather than a credit event",
+   "since": "2026-11",
+   "status": "weakened",
+   "evidence": "HY OAS 385bp as of 12/14, 5bp wider on the day and 25bp wider for December — still under 4%, but widening while the S&P 500 fell 1.30%."
+  }
+ ],
+ "P": {
+  "today": {
+   "h": "A Hot PPI and Nvidia's China Halt Snuffed Out Oracle's Rebound",
+   "d": "A hot core PPI print and Nvidia's halt of China chip shipments erased Oracle's early lift; the S&P 500 fell 1.30% to 6,893.46, its lowest close since April, and every sector closed lower.",
+   "tone": "risk-off",
+   "badges": [
+    "S&P 6,893.46 -1.30%",
+    "Nasdaq 23,106.43 -0.87%",
+    "TSX 34,221 -0.50%",
+    "10Y 4.84% -2bp",
+    "WTI $76.08 -1.86%"
+   ],
+   "c1": "<p><b>Risk-off:</b> a hot core PPI and Nvidia's China chip halt snuffed out Oracle's rebound. The S&amp;P 500 fell 1.3% to 6,893, its lowest close since April, the Nasdaq 0.9% and the TSX 0.5%. Nvidia fell 3.6% after suspending shipments of chips it is allowed to sell to China. Oracle rose 9.9% on a cloud beat, but every sector fell, energy leading as Brent slid 1.9%. For other desks: the 10-year eased to 4.84% and gold rose on a haven bid. The S&amp;P closed below its November low, so the correction now has the upper hand.</p>",
+   "speak": "<p>Futures are up 1.7%, led by a bounce in AI shares. The test is November retail sales at 8:30 ET: sales are seen flat, and a stronger print keeps the January hike priced. The line is the S&amp;P's November low near 6,910; a failed retest keeps the correction in charge.</p>",
+   "overseas": false,
+   "earnings": [
+    {
+     "tkr": "HEI",
+     "name": "Heico",
+     "key": "hei",
+     "when": "12/15 after close",
+     "note": "Q4 FY26 adjusted EPS $1.77 vs $1.65 expected; net sales $1,459.1 million, up 21%, vs $1,432.1 million expected; record quarter with an 8% dividend raise. Shares fell about 3.4% after hours.",
+     "src": "Investing.com",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/heico-stock-drops-despite-fourth-223626133.html"
+    }
+   ],
+   "calendar": [
+    {
+     "time": "8:30",
+     "event": "US retail sales (Nov)",
+     "cons": "0.0% m/m; core −0.1%",
+     "prior": "+0.2% m/m; core +0.6%",
+     "why": "First consumer read since the 12/9 hike; a firm print keeps the January hike (~83% priced) alive, a weak one feeds the growth scare.",
+     "src": "Investing.com",
+     "u": "https://www.investing.com/news/stock-market-news/retail-sales-pmis-and-oil-inventories-among-key-economic-data-due-wednesday-93CH-5088081"
+    },
+    {
+     "time": "8:30",
+     "event": "Jabil (JBL) Q1 FY27 results (before open; call 8:30 ET)",
+     "cons": "EPS $4.05; revenue $11.0bn",
+     "prior": "Q4 EPS $4.40; revenue $10.62bn",
+     "why": "AI-infrastructure supplier; its $22.1bn FY27 AI revenue target is the read on whether data-centre orders are holding.",
+     "src": "MarketBeat",
+     "u": "https://marketbeat.com/earnings/reports/2026-12-16-jabil-inc-stock"
+    },
+    {
+     "time": "9:00",
+     "event": "Fed Vice Chair for Supervision Bowman: 'Monetary Policy and Supervision and Regulation' (Yale CEO Summit, New York)",
+     "cons": "—",
+     "prior": "—",
+     "why": "First speech since the 12/9 hike; she told senators on 12/15 she is watching circular AI financing, so any rate signal moves the 2-year.",
+     "src": "Federal Reserve",
+     "u": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+     "time": "9:45",
+     "event": "S&P Global flash PMIs (Dec)",
+     "cons": "Mfg 54.0; services 54.4",
+     "prior": "Mfg 53.8; services 53.8",
+     "why": "Growth check after the hike; a composite above 54 says the economy is holding, a miss adds to the growth-scare bid.",
+     "src": "FXEmpire",
+     "u": "https://www.fxempire.com/forecasts/article/the-week-ahead-oracle-micron-earnings-and-retail-sales-test-stocks-1651899"
+    },
+    {
+     "time": "after close",
+     "event": "Lennar (LEN) Q4 FY26 results",
+     "cons": "EPS $1.44; revenue $8.8bn",
+     "prior": "Q4 FY25 EPS $2.03; revenue $9.37bn",
+     "why": "Homebuilder read on 7% mortgage rates; 2027 orders and margin guidance test whether the housing drag deepens.",
+     "src": "Benzinga Pro via Activatrade",
+     "u": "https://www.activatrade.ca/go/news/64153922/Top+Wall+Street+Forecasters+Revamp+Lennar+Expectations+Ahead+Of+Q4+Earnings"
+    }
+   ],
+   "c4": "<ul class='play'><li><b>Retail sales, 8:30 ET.</b> Consensus 0.0% m/m and −0.1% core; a core above +0.3% keeps the January hike fully priced and lifts the 2-year from 4.67%; a negative print feeds the growth scare.</li><li><b>The 6,910 line.</b> The S&amp;P closed at 6,893.46, below its 11/20 low of 6,910.39; a failed retest keeps the correction in charge with 6,800 the next round number, while a close back above 7,000 would ease the pressure.</li><li><b>Nvidia and the truce.</b> Nvidia's 3.56% drop came on its China shipping halt; a chip bounce can fade, and with the Trump-Xi dinner ending without a truce extension the 1/10 deadline is the tail risk.</li></ul>",
+   "kpi": [
+    [
+     "S&P",
+     "6,893.46",
+     "-1.30%",
+     0
+    ],
+    [
+     "Nasdaq",
+     "23,106",
+     "-0.87%",
+     0
+    ],
+    [
+     "10Y",
+     "4.84%",
+     "-2bp",
+     1
+    ],
+    [
+     "VIX",
+     "25.40",
+     "+3.21%",
+     0
+    ]
+   ],
+   "tbl": [
+    [
+     "S&P",
+     "6,984.58",
+     "6,893.46",
+     "-1.30%"
+    ],
+    [
+     "Nasdaq",
+     "23,308.75",
+     "23,106.43",
+     "-0.87%"
+    ],
+    [
+     "10Y",
+     "4.86%",
+     "4.84%",
+     "-2bp"
+    ],
+    [
+     "WTI",
+     "$77.52",
+     "$76.08",
+     "-1.86%"
+    ],
+    [
+     "Brent",
+     "$84.78",
+     "$83.17",
+     "-1.90%"
+    ],
+    [
+     "Gold",
+     "$3,689.60",
+     "$3,738.10",
+     "+1.31%"
+    ]
+   ],
+   "labels": [
+    "11/16",
+    "11/17",
+    "11/18",
+    "11/19",
+    "11/20",
+    "11/23",
+    "11/24",
+    "11/25",
+    "11/27",
+    "11/30",
+    "12/1",
+    "12/2",
+    "12/3",
+    "12/4",
+    "12/7",
+    "12/8",
+    "12/9",
+    "12/10",
+    "12/11",
+    "12/14",
+    "12/15"
+   ],
+   "data": [
+    7416.59,
+    7340.53,
+    7323.63,
+    7175.83,
+    6910.39,
+    7237.17,
+    7201.09,
+    7182.78,
+    7297.49,
+    7344.73,
+    7404.2,
+    7401.26,
+    7405.98,
+    7297.07,
+    7222.54,
+    7257.08,
+    7258.07,
+    7046.57,
+    7066.17,
+    6984.58,
+    6893.46
+   ],
+   "chains": [
+    {
+     "t": "① A Hot PPI, Nvidia's China Halt, and a Failed Oracle Bounce",
+     "main": 1,
+     "steps": [
+      "The S&amp;P 500 fell 1.30% to 6,893.46 — its lowest close since April 13 and 11.84% below the October 6 record — after giving back an opening gain that took it to 7,025.14.",
+      "The Nasdaq Composite fell 0.87% to 23,106.43 and is 0.58% lower for 2026; the Russell 2000 fell 1.34% and the TSX 0.50% to 34,221.",
+      "November core producer prices rose 0.4% against 0.2% expected, the second straight month at that pace, while the headline index fell 0.1% on a 15.6% drop in gasoline.",
+      "CME FedWatch put the odds of a January hike at 82.7%, up from roughly 67% a week earlier; New York Fed President John Williams said 'some further tightening' will likely be appropriate next year.",
+      "Nvidia fell 3.56% to $119.22 — about 50% below its October record close — after Reuters reported it suspended China shipments of four AI chips allowed under US export rules and cancelled December RTX Pro 5500 deliveries.",
+      "Oracle rose 9.86% to $108.32, the S&amp;P 500's best performer, on a revenue beat and $42 billion of new cloud contracts with Google and Meta; still all 11 sectors closed lower, energy -2.26% and materials -2.24% the worst.",
+      "The 10-year yield fell 2bp to 4.84%, gold rose 1.31% to $3,738.10, and Brent fell 1.90% to $83.17."
+     ],
+     "d": "The hot PPI kept the January hike near 83% priced, Nvidia's China halt restarted the AI selling, and Oracle's beat could not carry the tape; money went to Treasuries and gold while energy followed oil lower.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 fell 91.12 points, or 1.3%, to 6,893.46, the Nasdaq composite fell 202.32 points, or 0.9%, to 23,106.43 and the Russell 2000 fell 35.03 points, or 1.3%, to 2,585.55; Nvidia, Apple and Microsoft were among the tech stocks that weighed on the market, while Oracle jumped following an encouraging earnings report.",
+       "src": "AP",
+       "u": "https://finance.yahoo.com/news/major-us-stock-indexes-fared-211621873.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 gave up a 0.6% opening gain to fall 1.3% to its lowest close since April 13, with only 77 of its stocks higher, while the Nasdaq and DJIA both turned negative for the year.",
+       "src": "TheStreet Pro",
+       "u": "https://pro.thestreet.com/market-commentary/stocks-reverse-again-with-the-sp-500-closing-the-lowest-since-april"
+      },
+      {
+       "time": "12/15",
+       "fact": "All the 11 primary S&P 500 sectors ended in the red. Energy and financial shares were among the weakest groups, with energy pressured by falling oil prices and banks extending their recent slide.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 and Dow on Tuesday posted their lowest daily closes since April, as weakness in energy stocks and jitters over the resilience of the US economy snuffed out earlier strength in tech stocks.",
+       "src": "Reuters",
+       "u": "https://piqmarkets.com/reuters/trading-day-sp-500-posts-lowest-close-since-april-2026-12-15-22-19-04"
+      },
+      {
+       "time": "12/15",
+       "fact": "The Producer Price Index for final demand fell 0.1 percent in November; final demand less foods, energy, and trade services rose 0.4 percent in November, the same as in October; final demand energy dropped 6.8 percent and gasoline fell 15.6 percent; prices for printed circuit assemblies, boards, modules, and modems rose 31.2 percent.",
+       "src": "U.S. Bureau of Labor Statistics",
+       "u": "https://www.bls.gov/news.release/archives/ppi_12152026.htm"
+      },
+      {
+       "time": "12/15",
+       "fact": "Core PPI increased 0.4%, higher than the forecast for 0.2%; the producer price index declined a seasonally adjusted 0.1% for the month, putting the annual rate at 5.7%, against a forecast drop of 0.1% and a year-over-year gain of 6%.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/15/wholesale-prices-fell-0point1percent-in-november-but-core-excluding-food-and-energy-rose-0point4percent.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "Expectations for a Fed hike of at least 25 basis points at its January meeting stand at 82.7%, according to CME FedWatch, up from roughly 67% a week ago; New York Fed President John Williams said higher borrowing costs will likely be needed next year to get inflation back to desired levels.",
+       "src": "Reuters",
+       "u": "https://virginiabusiness.com/oracle-jumps-but-us-stocks-close-down-as-energy-shares-weigh"
+      },
+      {
+       "time": "12/15",
+       "fact": "New York Fed President John Williams said 'some further tightening of the stance of policy will likely be appropriate next year,' and said it will likely take until 2029 to get inflation back to 2%, with price pressures seen at 2.5% next year.",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/feds-williams-says-further-tightening-181638951.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "Nvidia has told Chinese customers it is suspending shipments of several AI chips that comply with US export controls; the suspension covers four products, including the L20, RTX Pro 5000 and RTX Pro 6000D, and Nvidia cancelled planned December small-scale shipments of its RTX Pro 5500.",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/news/exclusive-nvidia-halts-china-shipments-050918231.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "Nvidia declined and is now down roughly 50% from its record-high close in early October; Oracle surged as the best performer on the S&P 500 and registered its biggest percentage rise since November 23 after it reported earnings and announced $42 billion in new contracts with Alphabet's Google and Meta.",
+       "src": "Reuters",
+       "u": "https://virginiabusiness.com/oracle-jumps-but-us-stocks-close-down-as-energy-shares-weigh"
+      },
+      {
+       "time": "12/15",
+       "fact": "Oracle jumped nearly 10 percent after reporting fiscal second-quarter revenue up 38 percent and cloud revenue up 80 percent; Cloudflare rose 10.27 percent after securing a seven-year artificial intelligence agreement worth more than 8.6 billion dollars; Nvidia fell to a new low for the year after reports that it halted some AI chip shipments to China; Pfizer declined 4.9 percent after issuing softer 2027 guidance.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "Pfizer said on Tuesday it expects sales and profit to fall more than 5% next year; it forecast 2027 revenue of $58.0 billion to $61.0 billion and adjusted earnings of $2.70 to $2.90 per share, below analysts' estimates.",
+       "src": "Reuters",
+       "u": "https://www.kansas.com/news/business/article318561760.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Nvidia closed at $119.22, down 3.56% on the day and 36.08% for the year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/NVDA/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Oracle closed at $108.32, up 9.86% on the day and 44.43% lower for the year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ORCL/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, down 2.26% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The materials ETF (XLB) closed at $48.00, down 2.24% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "The S&P 500 closed at 6,893.46, down 1.30% from 6,984.58 on 12/14; the Nasdaq Composite closed at 23,106.43, down 0.87% from 23,308.75.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "The Russell 2000 closed at 2,585.55, down 1.34% from 2,620.58, and the S&P/TSX Composite closed at 34,220.90, down 0.50% from 34,393.97.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "The 10-year Treasury yield is 4.84% and the 2-year 4.67%, down 2bp and 5bp on the day.",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "The February COMEX gold contract settled at $3,738.10, up 1.31% on the day.",
+       "src": "Kats Grain (COMEX)",
+       "u": "https://www.katsgrain.com/index.cfm?show=62&subtype=59"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "Brent crude for February delivery lost 1.61 dollars, or 1.9 percent, to settle at 83.17 dollars a barrel, while West Texas Intermediate crude for January delivery declined 1.44 dollars to 76.08 dollars a barrel.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/14",
+       "fact": "The ICE BofA US high-yield OAS was 3.85% and the investment-grade OAS 1.01% as of 12/14.",
+       "src": "FRED",
+       "u": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      },
+      {
+       "time": "12/16",
+       "fact": "Technology stocks drove US equity futures higher in a fresh bid to mount a recovery after early gains gave way to losses in each of the past two sessions; Nasdaq 100 contracts rose 1% while those for the S&P 500 were 0.7% higher; artificial intelligence stocks led gains in overnight trading, with Anthropic PBC rallying more than 3% on optimism surrounding the Claude chatbot maker's next model; upbeat commentary on chip demand also lifted sentiment.",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/us-futures-rise-as-tech-leads-fresh-recovery-bid%3A-markets-wrap/92549032"
+      },
+      {
+       "time": "12/15 after close",
+       "fact": "Heico reported fourth-quarter fiscal 2026 earnings per share of $1.77, beating the analyst consensus estimate of $1.65 by $0.12, as revenue rose 21% year over year to a record $1.46 billion, above the consensus estimate of $1.43 billion; despite the beat, Heico shares fell around 3.5% in after-hours trading Tuesday.",
+       "src": "Investing.com",
+       "u": "https://finance.yahoo.com/markets/stocks/articles/heico-stock-drops-despite-fourth-223626133.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "China confirmed the meeting on the sidelines of the G20, but neither side had published new terms for the tariff truce due to expire January 10; the Associated Press, citing the White House, reported that their dinner and discussions lasted about two and a half hours; no new agreement or tariff schedule was verified in the immediate aftermath.",
+       "src": "Economy Worldwide / Xinhua",
+       "u": "https://economyworldwide.com/en/2026-12-16/trump-xi-miami-trade-truce/"
+      },
+      {
+       "time": "11/20 close",
+       "fact": "The S&P 500 closed at 6,910.39 on 11/20; it closed at 6,893.46 on 12/15.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      }
+     ]
+    },
+    {
+     "t": "② The 2-Year Fell 5bp Even as Hike Odds Climbed",
+     "steps": [
+      "The 2-year Treasury yield fell 5bp to 4.67% and the 10-year fell 2bp to 4.84%, while the 30-year held at 5.24%.",
+      "The curve steepened a touch: 2s10s is 17bp, from 14bp on 12/14, as the front end led the rally.",
+      "CME FedWatch put the odds of a January hike at 82.7%, up from roughly 67% a week ago, after November core PPI rose 0.4% against 0.2% expected.",
+      "New York Fed President John Williams said 'some further tightening of the stance of policy will likely be appropriate next year' and sees inflation back at 2% only in 2029.",
+      "Credit is still calm: HY OAS 385bp and IG OAS 101bp, both as of 12/14, with HYG -0.04% and LQD +0.07% on the day.",
+      "The dollar index fell 0.11% to 105.81 even as hike odds rose, while USD/CAD rose 0.33% to 1.4427 with oil's slide."
+     ],
+     "d": "A hot core PPI and Williams's 'further tightening' keep a January hike near 83% priced, yet the equity selloff sent money into Treasuries: the front end led the rally and credit stayed calm.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The 10-year Treasury yield is 4.84% and the 2-year 4.67%, down 2bp and 5bp on the day, while the 30-year was 5.24%.",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+       "time": "12/15",
+       "fact": "Expectations for a Fed hike of at least 25 basis points at its January meeting stand at 82.7%, according to CME FedWatch, up from roughly 67% a week ago.",
+       "src": "Reuters",
+       "u": "https://virginiabusiness.com/oracle-jumps-but-us-stocks-close-down-as-energy-shares-weigh"
+      },
+      {
+       "time": "12/15",
+       "fact": "New York Fed President John Williams said 'some further tightening of the stance of policy will likely be appropriate next year,' and said it will likely take until 2029 to get inflation back to 2%.",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/feds-williams-says-further-tightening-181638951.html"
+      },
+      {
+       "time": "12/14",
+       "fact": "The ICE BofA US high-yield OAS was 3.85% and the investment-grade OAS 1.01% as of 12/14.",
+       "src": "FRED",
+       "u": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The high-yield bond ETF (HYG) closed at $76.07, down 0.04%, and the investment-grade ETF (LQD) closed at $104.07, up 0.07%.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/HYG/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The dollar index closed at 105.81, down 0.11% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "USD/CAD closed at 1.4427, up 0.33% on the day from 1.43798.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CAD%3DX/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "US producer prices eased in November, but a rebound in the cost of services suggested inflation could remain high and reinforced financial market expectations of another interest rate increase from the Federal Reserve next month.",
+       "src": "Reuters",
+       "u": "https://virginiabusiness.com/oracle-jumps-but-us-stocks-close-down-as-energy-shares-weigh"
+      }
+     ]
+    },
+    {
+     "t": "③ Oracle's Beat Was the Only Green in the Market",
+     "steps": [
+      "Oracle reported Q2 FY27 after the 12/14 close: revenue $22.1 billion, up 38%, against $21.32 billion expected; adjusted EPS $2.04 against $1.89 expected.",
+      "Cloud revenue rose 80% to $14.3 billion, with cloud infrastructure up 146% to $10.0 billion; new cloud infrastructure contracts from Google, Meta and other customers totaled $42 billion in the quarter.",
+      "Oracle guided Q3 cloud revenue growth of 75-81%, about $15.8 billion against $15.21 billion expected, and total revenue growth of 36-40%.",
+      "The bill: negative free cash flow of $24.4 billion in the quarter, with negative $5 billion seen for the second half of fiscal 2027, and RPO of $638 billion, down from $664 billion in Q1 and below the $691.83 billion consensus.",
+      "The shares rose 9.86% to $108.32, the S&P 500's best performer and their biggest gain since November 23; they had closed 44.43% lower for the year before the report.",
+      "Cloudflare rose 10.27% after a seven-year artificial-intelligence agreement worth more than $8.6 billion; the Philadelphia semiconductor index closed 0.52% at 8,840.19 after being up as much as 2.7% intraday."
+     ],
+     "d": "Oracle proved demand is there — revenue beat, $42 billion of new contracts, cloud guided up 75-81% — but its stock gain was the only one of size, and the cash burn is the other side of the AI trade.",
+     "news": [
+      {
+       "time": "12/14 after close",
+       "fact": "Oracle reported Q2 FY27 adjusted EPS of $2.04 against $1.89 expected and revenue of $22.1 billion, up 38% from a year earlier, against $21.32 billion expected; cloud revenue jumped 80% to $14.3 billion, with cloud infrastructure up 146% to $10.0 billion.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+      },
+      {
+       "time": "12/14",
+       "fact": "Oracle said that new cloud infrastructure contracts from Google, Meta and other customers totaled $42 billion in the quarter; it is forecasting cloud revenue of between 75% and 81%, equaling revenue of about $15.8 billion against $15.21 billion expected, and called for annual revenue growth of 36% to 40%.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+      },
+      {
+       "time": "12/14",
+       "fact": "Oracle said it had $24.4 billion in negative free cash flow in the quarter but sees negative $5 billion for the second half of fiscal 2027; it reported $638 billion in remaining performance obligations, down about 4% from $664 billion in the previous quarter and below the $691.83 billion consensus.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Oracle rose 9.86% to $108.32, its biggest percentage rise since November 23 and the best performance in the S&P 500.",
+       "src": "Reuters",
+       "u": "https://virginiabusiness.com/oracle-jumps-but-us-stocks-close-down-as-energy-shares-weigh"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Oracle closed at $108.32, up 9.86% on the day and 44.43% lower for the year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ORCL/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "Cloudflare rose 10.27 percent after securing a seven-year artificial intelligence agreement worth more than 8.6 billion dollars.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The PHLX semiconductor index closed at 8,840.19, down 0.52% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ESOX/history"
+      },
+      {
+       "time": "12/14",
+       "fact": "Oracle said in October that its free cash flow will turn positive again in the second half of the 2028 fiscal year.",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+      }
+     ]
+    },
+    {
+     "t": "④ Oil Hit a Four-Month Low and Energy Led the Sellers",
+     "steps": [
+      "Brent fell 1.90% to $83.17 and WTI fell 1.86% to $76.08, both their lowest closes in four months and their third session in technically oversold territory.",
+      "The weight was demand and supply, not war: the IEA sees a global surplus in 2027, and China's November refinery throughput fell 3.1% from a year earlier while crude imports rose, a 2.24 million b/d implied stock build.",
+      "Even so, attacks on shipping continued: a drone hit a tanker near Iraq's Basra oil port and a projectile struck an LNG carrier in the Strait of Hormuz, and the market barely bid the risk.",
+      "The energy ETF (XLE) fell 2.26% to $56.96, the worst of the 11 sectors; materials 2.24% and industrials 1.83% followed, and energy is 8.45% lower for December."
+     ],
+     "d": "Oil's slide to a four-month low — a 2027 glut and weak Chinese refining outweighing tanker attacks — took energy down 2.3% and kept the TSX's energy names under pressure.",
+     "news": [
+      {
+       "time": "12/15",
+       "fact": "Oil prices fell about two per cent to a four-month low on Tuesday as worries about economic growth and lower energy demand offset threats to shipping in the Middle East; Brent futures fell US$1.61, or 1.9 per cent, to settle at US$83.17 a barrel, while US West Texas Intermediate crude fell US$1.44, or 1.9 per cent, to settle at US$76.08.",
+       "src": "Reuters",
+       "u": "https://www.asiaone.com/money/oil-prices-fall-four-month-low-demand-worries-outweigh-shipping-threats"
+      },
+      {
+       "time": "12/15",
+       "fact": "Those were the lowest closes for Brent since Aug 6 and for WTI since Aug 5, and kept both crude benchmarks in technically oversold territory for a third day in a row for the first time since July.",
+       "src": "Reuters",
+       "u": "https://www.asiaone.com/money/oil-prices-fall-four-month-low-demand-worries-outweigh-shipping-threats"
+      },
+      {
+       "time": "12/15",
+       "fact": "China's November oil throughput fell from a year earlier, while its crude imports surged, leading to a jump in the implied stock build, Reuters calculations based on official data showed on Tuesday.",
+       "src": "Reuters",
+       "u": "https://www.asiaone.com/money/oil-prices-fall-four-month-low-demand-worries-outweigh-shipping-threats"
+      },
+      {
+       "time": "12/15",
+       "fact": "Oil prices fell to a four-month low. West Texas Intermediate crude for January delivery declined 1.44 U.S. dollars toward 76.08 dollars a barrel, while Brent crude for February delivery lost 1.61 dollars, or 1.9 percent, to settle at 83.17 dollars a barrel, as concerns about weakening demand and a supply surplus next year outweighed shipping risks in the Middle East.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/11",
+       "fact": "The IEA reduced its supply outlook, saying the world oil market is likely to see a smaller surplus in 2027 than previously thought after attacks on energy infrastructure.",
+       "src": "Reuters via Globe and Mail",
+       "u": "https://www.theglobeandmail.com/investing/article-oil-falls-almost-5-after-us-house-vote-to-curb-iran-war-netanyahu/"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, down 2.26% on the day and 8.45% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The materials ETF (XLB) closed at $48.00, down 2.24% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The industrials ETF (XLI) closed at $159.19, down 1.83% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLI/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Brent's February contract settled at $83.17, down 1.90% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BZ%3DF/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "WTI's January contract settled at $76.08, down 1.86% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CL%3DF/history"
+      }
+     ]
+    },
+    {
+     "t": "⑤ Toronto Fell Less Because Shopify and Gold Held",
+     "steps": [
+      "The TSX fell 0.50% to 34,221, a fourth straight loss and its lowest close in nearly five months.",
+      "Energy was the drag: the sector fell 2.82%, with Canadian Natural -3.91% to C$61 and Enbridge -1.52% to C$66.",
+      "Technology rose 1.2% with Shopify +2.60% to C$243 and BlackBerry up 4.8%, and materials gained 0.3% as gold rose 1.1% and silver 2.1%.",
+      "The banks were lower but orderly: RBC -0.54% to C$256 and TD +0.02% to C$153; USD/CAD rose 0.33% to 1.4427."
+     ],
+     "d": "Toronto fell less than New York because Shopify and gold miners offset the energy slide: the TSX is +7.91% for the year against +0.70% for the S&P 500.",
+     "news": [
+      {
+       "time": "12/15",
+       "fact": "The S&P/TSX composite index closed down 173.07 points, or 0.50 per cent, at 34,220.90 on Tuesday, Dec. 15, as energy and bank stocks fell while Shopify gained; energy names were among the biggest drags: Canadian Natural Resources fell 3.94 per cent to $61.22 and Suncor Energy lost 2.00 per cent to $91.01, and Enbridge slid 1.49 per cent to $66.13.",
+       "src": "Canada News Media",
+       "u": "https://canadanewsmedia.ca/tsx-closes-down-173-points-as-energy-stocks-slide/"
+      },
+      {
+       "time": "12/15",
+       "fact": "The S&P/TSX composite index fell for a fourth straight session on Tuesday, closing down 173.07 points, or 0.50%, at 34,220.90 as weakness in energy and bank stocks outweighed gains in select technology and precious metals-related names; the composite remains up 8.5% so far in 2026.",
+       "src": "Trading Dashboard",
+       "u": "https://tradingdashboard.com/en/news/tsx-slips-as-oil-hits-fourmonth-low"
+      },
+      {
+       "time": "12/15",
+       "fact": "Canada's main stock index fell 0.5% to 34,220.90 on Tuesday afternoon, dragged down by a 2.82% drop in energy shares as oil prices touched a four-month low; the downturn pushed the broader index to its lowest level in nearly five months; energy losses offset gains in technology and materials sectors, where gold rose 1.1% and silver advanced 2.1%.",
+       "src": "IUX24",
+       "u": "https://www.iux24.com/news/tsx-falls-as-oil-prices-hit-four-month-low-and-energy-shares-drop-20261215/"
+      },
+      {
+       "time": "12/15",
+       "fact": "Technology stocks led the gain, adding 1.2%, with Shopify and Blackberry gaining 2.6% and 4.8%, respectively; another bright spot was the materials sector, which gained 0.3%, held up by gains in precious metals; gold rose 1.1%, while silver advanced 2.1%.",
+       "src": "Reuters",
+       "u": "https://www.reuters.com/markets/europe/tsx-futures-advance-lifted-by-precious-metals-2026-12-15/"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P/TSX Composite closed at 34,220.90, down 0.50% from 34,393.97 on 12/14.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "Shopify closed at C$242.97, up 2.60%, Enbridge at C$66.11, down 1.52%, and Canadian Natural Resources at C$61.24, down 3.91%.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SHOP.TO/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "RBC closed at C$256.04, down 0.54%, and TD closed at C$153.31, up 0.02%.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RY.TO/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "USD/CAD closed at 1.4427, up 0.33% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CAD%3DX/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The technology ETF (XLK) closed at $152.00, down 0.78% on the day.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, down 2.26% on the day and 8.45% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The materials ETF (XLB) closed at $48.00, down 2.24% on the day and 7.41% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history"
+      }
+     ]
+    }
+   ]
+  },
+  "mtd": {
+   "h": "December Is a Broad Drawdown, and All 11 Sectors Are Red",
+   "d": "The S&P 500 is 6.14% lower for the month at 6,893.46, the Nasdaq 5.61% lower and the TSX 2.09% lower; all 11 sectors are lower and gold is the only one of the big commodities still up.",
+   "badges": [],
+   "c1": "<p>December is a broad drawdown with no sector left standing. The S&amp;P 500 is 6.14% lower at 6,893.46, the Nasdaq 5.61% lower, the Russell 2000 6.02% lower and the TSX 2.09% lower at 34,221. All 11 sectors are lower for the month: real estate 0.41% (XLRE) and communications 1.14% (XLC) hold up best, while energy 8.45% (XLE), materials 7.41% (XLB) and financials 7.14% (XLF) lead the decline. The month's best close was 7,405.98 on 12/3 and the S&amp;P has lost 6.92% since. Treasuries barely moved: the 10-year is 9bp lower at 4.84% and the 2-year 7bp lower at 4.67%, leaving 2s10s at 17bp, while the dollar index is 1.31% higher at 105.81. Gold is 1.97% higher at $3,738.10 on the February contract, the only one of the four up; Brent is 8.04% lower and bitcoin 24.90% lower.</p>",
+   "c4": "<ul class='play'><li><b>All 11 sectors are red.</b> Real estate 0.41% and communications 1.14% are the least bad; energy 8.45%, materials 7.41% and financials 7.14% are the worst.</li><li><b>The 10-year fell 9bp, the 2-year 7bp.</b> 2s10s is at 17bp while the dollar rose 1.31%.</li><li><b>Gold is December's only winning commodity.</b> It is up 1.97% while crude and bitcoin fell.</li><li><b>The S&amp;P's December high was 7,405.98 on 12/3.</b> The index is 6.92% below it and 6.14% lower for the month.</li></ul>",
+   "kpi": [
+    [
+     "S&P",
+     "6,893.46",
+     "-6.14%",
+     0
+    ],
+    [
+     "Nasdaq",
+     "23,106",
+     "-5.61%",
+     0
+    ],
+    [
+     "10Y",
+     "4.84%",
+     "-9bp",
+     1
+    ],
+    [
+     "Brent",
+     "$83.17",
+     "-8.04%",
+     0
+    ]
+   ],
+   "tbl": [
+    [
+     "S&P",
+     "7,344.73",
+     "6,893.46",
+     "-6.14%"
+    ],
+    [
+     "Nasdaq",
+     "24,479.21",
+     "23,106.43",
+     "-5.61%"
+    ],
+    [
+     "10Y",
+     "4.93%",
+     "4.84%",
+     "-9bp"
+    ],
+    [
+     "WTI",
+     "$82.40",
+     "$76.08",
+     "-7.67%"
+    ],
+    [
+     "Brent",
+     "$90.44",
+     "$83.17",
+     "-8.04%"
+    ],
+    [
+     "Gold",
+     "$3,665.80",
+     "$3,738.10",
+     "+1.97%"
+    ]
+   ],
+   "labels": [
+    "11/30",
+    "12/1",
+    "12/2",
+    "12/3",
+    "12/4",
+    "12/7",
+    "12/8",
+    "12/9",
+    "12/10",
+    "12/11",
+    "12/14",
+    "12/15"
+   ],
+   "data": [
+    7344.73,
+    7404.2,
+    7401.26,
+    7405.98,
+    7297.07,
+    7222.54,
+    7257.08,
+    7258.07,
+    7046.57,
+    7066.17,
+    6984.58,
+    6893.46
+   ],
+   "chains": [
+    {
+     "t": "① December's Slide Took Out the Last Green Sector",
+     "main": 1,
+     "steps": [
+      "The S&amp;P 500 is 6.14% lower at 6,893.46, the Nasdaq 5.61% lower at 23,106.43, the Russell 2000 6.02% lower and the TSX 2.09% lower at 34,221.",
+      "All 11 S&amp;P sectors are lower for December: real estate 0.41% (XLRE) and communications 1.14% (XLC) hold up best, while energy 8.45% (XLE), materials 7.41% (XLB) and financials 7.14% (XLF) lead the decline.",
+      "The S&amp;P 500 peaked for the month at 7,405.98 on 12/3 and has since lost 6.92%.",
+      "The average stock is still doing better than the index: RSP -4.71% against SPY -6.05%, a 1.34pp gap.",
+      "December has five up sessions and six down; the worst is 12/10's 2.91% slide, the best 12/1's 0.81% gain."
+     ],
+     "d": "December is a broad drawdown — all 11 sectors are lower and energy, materials and financials lead — but the equal-weighted index is still holding up better than the cap-weighted one.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 closed at 6,893.46, down 6.14% from its 11/30 level of 7,344.73.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Nasdaq Composite closed at 23,106.43, down 5.61% from 24,479.21 on 11/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Russell 2000 closed at 2,585.55, down 6.02% from 2,751.26 on 11/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P/TSX Composite closed at 34,220.90, down 2.09% from 34,950.81 on 11/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history"
+      },
+      {
+       "time": "12/03 close",
+       "fact": "The S&P 500 closed at 7,405.98 on 12/3, its highest close in December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The real estate ETF (XLRE) closed at $43.51, down 0.41% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLRE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The communications ETF (XLC) closed at $108.01, down 1.14% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, down 8.45% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The materials ETF (XLB) closed at $48.00, down 7.41% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The financials ETF (XLF) closed at $52.81, down 7.14% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The equal-weight S&P 500 ETF (RSP) closed at $207.44, down 4.71% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RSP/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "SPY closed at $688.57, down 6.05% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SPY/history"
+      }
+     ]
+    },
+    {
+     "t": "② December's Curve Flattened as the Dollar Rose",
+     "steps": [
+      "The 10-year yield is 9bp lower at 4.84%, the 2-year 7bp lower at 4.67% and the 30-year 7bp lower at 5.24%.",
+      "2s10s has flattened from 19bp to 17bp and 2s30s is back at 57bp, unchanged from 11/30.",
+      "The dollar index is 1.31% higher at 105.81 while the S&P is 6.14% lower.",
+      "The Fed's 12/9 hike is inside the month; the same meeting's dots put two more hikes in 2027, and the dollar is where that shows."
+     ],
+     "d": "December's rate move is a lower long end and a slightly flatter curve: the hawkish repricing is in the dollar, not in the 10-year.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The 10-year Treasury yield is 9bp lower at 4.84%, the 2-year 7bp lower at 4.67% and the 30-year 7bp lower at 5.24% since 11/30.",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The dollar index closed at 105.81, up 1.31% for December.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
+      },
+      {
+       "time": "12/09",
+       "fact": "The Fed raised rates a quarter point on 12/9 and projected two more quarter-point increases for 2027.",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html"
+      }
+     ]
+    },
+    {
+     "t": "③ Gold Is December's Only Winning Commodity",
+     "steps": [
+      "Gold is 1.97% higher at $3,738.10 on the February contract.",
+      "Brent is 8.04% lower at $83.17, against its 11/30 base of $90.44.",
+      "WTI is 7.67% lower at $76.08 and bitcoin 24.90% lower at $44,234.39.",
+      "The dollar is 1.31% higher, which normally argues against gold; December is the exception."
+     ],
+     "d": "Among the four, gold is the only one up: both crude benchmarks and bitcoin are lower, and the dollar rose as well.",
+     "news": [
+      {
+       "time": "12/15 settle",
+       "fact": "The February COMEX gold contract settled at $3,738.10, up 1.97% from its 11/30 base of $3,665.80.",
+       "src": "Kats Grain (COMEX)",
+       "u": "https://www.katsgrain.com/index.cfm?show=62&subtype=59"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "Brent's February contract settled at $83.17, down 8.04% from its 11/30 base of $90.44.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "WTI settled at $76.08, down 7.67% from its 11/30 base of $82.40.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 17:00 ET",
+       "fact": "Bitcoin traded at $44,234.39, down 24.90% from its 11/30 level of $58,898.77.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history"
+      }
+     ]
+    }
+   ]
+  },
+  "qtd": {
+   "h": "Q4's Tech Drawdown Breaks the November Low",
+   "d": "The S&P 500 is 9.91% below its 9/30 base, the Nasdaq 13.98%; five of 11 sectors are still higher, led by staples, while technology is 22.35% lower.",
+   "badges": [],
+   "c1": "<p>Q4 is a technology drawdown, and the average stock is still roughly flat. The S&amp;P 500 is 9.91% below its 9/30 base at 6,893.46, the Nasdaq 13.98% below at 23,106.43 and the Russell 2000 7.56% lower; the TSX is 2.88% lower at 34,221. Five of 11 sectors are still higher, led by staples +9.06% (XLP), real estate +6.36% (XLRE) and utilities +6.21% (XLU), while technology 22.35% (XLK), energy 7.38% (XLE) and industrials 4.67% (XLI) are down, and communications 2.67% (XLC), financials 1.10% (XLF) and materials 1.44% (XLB) are also below the line. The 11/20 low of 6,910.39 gave way: the S&amp;P closed at 6,893.46, 0.24% below it. The 10-year is 45bp lower at 4.84%, the 2-year 21bp lower at 4.67% and the 30-year 40bp lower at 5.24%; 2s10s has flattened from 41bp to 17bp. Brent is 6.93% lower on a roll-adjusted base, WTI 13.37%, gold 11.36% and the dollar index 4.29% higher.</p>",
+   "c4": "<ul class='play'><li><b>Five sectors are above their 9/30 levels.</b> Staples +9.06%, real estate +6.36% and utilities +6.21% lead; technology 22.35%, energy 7.38% and industrials 4.67% are down.</li><li><b>The 11/20 low of 6,910.39 broke.</b> The S&amp;P closed at 6,893.46, 0.24% below it with 11 sessions left; the calendar has the ECB and Bank of England on 12/17, the Bank of Japan on 12/18 and the FOMC minutes on 12/30.</li><li><b>The 10-year is 45bp lower.</b> The long end paid the most and 2s10s flattened 24bp.</li><li><b>The average stock is not in a drawdown.</b> RSP -0.28% for the quarter against -9.71% for SPY.</li></ul>",
+   "kpi": [
+    [
+     "S&P",
+     "6,893.46",
+     "-9.91%",
+     0
+    ],
+    [
+     "Nasdaq",
+     "23,106",
+     "-13.98%",
+     0
+    ],
+    [
+     "10Y",
+     "4.84%",
+     "-45bp",
+     1
+    ],
+    [
+     "Brent",
+     "$83.17",
+     "-6.93%",
+     0
+    ]
+   ],
+   "tbl": [
+    [
+     "S&P",
+     "7,651.54",
+     "6,893.46",
+     "-9.91%"
+    ],
+    [
+     "Nasdaq",
+     "26,861.06",
+     "23,106.43",
+     "-13.98%"
+    ],
+    [
+     "10Y",
+     "5.29%",
+     "4.84%",
+     "-45bp"
+    ],
+    [
+     "WTI",
+     "$87.82",
+     "$76.08",
+     "-13.37%"
+    ],
+    [
+     "Brent",
+     "$89.36",
+     "$83.17",
+     "-6.93%"
+    ],
+    [
+     "Gold",
+     "$4,217.01",
+     "$3,738.10",
+     "-11.36%"
+    ]
+   ],
+   "labels": [
+    "9/30",
+    "10/1",
+    "10/2",
+    "10/5",
+    "10/6",
+    "10/7",
+    "10/8",
+    "10/9",
+    "10/12",
+    "10/13",
+    "10/14",
+    "10/15",
+    "10/16",
+    "10/19",
+    "10/20",
+    "10/21",
+    "10/22",
+    "10/23",
+    "10/26",
+    "10/27",
+    "10/28",
+    "10/29",
+    "10/30",
+    "11/2",
+    "11/3",
+    "11/4",
+    "11/5",
+    "11/6",
+    "11/9",
+    "11/10",
+    "11/11",
+    "11/12",
+    "11/13",
+    "11/16",
+    "11/17",
+    "11/18",
+    "11/19",
+    "11/20",
+    "11/23",
+    "11/24",
+    "11/25",
+    "11/27",
+    "11/30",
+    "12/1",
+    "12/2",
+    "12/3",
+    "12/4",
+    "12/7",
+    "12/8",
+    "12/9",
+    "12/10",
+    "12/11",
+    "12/14",
+    "12/15"
+   ],
+   "data": [
+    7651.54,
+    7666.45,
+    7722.72,
+    7773.95,
+    7818.93,
+    7801.77,
+    7765.36,
+    7811.54,
+    7807.24,
+    7805.45,
+    7718.94,
+    7744.06,
+    7659.44,
+    7690.73,
+    7712.57,
+    7757.17,
+    7663.43,
+    7623.68,
+    7676.77,
+    7722.6,
+    7743.98,
+    7720.39,
+    7580.07,
+    7541.4,
+    7568.92,
+    7688.62,
+    7353.73,
+    7376.86,
+    7549.94,
+    7520.93,
+    7619.38,
+    7592.4,
+    7561.67,
+    7416.59,
+    7340.53,
+    7323.63,
+    7175.83,
+    6910.39,
+    7237.17,
+    7201.09,
+    7182.78,
+    7297.49,
+    7344.73,
+    7404.2,
+    7401.26,
+    7405.98,
+    7297.07,
+    7222.54,
+    7257.08,
+    7258.07,
+    7046.57,
+    7066.17,
+    6984.58,
+    6893.46
+   ],
+   "chains": [
+    {
+     "t": "① Q4 Is a Tech Drawdown and the Cushion Is Gone",
+     "main": 1,
+     "steps": [
+      "The S&amp;P 500 is 9.91% below its 9/30 base at 6,893.46, the Nasdaq 13.98% below at 23,106.43 and the Russell 2000 7.56% lower; the TSX is 2.88% lower at 34,221.",
+      "Technology is 22.35% lower (XLK $152.00); energy 7.38% (XLE $56.96), industrials 4.67% (XLI $159.19), communications 2.67% (XLC $108.01), financials 1.10% and materials 1.44% are also below the line, leaving five of 11 sectors higher.",
+      "Staples +9.06% (XLP $87.90), real estate +6.36% (XLRE $43.51), utilities +6.21% (XLU $41.89), health +4.44% (XLV $175.89) and consumer discretionary +4.43% (XLY $113.66) are the five that remain up.",
+      "The 11/20 low of 6,910.39 gave way; the S&amp;P closed at 6,893.46, 0.24% below it.",
+      "The equal-weight S&amp;P 500 (RSP) -0.28% for the quarter against SPY -9.71%: the drawdown is in the megacaps, not in the average stock.",
+      "The quarter has 11 trading sessions left; the calendar has the ECB and Bank of England on 12/17, the Bank of Japan on 12/18 and the FOMC minutes on 12/30, with Q4 earnings season starting in mid-January."
+     ],
+     "d": "The quarter's damage is still technology's; energy, industrials and communications have slipped below the line too, leaving five sectors up, and the S&amp;P is now below its 11/20 floor.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 closed at 6,893.46, down 9.91% from its 9/30 level of 7,651.54.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Nasdaq Composite closed at 23,106.43, down 13.98% from 26,861.06 on 9/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The technology ETF (XLK) closed at $152.00, down 22.35% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, down 7.38% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The industrials ETF (XLI) closed at $159.19, down 4.67% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLI/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The communications ETF (XLC) closed at $108.01, down 2.67% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The financials ETF (XLF) closed at $52.81, down 1.10% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The materials ETF (XLB) closed at $48.00, down 1.44% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The staples ETF (XLP) closed at $87.90, up 9.06% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLP/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The real estate ETF (XLRE) closed at $43.51, up 6.36% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLRE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The utilities ETF (XLU) closed at $41.89, up 6.21% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The health ETF (XLV) closed at $175.89, up 4.44% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLV/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The consumer discretionary ETF (XLY) closed at $113.66, up 4.43% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLY/history"
+      },
+      {
+       "time": "11/20 close",
+       "fact": "The S&P 500 closed at 6,910.39 on 11/20, its lowest close of the quarter; it closed at 6,893.46 on 12/15, 0.24% below that level.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The equal-weight S&P 500 ETF (RSP) closed at $207.44, down 0.28% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RSP/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "SPY closed at $688.57, down 9.71% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SPY/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Russell 2000 closed at 2,585.55, down 7.56% from its 9/30 level of 2,796.86.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P/TSX Composite closed at 34,220.90, down 2.88% from 35,235.90 on 9/30.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history"
+      },
+      {
+       "time": "12/15",
+       "fact": "The Federal Reserve's December calendar lists the FOMC minutes for its December 8-9 meeting for release on 12/30 at 2:00 p.m. ET.",
+       "src": "Federal Reserve",
+       "u": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      },
+      {
+       "time": "12/15",
+       "fact": "The ECB's Governing Council holds its December monetary policy meeting on 16-17 December, followed by a press conference on 12/17.",
+       "src": "European Central Bank",
+       "u": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+      },
+      {
+       "time": "12/15",
+       "fact": "The Bank of England's next Monetary Policy Committee announcement is 17 December 2026.",
+       "src": "Bank of England",
+       "u": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+      },
+      {
+       "time": "12/15",
+       "fact": "The Bank of Japan's Monetary Policy Meeting is scheduled for 17-18 December 2026.",
+       "src": "Bank of Japan",
+       "u": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+      }
+     ]
+    },
+    {
+     "t": "② Q4's Bond Bid Survived a Hike",
+     "steps": [
+      "The 10-year is 45bp lower at 4.84%, the 30-year 40bp lower at 5.24% and the 2-year 21bp lower at 4.67%.",
+      "2s10s has flattened from 41bp to 17bp and 2s30s from 76bp to 57bp.",
+      "The long end paid the most: 45bp at the 10-year against 21bp at the 2-year.",
+      "The 12/9 hike is behind; the next test is the 12/30 minutes and the 2027 dot path."
+     ],
+     "d": "The quarter's bond rally came with a hike in it: 2s10s is 24bp flatter and the long end did the heavy lifting.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The 10-year Treasury yield is 45bp lower at 4.84%, the 2-year 21bp lower at 4.67% and the 30-year 40bp lower at 5.24% since 9/30.",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+       "time": "12/09",
+       "fact": "The Fed raised rates a quarter point on 12/9; its minutes are due on 12/30.",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html"
+      }
+     ]
+    },
+    {
+     "t": "③ Brent Held Better Than the Rest of the Block",
+     "steps": [
+      "Brent is 6.93% lower at $83.17 on a roll-adjusted base; WTI is 13.37% lower at $76.08.",
+      "Gold is 11.36% lower at $3,738.10 on the February contract, and bitcoin 47.06% lower at $44,234.39.",
+      "The dollar index is 4.29% higher at 105.81.",
+      "The quarter's Brent roll runs three contracts: December at $117.64 on 10/30, January at $95.66 on 11/30, and February — the front month — settled at $83.17 on 12/15."
+     ],
+     "d": "Brent held better than the rest of the block: WTI, gold and bitcoin lost more, and the dollar rose on top of it.",
+     "news": [
+      {
+       "time": "12/15 settle",
+       "fact": "Brent's February contract settled at $83.17, down 6.93% from the quarter's roll-adjusted 9/30 base of $89.36.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "WTI's January contract settled at $76.08, down 13.37% from its 9/30 base of $87.82.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "The February COMEX gold contract settled at $3,738.10, down 11.36% from the quarter's roll-adjusted base of $4,217.01.",
+       "src": "Kats Grain (COMEX)",
+       "u": "https://www.katsgrain.com/index.cfm?show=62&subtype=59"
+      },
+      {
+       "time": "12/15 17:00 ET",
+       "fact": "Bitcoin traded at $44,234.39, down 47.06% from its 9/30 level of $83,553.85.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The dollar index closed at 105.81, up 4.29% for the quarter.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
+      },
+      {
+       "time": "10/30",
+       "fact": "December Brent settled at $117.64 on 10/30 and the January contract at $113.43 that day.",
+       "src": "CNBC (Reuters)",
+       "u": "https://www.cnbc.com/2026/10/30/oil-rises-on-supply-concerns-as-houthis-attack-saudi-arabia.html"
+      },
+      {
+       "time": "11/30",
+       "fact": "The January Brent contract expired at $95.66 on 11/30; the February contract settled at $90.44.",
+       "src": "Reuters via CNA",
+       "u": "https://www.channelnewsasia.com/business/oil-falls-and-marks-first-monthly-loss-june-middle-east-exports-6591711"
+      }
+     ]
+    }
+   ]
+  },
+  "ytd": {
+   "h": "Energy Still Leads, and Toronto Beat New York",
+   "d": "The S&P 500 is +0.70% for the year, the TSX +7.91% and the Russell 2000 +4.18%; energy +27.40% leads and communications -8.25% is the worst sector.",
+   "badges": [],
+   "c1": "<p>2026 is still a positive year for the S&amp;P and now slightly negative for the Nasdaq. The S&amp;P 500 is 0.70% higher at 6,893.46 after peaking at +14.22% on 10/6, keeping under a tenth of the year's best gain; the Nasdaq is -0.58%, the Russell 2000 +4.18% and the TSX +7.91%, the best of the four. Seven sectors are ahead of the index, led by energy +27.40% (XLE), health +13.62% (XLV) and staples +13.16% (XLP); communications -8.25% (XLC) is the worst, and consumer discretionary -4.82% (XLY), financials -3.58% (XLF) and utilities -1.87% (XLU) are also below the index. The 10-year is 66bp higher at 4.84%, the 30-year 40bp higher and the 2-year 120bp higher; 2s10s has flattened from 71bp to 17bp. Gold is 14.51% lower at $3,738.10 and bitcoin 49.45% lower, while Brent is 44.57% higher and WTI 32.50% higher; the dollar index is 7.66% higher.</p>",
+   "c4": "<ul class='play'><li><b>Energy is still the year's leader.</b> +27.40%, far ahead of the index.</li><li><b>The Nasdaq gave back its year.</b> It is 16.28% below its 10/6 record.</li><li><b>The 2-year is 120bp higher.</b> That is the year's tightening bill; the 10-year added 66bp.</li><li><b>Gold and bitcoin failed as hedges.</b> They fell 14.51% and 49.45% against a +0.70% index.</li></ul>",
+   "kpi": [
+    [
+     "S&P",
+     "6,893.46",
+     "+0.70%",
+     1
+    ],
+    [
+     "Nasdaq",
+     "23,106",
+     "-0.58%",
+     0
+    ],
+    [
+     "10Y",
+     "4.84%",
+     "+66bp",
+     0
+    ],
+    [
+     "Brent",
+     "$83.17",
+     "+44.57%",
+     1
+    ]
+   ],
+   "tbl": [
+    [
+     "S&P",
+     "6,845.50",
+     "6,893.46",
+     "+0.70%"
+    ],
+    [
+     "Nasdaq",
+     "23,241.99",
+     "23,106.43",
+     "-0.58%"
+    ],
+    [
+     "10Y",
+     "4.18%",
+     "4.84%",
+     "+66bp"
+    ],
+    [
+     "WTI",
+     "$57.42",
+     "$76.08",
+     "+32.50%"
+    ],
+    [
+     "Brent",
+     "$57.53",
+     "$83.17",
+     "+44.57%"
+    ],
+    [
+     "Gold",
+     "$4,372.53",
+     "$3,738.10",
+     "-14.51%"
+    ]
+   ],
+   "labels": [
+    "12/31",
+    "3/31",
+    "6/30",
+    "8/13",
+    "9/29",
+    "9/30",
+    "10/1",
+    "10/2",
+    "10/5",
+    "10/6",
+    "10/7",
+    "10/8",
+    "10/9",
+    "10/12",
+    "10/13",
+    "10/14",
+    "10/15",
+    "10/16",
+    "10/19",
+    "10/20",
+    "10/21",
+    "10/22",
+    "10/23",
+    "10/26",
+    "10/27",
+    "10/28",
+    "10/29",
+    "10/30",
+    "11/2",
+    "11/3",
+    "11/4",
+    "11/5",
+    "11/6",
+    "11/9",
+    "11/10",
+    "11/11",
+    "11/12",
+    "11/13",
+    "11/16",
+    "11/17",
+    "11/18",
+    "11/19",
+    "11/20",
+    "11/23",
+    "11/24",
+    "11/25",
+    "11/27",
+    "11/30",
+    "12/1",
+    "12/2",
+    "12/3",
+    "12/4",
+    "12/7",
+    "12/8",
+    "12/9",
+    "12/10",
+    "12/11",
+    "12/14",
+    "12/15"
+   ],
+   "data": [
+    6845.5,
+    6528.52,
+    7499.36,
+    7798.99,
+    7670.84,
+    7651.54,
+    7666.45,
+    7722.72,
+    7773.95,
+    7818.93,
+    7801.77,
+    7765.36,
+    7811.54,
+    7807.24,
+    7805.45,
+    7718.94,
+    7744.06,
+    7659.44,
+    7690.73,
+    7712.57,
+    7757.17,
+    7663.43,
+    7623.68,
+    7676.77,
+    7722.6,
+    7743.98,
+    7720.39,
+    7580.07,
+    7541.4,
+    7568.92,
+    7688.62,
+    7353.73,
+    7376.86,
+    7549.94,
+    7520.93,
+    7619.38,
+    7592.4,
+    7561.67,
+    7416.59,
+    7340.53,
+    7323.63,
+    7175.83,
+    6910.39,
+    7237.17,
+    7201.09,
+    7182.78,
+    7297.49,
+    7344.73,
+    7404.2,
+    7401.26,
+    7405.98,
+    7297.07,
+    7222.54,
+    7257.08,
+    7258.07,
+    7046.57,
+    7066.17,
+    6984.58,
+    6893.46
+   ],
+   "chains": [
+    {
+     "t": "① Energy Still Leads, and the Year Is Still Positive",
+     "main": 1,
+     "steps": [
+      "The S&amp;P is 0.70% higher for the year after peaking at +14.22% on 10/6, keeping under a tenth of the year's best gain.",
+      "Seven sectors are ahead of the index, led by energy +27.40% (XLE), health +13.62% (XLV) and staples +13.16% (XLP).",
+      "Communications -8.25% (XLC) is the biggest loser; consumer discretionary -4.82% (XLY), financials -3.58% (XLF) and utilities -1.87% (XLU) are also below the line.",
+      "The Nasdaq is -0.58% for the year and 16.28% below its 10/6 record of 27,599.79; the Russell 2000 is 4.18% higher and the TSX 7.91% higher, the best of the four."
+     ],
+     "d": "The year's lead is energy's, not AI's: the S&amp;P kept under a tenth of its best gain, and energy, health and staples are all well ahead of the index.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The S&P 500 closed at 6,893.46, up 0.70% from its 2025 close of 6,845.50, after peaking at 7,818.93 on 10/6.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Nasdaq Composite closed at 23,106.43, down 0.58% this year and 16.28% below its 10/6 record of 27,599.79.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The energy ETF (XLE) closed at $56.96, up 27.40% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The health ETF (XLV) closed at $175.89, up 13.62% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLV/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The staples ETF (XLP) closed at $87.90, up 13.16% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLP/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The communications ETF (XLC) closed at $108.01, down 8.25% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The consumer discretionary ETF (XLY) closed at $113.66, down 4.82% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLY/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The financials ETF (XLF) closed at $52.81, down 3.58% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The utilities ETF (XLU) closed at $41.89, down 1.87% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The S&P/TSX Composite closed at 34,220.90, up 7.91% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The Russell 2000 closed at 2,585.55, up 4.18% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      }
+     ]
+    },
+    {
+     "t": "② The Year's Bill Is at the Front End",
+     "steps": [
+      "The 10-year is 66bp higher at 4.84%, the 30-year 40bp higher at 5.24% and the 2-year 120bp higher at 4.67%.",
+      "2s10s has flattened from 71bp to 17bp and 2s30s from 137bp to 57bp.",
+      "The 2-year's 120bp is the year's tightening bill; the long end added 40bp at the 30-year and 66bp at the 10-year.",
+      "The 12/9 decision was the year's last meeting; the 2027 dots point to two more hikes."
+     ],
+     "d": "The year's rate move is a front-end story: 120bp at the 2-year against 66bp at the 10-year, and a curve 54bp flatter.",
+     "news": [
+      {
+       "time": "12/15 close",
+       "fact": "The 10-year Treasury yield is 66bp higher at 4.84% this year, the 2-year 120bp higher at 4.67% and the 30-year 40bp higher at 5.24%.",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+       "time": "12/09",
+       "fact": "The 12/9 meeting was the Fed's last of 2026, and its projections showed two more quarter-point hikes in 2027.",
+       "src": "Fortune",
+       "u": "https://finance.yahoo.com/economy/policy/articles/fed-unanimously-hikes-rates-4-191732165.html"
+      }
+     ]
+    },
+    {
+     "t": "③ Gold and Crypto Bled, Oil Held",
+     "steps": [
+      "Gold is 14.51% lower at $3,738.10 on the February contract, and bitcoin 49.45% lower at $44,234.39.",
+      "Brent is 44.57% higher at $83.17 on a roll-adjusted base, and WTI 32.50% higher at $76.08.",
+      "The dollar index is 7.66% higher at 105.81.",
+      "Gold is about 30% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
+     ],
+     "d": "Gold is 14.51% lower and bitcoin 49.45% lower while the dollar rose 7.66%: the hedges failed, and both crude benchmarks are still far above their 2025 closes.",
+     "news": [
+      {
+       "time": "12/15 settle",
+       "fact": "The February COMEX gold contract settled at $3,738.10, down 14.51% from its 2025 close of $4,372.53.",
+       "src": "Kats Grain (COMEX)",
+       "u": "https://www.katsgrain.com/index.cfm?show=62&subtype=59"
+      },
+      {
+       "time": "12/15 17:00 ET",
+       "fact": "Bitcoin traded at $44,234.39, down 49.45% from its 2025 close of $87,508.83.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history"
+      },
+      {
+       "time": "12/15 settle",
+       "fact": "Brent's February contract settled at $83.17, up 44.57% from the 2025 roll-adjusted close of $57.53; WTI settled at $76.08, up 32.50% from $57.42.",
+       "src": "Xinhua",
+       "u": "https://english.news.cn/20261216/8c021c9ac60e4c04af34063cbfb5503b/c.html"
+      },
+      {
+       "time": "12/15 close",
+       "fact": "The dollar index closed at 105.81, up 7.66% this year.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
+      },
+      {
+       "time": "01/28",
+       "fact": "Gold set a record high of $5,307 an ounce on 28 January 2026, and closed the month at $4,982.",
+       "src": "World Gold Council",
+       "u": "https://gold.org/goldhub/research/gold-market-commentary-january-2026"
+      },
+      {
+       "time": "10/05/2025",
+       "fact": "Bitcoin hit a record high above $125,000 on 5 October 2025, trading at $125,245.57.",
+       "src": "Reuters",
+       "u": "https://www.reuters.com/world/asia-pacific/bitcoin-hits-all-time-high-above-125000-2025-10-05"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "HEAT": {
+  "today": [
+   {
+    "sec": "US & Canada Indexes",
+    "items": [
+     [
+      "S&P 500",
+      "6,893",
+      "-1.30"
+     ],
+     [
+      "Nasdaq",
+      "23,106",
+      "-0.87"
+     ],
+     [
+      "Russell 2K",
+      "2,586",
+      "-1.34"
+     ],
+     [
+      "S&P/TSX",
+      "34,221",
+      "-0.50"
+     ],
+     [
+      "Equal-wt vs Cap-wt",
+      "RSP − SPY",
+      "-0.06pp"
+     ],
+     [
+      "VIX",
+      "25.40",
+      "+3.21"
+     ]
+    ]
+   },
+   {
+    "sec": "S&P Sectors (11: 0 green)",
+    "items": [
+     [
+      "Tech",
+      "—",
+      "-0.78"
+     ],
+     [
+      "Comms",
+      "—",
+      "-0.77"
+     ],
+     [
+      "ConsDisc",
+      "—",
+      "-1.53"
+     ],
+     [
+      "Financials",
+      "—",
+      "-1.58"
+     ],
+     [
+      "Health",
+      "—",
+      "-1.41"
+     ],
+     [
+      "Industrials",
+      "—",
+      "-1.83"
+     ],
+     [
+      "Staples",
+      "—",
+      "-1.29"
+     ],
+     [
+      "Energy",
+      "—",
+      "-2.26"
+     ],
+     [
+      "Utilities",
+      "—",
+      "-0.62"
+     ],
+     [
+      "Materials",
+      "—",
+      "-2.24"
+     ],
+     [
+      "RealEstate",
+      "—",
+      "-0.07"
+     ]
+    ]
+   },
+   {
+    "sec": "Bonds & Rates",
+    "items": [
+     [
+      "2Y",
+      "4.67%",
+      "-5bp"
+     ],
+     [
+      "10Y",
+      "4.84%",
+      "-2bp"
+     ],
+     [
+      "30Y",
+      "5.24%",
+      "0bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Credit & Inflation",
+    "items": [
+     [
+      "HY OAS",
+      "385bp (12/14)",
+      "+5bp"
+     ],
+     [
+      "IG OAS",
+      "101bp (12/14)",
+      "+2bp"
+     ],
+     [
+      "10Y real (TIPS)",
+      "2.78% (12/14)",
+      "-1bp"
+     ],
+     [
+      "10Y breakeven",
+      "2.07%",
+      "-1bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Commodities / Global / Crypto",
+    "items": [
+     [
+      "Brent",
+      "$83.17",
+      "-1.90"
+     ],
+     [
+      "WTI",
+      "$76.08",
+      "-1.86"
+     ],
+     [
+      "Gold fut",
+      "$3,738",
+      "+1.31"
+     ],
+     [
+      "DXY",
+      "105.81",
+      "-0.11"
+     ],
+     [
+      "BTC",
+      "$44.2k",
+      "-3.20"
+     ]
+    ]
+   }
+  ],
+  "mtd": [
+   {
+    "sec": "US & Canada Indexes",
+    "items": [
+     [
+      "S&P 500",
+      "6,893",
+      "-6.14"
+     ],
+     [
+      "Nasdaq",
+      "23,106",
+      "-5.61"
+     ],
+     [
+      "Russell 2K",
+      "2,586",
+      "-6.02"
+     ],
+     [
+      "S&P/TSX",
+      "34,221",
+      "-2.09"
+     ],
+     [
+      "Equal-wt vs Cap-wt",
+      "RSP − SPY",
+      "+1.34pp"
+     ],
+     [
+      "VIX",
+      "25.40",
+      "+15.66"
+     ]
+    ]
+   },
+   {
+    "sec": "S&P Sectors (11: 0 green)",
+    "items": [
+     [
+      "Tech",
+      "—",
+      "-6.09"
+     ],
+     [
+      "Comms",
+      "—",
+      "-1.14"
+     ],
+     [
+      "ConsDisc",
+      "—",
+      "-5.51"
+     ],
+     [
+      "Financials",
+      "—",
+      "-7.14"
+     ],
+     [
+      "Health",
+      "—",
+      "-4.04"
+     ],
+     [
+      "Industrials",
+      "—",
+      "-4.65"
+     ],
+     [
+      "Staples",
+      "—",
+      "-3.63"
+     ],
+     [
+      "Energy",
+      "—",
+      "-8.45"
+     ],
+     [
+      "Utilities",
+      "—",
+      "-3.83"
+     ],
+     [
+      "Materials",
+      "—",
+      "-7.41"
+     ],
+     [
+      "RealEstate",
+      "—",
+      "-0.41"
+     ]
+    ]
+   },
+   {
+    "sec": "Bonds & Rates",
+    "items": [
+     [
+      "2Y",
+      "4.67%",
+      "-7bp"
+     ],
+     [
+      "10Y",
+      "4.84%",
+      "-9bp"
+     ],
+     [
+      "30Y",
+      "5.24%",
+      "-7bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Credit & Inflation",
+    "items": [
+     [
+      "HY OAS",
+      "385bp (12/14)",
+      "+25bp"
+     ],
+     [
+      "IG OAS",
+      "101bp (12/14)",
+      "+5bp"
+     ],
+     [
+      "10Y real (TIPS)",
+      "2.78% (12/14)",
+      "0bp"
+     ],
+     [
+      "10Y breakeven",
+      "2.07%",
+      "-8bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Commodities / Global / Crypto",
+    "items": [
+     [
+      "Brent",
+      "$83.17",
+      "-8.04"
+     ],
+     [
+      "WTI",
+      "$76.08",
+      "-7.67"
+     ],
+     [
+      "Gold fut",
+      "$3,738",
+      "+1.97"
+     ],
+     [
+      "DXY",
+      "105.81",
+      "+1.31"
+     ],
+     [
+      "BTC",
+      "$44.2k",
+      "-24.90"
+     ]
+    ]
+   }
+  ],
+  "qtd": [
+   {
+    "sec": "US & Canada Indexes",
+    "items": [
+     [
+      "S&P 500",
+      "6,893",
+      "-9.91"
+     ],
+     [
+      "Nasdaq",
+      "23,106",
+      "-13.98"
+     ],
+     [
+      "Russell 2K",
+      "2,586",
+      "-7.56"
+     ],
+     [
+      "S&P/TSX",
+      "34,221",
+      "-2.88"
+     ],
+     [
+      "Equal-wt vs Cap-wt",
+      "RSP − SPY",
+      "+9.43pp"
+     ],
+     [
+      "VIX",
+      "25.40",
+      "+55.45"
+     ]
+    ]
+   },
+   {
+    "sec": "S&P Sectors (11: 5 green)",
+    "items": [
+     [
+      "Tech",
+      "—",
+      "-22.35"
+     ],
+     [
+      "Comms",
+      "—",
+      "-2.67"
+     ],
+     [
+      "ConsDisc",
+      "—",
+      "+4.43"
+     ],
+     [
+      "Financials",
+      "—",
+      "-1.10"
+     ],
+     [
+      "Health",
+      "—",
+      "+4.44"
+     ],
+     [
+      "Industrials",
+      "—",
+      "-4.67"
+     ],
+     [
+      "Staples",
+      "—",
+      "+9.06"
+     ],
+     [
+      "Energy",
+      "—",
+      "-7.38"
+     ],
+     [
+      "Utilities",
+      "—",
+      "+6.21"
+     ],
+     [
+      "Materials",
+      "—",
+      "-1.44"
+     ],
+     [
+      "RealEstate",
+      "—",
+      "+6.36"
+     ]
+    ]
+   },
+   {
+    "sec": "Bonds & Rates",
+    "items": [
+     [
+      "2Y",
+      "4.67%",
+      "-21bp"
+     ],
+     [
+      "10Y",
+      "4.84%",
+      "-45bp"
+     ],
+     [
+      "30Y",
+      "5.24%",
+      "-40bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Credit & Inflation",
+    "items": [
+     [
+      "HY OAS",
+      "385bp (12/14)",
+      "+73bp"
+     ],
+     [
+      "IG OAS",
+      "101bp (12/14)",
+      "+17bp"
+     ],
+     [
+      "10Y real (TIPS)",
+      "2.78% (12/14)",
+      "-15bp"
+     ],
+     [
+      "10Y breakeven",
+      "2.07%",
+      "-29bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Commodities / Global / Crypto",
+    "items": [
+     [
+      "Brent",
+      "$83.17",
+      "-6.93"
+     ],
+     [
+      "WTI",
+      "$76.08",
+      "-13.37"
+     ],
+     [
+      "Gold fut",
+      "$3,738",
+      "-11.36"
+     ],
+     [
+      "DXY",
+      "105.81",
+      "+4.29"
+     ],
+     [
+      "BTC",
+      "$44.2k",
+      "-47.06"
+     ]
+    ]
+   }
+  ],
+  "ytd": [
+   {
+    "sec": "US & Canada Indexes",
+    "items": [
+     [
+      "S&P 500",
+      "6,893",
+      "+0.70"
+     ],
+     [
+      "Nasdaq",
+      "23,106",
+      "-0.58"
+     ],
+     [
+      "Russell 2K",
+      "2,586",
+      "+4.18"
+     ],
+     [
+      "S&P/TSX",
+      "34,221",
+      "+7.91"
+     ],
+     [
+      "Equal-wt vs Cap-wt",
+      "RSP − SPY",
+      "+7.31pp"
+     ],
+     [
+      "VIX",
+      "25.40",
+      "+69.90"
+     ]
+    ]
+   },
+   {
+    "sec": "S&P Sectors (11: 7 green)",
+    "items": [
+     [
+      "Tech",
+      "—",
+      "+5.58"
+     ],
+     [
+      "Comms",
+      "—",
+      "-8.25"
+     ],
+     [
+      "ConsDisc",
+      "—",
+      "-4.82"
+     ],
+     [
+      "Financials",
+      "—",
+      "-3.58"
+     ],
+     [
+      "Health",
+      "—",
+      "+13.62"
+     ],
+     [
+      "Industrials",
+      "—",
+      "+2.62"
+     ],
+     [
+      "Staples",
+      "—",
+      "+13.16"
+     ],
+     [
+      "Energy",
+      "—",
+      "+27.40"
+     ],
+     [
+      "Utilities",
+      "—",
+      "-1.87"
+     ],
+     [
+      "Materials",
+      "—",
+      "+5.84"
+     ],
+     [
+      "RealEstate",
+      "—",
+      "+7.83"
+     ]
+    ]
+   },
+   {
+    "sec": "Bonds & Rates",
+    "items": [
+     [
+      "2Y",
+      "4.67%",
+      "+120bp"
+     ],
+     [
+      "10Y",
+      "4.84%",
+      "+66bp"
+     ],
+     [
+      "30Y",
+      "5.24%",
+      "+40bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Credit & Inflation",
+    "items": [
+     [
+      "HY OAS",
+      "385bp (12/14)",
+      "+104bp"
+     ],
+     [
+      "IG OAS",
+      "101bp (12/14)",
+      "+22bp"
+     ],
+     [
+      "10Y real (TIPS)",
+      "2.78% (12/14)",
+      "+85bp"
+     ],
+     [
+      "10Y breakeven",
+      "2.07%",
+      "-18bp"
+     ]
+    ]
+   },
+   {
+    "sec": "Commodities / Global / Crypto",
+    "items": [
+     [
+      "Brent",
+      "$83.17",
+      "+44.57"
+     ],
+     [
+      "WTI",
+      "$76.08",
+      "+32.50"
+     ],
+     [
+      "Gold fut",
+      "$3,738",
+      "-14.51"
+     ],
+     [
+      "DXY",
+      "105.81",
+      "+7.66"
+     ],
+     [
+      "BTC",
+      "$44.2k",
+      "-49.45"
+     ]
+    ]
+   }
+  ]
+ },
+ "v": 2,
+ "mode": "daily",
+ "updatedAt": "2026-12-16T09:57:27.411Z",
+ "AUTO": {
+  "v": 2,
+  "closeDate": "2026-12-15",
+  "briefFor": "2026-12-16",
+  "mode": "daily",
+  "movers": {
+   "index": [
+    {
+     "id": "spx",
+     "name": "S&P 500",
+     "close": 6893.46,
+     "day": -1.3,
+     "wtd": -2.44,
+     "mtd": -6.14,
+     "qtd": -9.91,
+     "ytd": 0.7
+    },
+    {
+     "id": "ixic",
+     "name": "Nasdaq",
+     "close": 23106.428,
+     "day": -0.87,
+     "wtd": -2.04,
+     "mtd": -5.61,
+     "qtd": -13.98,
+     "ytd": -0.58
+    },
+    {
+     "id": "rut",
+     "name": "Russell 2000",
+     "sym": "^RUT",
+     "group": "index",
+     "ccy": "USD",
+     "close": 2585.5518,
+     "day": -1.34,
+     "wtd": -2.29,
+     "mtd": -6.02,
+     "qtd": -7.56,
+     "ytd": 4.18
+    },
+    {
+     "id": "tsx",
+     "name": "S&P/TSX",
+     "sym": "^GSPTSE",
+     "group": "index",
+     "ccy": "CAD",
+     "close": 34220.9,
+     "day": -0.5,
+     "wtd": -1.41,
+     "mtd": -2.09,
+     "qtd": -2.88,
+     "ytd": 7.91
+    },
+    {
+     "id": "sox",
+     "name": "PHLX Semis",
+     "sym": "^SOX",
+     "group": "index",
+     "ccy": "USD",
+     "close": 8840.187,
+     "day": -0.52,
+     "wtd": -3.57,
+     "mtd": -6.34,
+     "qtd": -30,
+     "ytd": 24.81
+    }
+   ],
+   "breadth": [
+    {
+     "id": "spy",
+     "name": "SPY (cap-wt)",
+     "sym": "SPY",
+     "group": "breadth",
+     "ccy": "USD",
+     "close": 688.57,
+     "day": -1.27,
+     "wtd": -2.37,
+     "mtd": -6.05,
+     "qtd": -9.71,
+     "ytd": 0.98
+    },
+    {
+     "id": "rsp",
+     "name": "RSP (equal-wt)",
+     "sym": "RSP",
+     "group": "breadth",
+     "ccy": "USD",
+     "close": 207.44,
+     "day": -1.33,
+     "wtd": -2.11,
+     "mtd": -4.71,
+     "qtd": -0.28,
+     "ytd": 8.29
+    },
+    {
+     "id": "qqq",
+     "name": "QQQ",
+     "sym": "QQQ",
+     "group": "breadth",
+     "ccy": "USD",
+     "close": 626.53,
+     "day": -0.83,
+     "wtd": -2.19,
+     "mtd": -4.8,
+     "qtd": -15.31,
+     "ytd": 1.99
+    }
+   ],
+   "sector": [
+    {
+     "id": "xlk",
+     "name": "Tech",
+     "sym": "XLK",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 152,
+     "day": -0.78,
+     "wtd": -2.61,
+     "mtd": -6.09,
+     "qtd": -22.35,
+     "ytd": 5.58
+    },
+    {
+     "id": "xlc",
+     "name": "Comms",
+     "sym": "XLC",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 108.01,
+     "day": -0.77,
+     "wtd": -2.68,
+     "mtd": -1.14,
+     "qtd": -2.67,
+     "ytd": -8.25
+    },
+    {
+     "id": "xly",
+     "name": "ConsDisc",
+     "sym": "XLY",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 113.66,
+     "day": -1.53,
+     "wtd": -1.4,
+     "mtd": -5.51,
+     "qtd": 4.43,
+     "ytd": -4.82
+    },
+    {
+     "id": "xlf",
+     "name": "Financials",
+     "sym": "XLF",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 52.81,
+     "day": -1.58,
+     "wtd": -2.76,
+     "mtd": -7.14,
+     "qtd": -1.1,
+     "ytd": -3.58
+    },
+    {
+     "id": "xlv",
+     "name": "Health",
+     "sym": "XLV",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 175.89,
+     "day": -1.41,
+     "wtd": -1.99,
+     "mtd": -4.04,
+     "qtd": 4.44,
+     "ytd": 13.62
+    },
+    {
+     "id": "xli",
+     "name": "Industrials",
+     "sym": "XLI",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 159.19,
+     "day": -1.83,
+     "wtd": -2.65,
+     "mtd": -4.65,
+     "qtd": -4.67,
+     "ytd": 2.62
+    },
+    {
+     "id": "xlp",
+     "name": "Staples",
+     "sym": "XLP",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 87.9,
+     "day": -1.29,
+     "wtd": -1.55,
+     "mtd": -3.63,
+     "qtd": 9.06,
+     "ytd": 13.16
+    },
+    {
+     "id": "xle",
+     "name": "Energy",
+     "sym": "XLE",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 56.96,
+     "day": -2.26,
+     "wtd": -3.16,
+     "mtd": -8.45,
+     "qtd": -7.38,
+     "ytd": 27.4
+    },
+    {
+     "id": "xlu",
+     "name": "Utilities",
+     "sym": "XLU",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 41.89,
+     "day": -0.62,
+     "wtd": 0.19,
+     "mtd": -3.83,
+     "qtd": 6.21,
+     "ytd": -1.87
+    },
+    {
+     "id": "xlb",
+     "name": "Materials",
+     "sym": "XLB",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 48,
+     "day": -2.24,
+     "wtd": -3.73,
+     "mtd": -7.41,
+     "qtd": -1.44,
+     "ytd": 5.84
+    },
+    {
+     "id": "xlre",
+     "name": "RealEstate",
+     "sym": "XLRE",
+     "group": "sector",
+     "ccy": "USD",
+     "close": 43.51,
+     "day": -0.07,
+     "wtd": -0.14,
+     "mtd": -0.41,
+     "qtd": 6.36,
+     "ytd": 7.83
+    }
+   ],
+   "mega": [
+    {
+     "id": "nvda",
+     "name": "Nvidia",
+     "sym": "NVDA",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 119.22,
+     "day": -3.56,
+     "wtd": -6.52,
+     "mtd": -21.85,
+     "qtd": -47.8,
+     "ytd": -36.08
+    },
+    {
+     "id": "msft",
+     "name": "Microsoft",
+     "sym": "MSFT",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 422.28,
+     "day": -1.38,
+     "wtd": -4.01,
+     "mtd": -13.33,
+     "qtd": -17.67,
+     "ytd": -12.68
+    },
+    {
+     "id": "aapl",
+     "name": "Apple",
+     "sym": "AAPL",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 327.68,
+     "day": -1.5,
+     "wtd": -3.24,
+     "mtd": -7.44,
+     "qtd": -1.6,
+     "ytd": 20.53
+    },
+    {
+     "id": "amzn",
+     "name": "Amazon",
+     "sym": "AMZN",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 250.87,
+     "day": -0.95,
+     "wtd": -0.6,
+     "mtd": -3.04,
+     "qtd": 0.69,
+     "ytd": 8.69
+    },
+    {
+     "id": "googl",
+     "name": "Alphabet",
+     "sym": "GOOGL",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 262.57,
+     "day": -1.51,
+     "wtd": -2.34,
+     "mtd": -11.04,
+     "qtd": -23.69,
+     "ytd": -16.11
+    },
+    {
+     "id": "meta",
+     "name": "Meta",
+     "sym": "META",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 657.72,
+     "day": -0.22,
+     "wtd": -4.31,
+     "mtd": 3.83,
+     "qtd": -9.3,
+     "ytd": -0.36
+    },
+    {
+     "id": "avgo",
+     "name": "Broadcom",
+     "sym": "AVGO",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 349.95,
+     "day": 0.53,
+     "wtd": -0.24,
+     "mtd": 7.91,
+     "qtd": -0.35,
+     "ytd": 1.11
+    },
+    {
+     "id": "tsla",
+     "name": "Tesla",
+     "sym": "TSLA",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 366.18,
+     "day": 1,
+     "wtd": 4.87,
+     "mtd": -11.49,
+     "qtd": 3.2,
+     "ytd": -18.58
+    },
+    {
+     "id": "brkb",
+     "name": "Berkshire",
+     "sym": "BRK-B",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 554.25,
+     "day": -1.27,
+     "wtd": -1.15,
+     "mtd": -3.46,
+     "qtd": 11.31,
+     "ytd": 10.27
+    },
+    {
+     "id": "jpm",
+     "name": "JPMorgan",
+     "sym": "JPM",
+     "group": "mega",
+     "ccy": "USD",
+     "close": 290.41,
+     "day": -1.25,
+     "wtd": -4.12,
+     "mtd": -9.9,
+     "qtd": -12.22,
+     "ytd": -9.87
+    }
+   ],
+   "canada": [
+    {
+     "id": "ry",
+     "name": "RBC",
+     "sym": "RY.TO",
+     "group": "canada",
+     "ccy": "CAD",
+     "close": 256.04,
+     "day": -0.54,
+     "wtd": -2.41,
+     "mtd": -4.73,
+     "qtd": -8.54,
+     "ytd": 9.42
+    },
+    {
+     "id": "td",
+     "name": "TD",
+     "sym": "TD.TO",
+     "group": "canada",
+     "ccy": "CAD",
+     "close": 153.31,
+     "day": 0.02,
+     "wtd": -1.8,
+     "mtd": -7.48,
+     "qtd": -8.38,
+     "ytd": 18.51
+    },
+    {
+     "id": "shop",
+     "name": "Shopify",
+     "sym": "SHOP.TO",
+     "group": "canada",
+     "ccy": "CAD",
+     "close": 242.97,
+     "day": 2.6,
+     "wtd": 4.98,
+     "mtd": 23.95,
+     "qtd": 15.2,
+     "ytd": 9.94
+    },
+    {
+     "id": "enb",
+     "name": "Enbridge",
+     "sym": "ENB.TO",
+     "group": "canada",
+     "ccy": "CAD",
+     "close": 66.11,
+     "day": -1.52,
+     "wtd": -1.64,
+     "mtd": -2.74,
+     "qtd": -0.06,
+     "ytd": 0.65
+    },
+    {
+     "id": "cnq",
+     "name": "CNQ",
+     "sym": "CNQ.TO",
+     "group": "canada",
+     "ccy": "CAD",
+     "close": 61.24,
+     "day": -3.91,
+     "wtd": -3.77,
+     "mtd": -8.81,
+     "qtd": -8.5,
+     "ytd": 31.73
+    }
+   ],
+   "factor": [
+    {
+     "id": "mtum",
+     "name": "Momentum",
+     "sym": "MTUM",
+     "group": "factor",
+     "ccy": "USD",
+     "close": 62.58,
+     "day": -1.12,
+     "wtd": -2.1,
+     "mtd": -3.81,
+     "qtd": -21.12,
+     "ytd": 0
+    },
+    {
+     "id": "vlue",
+     "name": "Value",
+     "sym": "VLUE",
+     "group": "factor",
+     "ccy": "USD",
+     "close": 174.29,
+     "day": -1.88,
+     "wtd": -3.22,
+     "mtd": -4.47,
+     "qtd": -11.97,
+     "ytd": 27.47
+    },
+    {
+     "id": "qual",
+     "name": "Quality",
+     "sym": "QUAL",
+     "group": "factor",
+     "ccy": "USD",
+     "close": 50.84,
+     "day": -1.89,
+     "wtd": -3.27,
+     "mtd": -6.84,
+     "qtd": -8.5,
+     "ytd": 2.39
+    },
+    {
+     "id": "usmv",
+     "name": "Min Vol",
+     "sym": "USMV",
+     "group": "factor",
+     "ccy": "USD",
+     "close": 97.95,
+     "day": -1.72,
+     "wtd": -2.24,
+     "mtd": -4.19,
+     "qtd": 0.52,
+     "ytd": 4.03
+    },
+    {
+     "id": "iwm",
+     "name": "Small Cap",
+     "sym": "IWM",
+     "group": "factor",
+     "ccy": "USD",
+     "close": 256.57,
+     "day": -1.67,
+     "wtd": -2.54,
+     "mtd": -6.22,
+     "qtd": -7.67,
+     "ytd": 4.23
+    }
+   ],
+   "extra": [
+    {
+     "id": "orcl",
+     "name": "ORCL",
+     "sym": "ORCL",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 108.32,
+     "day": 9.86,
+     "wtd": 11.46,
+     "mtd": -1.92,
+     "qtd": -21.11,
+     "ytd": -44.43
+    },
+    {
+     "id": "net",
+     "name": "NET",
+     "sym": "NET",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 343.54,
+     "day": 10.27,
+     "wtd": 11.02,
+     "mtd": 3.55,
+     "qtd": -1.08,
+     "ytd": 74.25
+    },
+    {
+     "id": "pfe",
+     "name": "PFE",
+     "sym": "PFE",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 26.59,
+     "day": -4.9,
+     "wtd": -4.42,
+     "mtd": -7,
+     "qtd": -6.77,
+     "ytd": 6.79
+    },
+    {
+     "id": "hei",
+     "name": "HEI",
+     "sym": "HEI",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 357.5,
+     "day": -2.05,
+     "wtd": -1.77,
+     "mtd": 4.47,
+     "qtd": 17.92,
+     "ytd": 10.48
+    },
+    {
+     "id": "len",
+     "name": "LEN",
+     "sym": "LEN",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 71.46,
+     "day": -1.95,
+     "wtd": -5.86,
+     "mtd": -13.15,
+     "qtd": -12.42,
+     "ytd": -30.49
+    },
+    {
+     "id": "jbl",
+     "name": "JBL",
+     "sym": "JBL",
+     "group": "extra",
+     "ccy": "USD",
+     "close": 237.56,
+     "day": 1.75,
+     "wtd": 1.95,
+     "mtd": -3.41,
+     "qtd": -17.19,
+     "ytd": 4.18
+    }
+   ]
+  },
+  "rates": {
+   "ust3m": {
+    "name": "3M",
+    "asOf": "2026-12-15",
+    "close": 4.39,
+    "day": 0,
+    "wtd": 2,
+    "mtd": 7,
+    "qtd": 19,
+    "ytd": 72
+   },
+   "ust2": {
+    "name": "2Y",
+    "asOf": "2026-12-15",
+    "close": 4.67,
+    "day": -5,
+    "wtd": -7,
+    "mtd": -7,
+    "qtd": -21,
+    "ytd": 120
+   },
+   "ust5": {
+    "name": "5Y",
+    "asOf": "2026-12-15",
+    "close": 4.66,
+    "day": -4,
+    "wtd": -7,
+    "mtd": -10,
+    "qtd": -43,
+    "ytd": 93
+   },
+   "ust10": {
+    "name": "10Y",
+    "asOf": "2026-12-15",
+    "close": 4.84,
+    "day": -2,
+    "wtd": -4,
+    "mtd": -9,
+    "qtd": -45,
+    "ytd": 66
+   },
+   "ust30": {
+    "name": "30Y",
+    "asOf": "2026-12-15",
+    "close": 5.24,
+    "day": 0,
+    "wtd": -2,
+    "mtd": -7,
+    "qtd": -40,
+    "ytd": 40
+   }
+  },
+  "macro": {
+   "hyoas": {
+    "name": "HY OAS",
+    "asOf": "2026-12-14",
+    "close": 3.85,
+    "day": 5,
+    "wtd": 5,
+    "mtd": 25,
+    "qtd": 73,
+    "ytd": 104
+   },
+   "igoas": {
+    "name": "IG OAS",
+    "asOf": "2026-12-14",
+    "close": 1.01,
+    "day": 2,
+    "wtd": 2,
+    "mtd": 5,
+    "qtd": 17,
+    "ytd": 22
+   },
+   "real10": {
+    "name": "10Y real (TIPS)",
+    "asOf": "2026-12-14",
+    "close": 2.78,
+    "day": -1,
+    "wtd": -1,
+    "mtd": 0,
+    "qtd": -15,
+    "ytd": 85
+   },
+   "be10": {
+    "name": "10Y breakeven",
+    "asOf": "2026-12-15",
+    "close": 2.07,
+    "day": -1,
+    "wtd": -2,
+    "mtd": -8,
+    "qtd": -29,
+    "ytd": -18
+   },
+   "effr": {
+    "name": "EFFR",
+    "asOf": "2026-12-14",
+    "close": 4.14,
+    "day": 0,
+    "wtd": 0,
+    "mtd": 25,
+    "qtd": 26,
+    "ytd": 50
+   }
+  },
+  "credit": [
+   {
+    "id": "hyg",
+    "name": "HY bonds (HYG)",
+    "sym": "HYG",
+    "group": "credit",
+    "ccy": "USD",
+    "close": 76.07,
+    "day": -0.04,
+    "wtd": -0.07,
+    "mtd": -0.72,
+    "qtd": -1.48,
+    "ytd": -5.66
+   },
+   {
+    "id": "lqd",
+    "name": "IG bonds (LQD)",
+    "sym": "LQD",
+    "group": "credit",
+    "ccy": "USD",
+    "close": 104.07,
+    "day": 0.07,
+    "wtd": 0.27,
+    "mtd": 0.1,
+    "qtd": 1.85,
+    "ytd": -5.55
+   },
+   {
+    "id": "kre",
+    "name": "Regional banks",
+    "sym": "KRE",
+    "group": "credit",
+    "ccy": "USD",
+    "close": 60.24,
+    "day": -2.13,
+    "wtd": -3.68,
+    "mtd": -13.22,
+    "qtd": -13.25,
+    "ytd": -7.05
+   }
+  ],
+  "premarket": {
+   "asOf": "2026-12-16T09:37:33.141Z",
+   "asOfET": "2026-12-16 04:37",
+   "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
+   "futures": [
+    {
+     "id": "es",
+     "name": "S&P 500 fut",
+     "sym": "ES=F",
+     "group": "na",
+     "last": 7014.5,
+     "ref": 6899,
+     "refDate": "2026-12-15",
+     "chg": 115.5,
+     "pct": 1.67,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "nq",
+     "name": "Nasdaq 100 fut",
+     "sym": "NQ=F",
+     "group": "na",
+     "last": 26326,
+     "ref": 25748.5,
+     "refDate": "2026-12-15",
+     "chg": 577.5,
+     "pct": 2.24,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "rty",
+     "name": "Russell 2000 fut",
+     "sym": "RTY=F",
+     "group": "na",
+     "last": 2620,
+     "ref": 2588.6001,
+     "refDate": "2026-12-15",
+     "chg": 31.3999,
+     "pct": 1.21,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "zn",
+     "name": "10Y note fut",
+     "sym": "ZN=F",
+     "group": "cross",
+     "note": "price; up = yields down",
+     "last": 107.078125,
+     "ref": 107.1875,
+     "refDate": "2026-12-15",
+     "chg": -0.1094,
+     "pct": -0.1,
+     "time": "12/16, 04:26"
+    },
+    {
+     "id": "cl",
+     "name": "WTI",
+     "sym": "CL=F",
+     "group": "cross",
+     "last": 76.18,
+     "ref": 76.08,
+     "refDate": "2026-12-15",
+     "chg": 0.1,
+     "pct": 0.13,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "gc",
+     "name": "Gold",
+     "sym": "GC=F",
+     "group": "cross",
+     "last": 3676.4,
+     "ref": 3738.1001,
+     "refDate": "2026-12-15",
+     "chg": -61.7001,
+     "pct": -1.65,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "usdcad",
+     "name": "USD/CAD",
+     "sym": "CAD=X",
+     "group": "cross",
+     "last": 1.4462,
+     "ref": 1.4427,
+     "refDate": "2026-12-15",
+     "chg": 0.0035,
+     "pct": 0.24,
+     "time": "12/16, 04:37"
+    },
+    {
+     "id": "dxy",
+     "name": "DXY",
+     "sym": "DX-Y.NYB",
+     "group": "cross",
+     "last": 106.241,
+     "ref": 105.92,
+     "refDate": "2026-12-14",
+     "chg": 0.321,
+     "pct": 0.3,
+     "time": "12/16, 04:27"
+    },
+    {
+     "id": "bz",
+     "name": "Brent",
+     "sym": "BZ=F",
+     "group": "other",
+     "last": 81.95,
+     "ref": 83.17,
+     "refDate": "2026-12-15",
+     "chg": -1.22,
+     "pct": -1.47,
+     "time": "12/16, 04:26"
+    },
+    {
+     "id": "btc",
+     "name": "Bitcoin",
+     "sym": "BTC-USD",
+     "group": "other",
+     "last": 43854.92,
+     "ref": 44234.3945,
+     "refDate": "2026-12-15",
+     "chg": -379.4745,
+     "pct": -0.86,
+     "time": "12/16, 04:37"
+    }
+   ],
+   "overnight": [
+    {
+     "id": "n225",
+     "name": "Nikkei 225",
+     "region": "Asia",
+     "date": "2026-12-16",
+     "last": 58033.11,
+     "prev": 58683.5586,
+     "pct": -1.11,
+     "state": "closed",
+     "time": "12/16, 01:45"
+    },
+    {
+     "id": "kospi",
+     "name": "Kospi",
+     "region": "Asia",
+     "date": "2026-12-16",
+     "last": 5039.69,
+     "prev": 5131.2402,
+     "pct": -1.78,
+     "state": "closed",
+     "time": "12/16, 01:30"
+    },
+    {
+     "id": "hsi",
+     "name": "Hang Seng",
+     "region": "Asia",
+     "date": "2026-12-16",
+     "last": 21956.81,
+     "prev": 22332.3691,
+     "pct": -1.68,
+     "state": "closed",
+     "time": "12/16, 03:08"
+    },
+    {
+     "id": "sse",
+     "name": "Shanghai Comp",
+     "region": "Asia",
+     "date": "2026-12-16",
+     "last": 3622.139,
+     "prev": 3632.585,
+     "pct": -0.29,
+     "state": "closed",
+     "time": "12/16, 02:00"
+    },
+    {
+     "id": "sx5e",
+     "name": "Euro Stoxx 50",
+     "region": "Europe",
+     "date": "2026-12-16",
+     "last": 5984.32,
+     "prev": 6075.1499,
+     "pct": -1.5,
+     "state": "trading",
+     "time": "12/16, 04:22"
+    },
+    {
+     "id": "dax",
+     "name": "DAX",
+     "region": "Europe",
+     "date": "2026-12-16",
+     "last": 25015.44,
+     "prev": 25358.3203,
+     "pct": -1.35,
+     "state": "trading",
+     "time": "12/16, 04:22"
+    },
+    {
+     "id": "ftse",
+     "name": "FTSE 100",
+     "region": "Europe",
+     "date": "2026-12-16",
+     "last": 10547.51,
+     "prev": 10757.7002,
+     "pct": -1.95,
+     "state": "trading",
+     "time": "12/16, 04:22"
+    }
+   ],
+   "fed": {
+    "effr": 4.14,
+    "effrAsOf": "2026-12-14",
+    "note": "implied = 100 − price = market-expected average EFFR over that calendar month; vs EFFR < 0 = cuts priced, > 0 = hikes priced. The current month blends days already fixed, so read the path from the next contract on",
+    "months": [
+     {
+      "month": "2026-12",
+      "sym": "ZQZ26.CBT",
+      "price": 95.935,
+      "implied": 4.065,
+      "dayBp": 0,
+      "vsEffrBp": -7
+     },
+     {
+      "month": "2027-01",
+      "sym": "ZQF27.CBT",
+      "price": 95.835,
+      "implied": 4.165,
+      "dayBp": 0,
+      "vsEffrBp": 3
+     },
+     {
+      "month": "2027-02",
+      "sym": "ZQG27.CBT",
+      "price": 95.655,
+      "implied": 4.345,
+      "dayBp": 0,
+      "vsEffrBp": 21
+     },
+     {
+      "month": "2027-03",
+      "sym": "ZQH27.CBT",
+      "price": 95.58,
+      "implied": 4.42,
+      "dayBp": 0,
+      "vsEffrBp": 28
+     },
+     {
+      "month": "2027-04",
+      "sym": "ZQJ27.CBT",
+      "price": 95.495,
+      "implied": 4.505,
+      "dayBp": -1,
+      "vsEffrBp": 37
+     },
+     {
+      "month": "2027-05",
+      "sym": "ZQK27.CBT",
+      "price": 95.43,
+      "implied": 4.57,
+      "dayBp": -1,
+      "vsEffrBp": 43
+     },
+     {
+      "month": "2027-06",
+      "sym": "ZQM27.CBT",
+      "price": 95.385,
+      "implied": 4.615,
+      "dayBp": -1,
+      "vsEffrBp": 48
+     }
+    ]
+   }
+  }
+ },
+ "FX": {
+  "asOf": "2026-12-15",
+  "src": "Yahoo Finance daily close (London-date bars; DATE's bar = quote at fetch time ≈ NY close)",
+  "bases": {
+   "mtd": "2026-11-30",
+   "qtd": "2026-09-30",
+   "ytd": "2025-12-31"
+  },
+  "pairs": [
+   {
+    "id": "usdcad",
+    "name": "USD/CAD",
+    "dp": 4,
+    "series": [
+     [
+      "2025-12-31",
+      1.36947
+     ],
+     [
+      "2026-01-02",
+      1.3716
+     ],
+     [
+      "2026-01-05",
+      1.37467
+     ],
+     [
+      "2026-01-06",
+      1.37725
+     ],
+     [
+      "2026-01-07",
+      1.38155
+     ],
+     [
+      "2026-01-08",
+      1.38579
+     ],
+     [
+      "2026-01-09",
+      1.38641
+     ],
+     [
+      "2026-01-12",
+      1.39139
+     ],
+     [
+      "2026-01-13",
+      1.38757
+     ],
+     [
+      "2026-01-14",
+      1.38865
+     ],
+     [
+      "2026-01-15",
+      1.38846
+     ],
+     [
+      "2026-01-16",
+      1.38884
+     ],
+     [
+      "2026-01-19",
+      1.38994
+     ],
+     [
+      "2026-01-20",
+      1.3874
+     ],
+     [
+      "2026-01-21",
+      1.3833
+     ],
+     [
+      "2026-01-22",
+      1.38432
+     ],
+     [
+      "2026-01-23",
+      1.37841
+     ],
+     [
+      "2026-01-26",
+      1.37019
+     ],
+     [
+      "2026-01-27",
+      1.3712
+     ],
+     [
+      "2026-01-28",
+      1.35915
+     ],
+     [
+      "2026-01-29",
+      1.35379
+     ],
+     [
+      "2026-01-30",
+      1.3492
+     ],
+     [
+      "2026-02-02",
+      1.36358
+     ],
+     [
+      "2026-02-03",
+      1.36737
+     ],
+     [
+      "2026-02-04",
+      1.36394
+     ],
+     [
+      "2026-02-05",
+      1.36692
+     ],
+     [
+      "2026-02-06",
+      1.37122
+     ],
+     [
+      "2026-02-09",
+      1.36589
+     ],
+     [
+      "2026-02-10",
+      1.35622
+     ],
+     [
+      "2026-02-11",
+      1.3552
+     ],
+     [
+      "2026-02-12",
+      1.35754
+     ],
+     [
+      "2026-02-13",
+      1.36107
+     ],
+     [
+      "2026-02-16",
+      1.36179
+     ],
+     [
+      "2026-02-17",
+      1.36362
+     ],
+     [
+      "2026-02-18",
+      1.36377
+     ],
+     [
+      "2026-02-19",
+      1.36961
+     ],
+     [
+      "2026-02-20",
+      1.36868
+     ],
+     [
+      "2026-02-23",
+      1.36485
+     ],
+     [
+      "2026-02-24",
+      1.36938
+     ],
+     [
+      "2026-02-25",
+      1.37003
+     ],
+     [
+      "2026-02-26",
+      1.36758
+     ],
+     [
+      "2026-02-27",
+      1.36758
+     ],
+     [
+      "2026-03-02",
+      1.36684
+     ],
+     [
+      "2026-03-03",
+      1.3671
+     ],
+     [
+      "2026-03-04",
+      1.36741
+     ],
+     [
+      "2026-03-05",
+      1.3644
+     ],
+     [
+      "2026-03-06",
+      1.36699
+     ],
+     [
+      "2026-03-09",
+      1.36021
+     ],
+     [
+      "2026-03-10",
+      1.35874
+     ],
+     [
+      "2026-03-11",
+      1.35829
+     ],
+     [
+      "2026-03-12",
+      1.36017
+     ],
+     [
+      "2026-03-13",
+      1.36326
+     ],
+     [
+      "2026-03-16",
+      1.37117
+     ],
+     [
+      "2026-03-17",
+      1.3684
+     ],
+     [
+      "2026-03-18",
+      1.36895
+     ],
+     [
+      "2026-03-19",
+      1.37294
+     ],
+     [
+      "2026-03-20",
+      1.37358
+     ],
+     [
+      "2026-03-23",
+      1.37098
+     ],
+     [
+      "2026-03-24",
+      1.37307
+     ],
+     [
+      "2026-03-25",
+      1.37572
+     ],
+     [
+      "2026-03-26",
+      1.38142
+     ],
+     [
+      "2026-03-27",
+      1.38519
+     ],
+     [
+      "2026-03-30",
+      1.38995
+     ],
+     [
+      "2026-03-31",
+      1.39283
+     ],
+     [
+      "2026-04-01",
+      1.39029
+     ],
+     [
+      "2026-04-02",
+      1.38764
+     ],
+     [
+      "2026-04-03",
+      1.3917
+     ],
+     [
+      "2026-04-06",
+      1.39457
+     ],
+     [
+      "2026-04-07",
+      1.39116
+     ],
+     [
+      "2026-04-08",
+      1.3842
+     ],
+     [
+      "2026-04-09",
+      1.38505
+     ],
+     [
+      "2026-04-10",
+      1.38227
+     ],
+     [
+      "2026-04-13",
+      1.38727
+     ],
+     [
+      "2026-04-14",
+      1.3785
+     ],
+     [
+      "2026-04-15",
+      1.37661
+     ],
+     [
+      "2026-04-16",
+      1.37313
+     ],
+     [
+      "2026-04-17",
+      1.37004
+     ],
+     [
+      "2026-04-20",
+      1.3705
+     ],
+     [
+      "2026-04-21",
+      1.3644
+     ],
+     [
+      "2026-04-22",
+      1.36576
+     ],
+     [
+      "2026-04-23",
+      1.36697
+     ],
+     [
+      "2026-04-24",
+      1.36984
+     ],
+     [
+      "2026-04-27",
+      1.3676
+     ],
+     [
+      "2026-04-28",
+      1.36215
+     ],
+     [
+      "2026-04-29",
+      1.3679
+     ],
+     [
+      "2026-04-30",
+      1.36713
+     ],
+     [
+      "2026-05-01",
+      1.35796
+     ],
+     [
+      "2026-05-04",
+      1.35881
+     ],
+     [
+      "2026-05-05",
+      1.36211
+     ],
+     [
+      "2026-05-06",
+      1.36035
+     ],
+     [
+      "2026-05-07",
+      1.36369
+     ],
+     [
+      "2026-05-08",
+      1.36607
+     ],
+     [
+      "2026-05-11",
+      1.3683
+     ],
+     [
+      "2026-05-12",
+      1.36784
+     ],
+     [
+      "2026-05-13",
+      1.36973
+     ],
+     [
+      "2026-05-14",
+      1.37047
+     ],
+     [
+      "2026-05-15",
+      1.37237
+     ],
+     [
+      "2026-05-18",
+      1.37613
+     ],
+     [
+      "2026-05-19",
+      1.37387
+     ],
+     [
+      "2026-05-20",
+      1.37471
+     ],
+     [
+      "2026-05-21",
+      1.37477
+     ],
+     [
+      "2026-05-22",
+      1.37759
+     ],
+     [
+      "2026-05-25",
+      1.38021
+     ],
+     [
+      "2026-05-26",
+      1.38041
+     ],
+     [
+      "2026-05-27",
+      1.38078
+     ],
+     [
+      "2026-05-28",
+      1.38431
+     ],
+     [
+      "2026-05-29",
+      1.37829
+     ],
+     [
+      "2026-06-01",
+      1.37963
+     ],
+     [
+      "2026-06-02",
+      1.38392
+     ],
+     [
+      "2026-06-03",
+      1.38445
+     ],
+     [
+      "2026-06-04",
+      1.38932
+     ],
+     [
+      "2026-06-05",
+      1.3906
+     ],
+     [
+      "2026-06-08",
+      1.39444
+     ],
+     [
+      "2026-06-09",
+      1.39563
+     ],
+     [
+      "2026-06-10",
+      1.39538
+     ],
+     [
+      "2026-06-11",
+      1.39468
+     ],
+     [
+      "2026-06-12",
+      1.39724
+     ],
+     [
+      "2026-06-15",
+      1.39636
+     ],
+     [
+      "2026-06-16",
+      1.399
+     ],
+     [
+      "2026-06-17",
+      1.39957
+     ],
+     [
+      "2026-06-18",
+      1.40998
+     ],
+     [
+      "2026-06-19",
+      1.41407
+     ],
+     [
+      "2026-06-22",
+      1.41743
+     ],
+     [
+      "2026-06-23",
+      1.41584
+     ],
+     [
+      "2026-06-24",
+      1.42096
+     ],
+     [
+      "2026-06-25",
+      1.42352
+     ],
+     [
+      "2026-06-26",
+      1.42006
+     ],
+     [
+      "2026-06-29",
+      1.41898
+     ],
+     [
+      "2026-06-30",
+      1.4209
+     ],
+     [
+      "2026-07-01",
+      1.4205
+     ],
+     [
+      "2026-07-02",
+      1.42173
+     ],
+     [
+      "2026-07-03",
+      1.41903
+     ],
+     [
+      "2026-07-06",
+      1.42042
+     ],
+     [
+      "2026-07-07",
+      1.42078
+     ],
+     [
+      "2026-07-08",
+      1.42035
+     ],
+     [
+      "2026-07-09",
+      1.4167
+     ],
+     [
+      "2026-07-10",
+      1.41624
+     ],
+     [
+      "2026-07-13",
+      1.41634
+     ],
+     [
+      "2026-07-14",
+      1.41494
+     ],
+     [
+      "2026-07-15",
+      1.40515
+     ],
+     [
+      "2026-07-16",
+      1.40371
+     ],
+     [
+      "2026-07-17",
+      1.4037
+     ],
+     [
+      "2026-07-20",
+      1.40191
+     ],
+     [
+      "2026-07-21",
+      1.40713
+     ],
+     [
+      "2026-07-22",
+      1.41051
+     ],
+     [
+      "2026-07-23",
+      1.40855
+     ],
+     [
+      "2026-07-24",
+      1.40849
+     ],
+     [
+      "2026-07-27",
+      1.40865
+     ],
+     [
+      "2026-07-28",
+      1.41242
+     ],
+     [
+      "2026-07-29",
+      1.41061
+     ],
+     [
+      "2026-07-30",
+      1.40358
+     ],
+     [
+      "2026-07-31",
+      1.40112
+     ],
+     [
+      "2026-08-03",
+      1.4013
+     ],
+     [
+      "2026-08-04",
+      1.40463
+     ],
+     [
+      "2026-08-05",
+      1.40655
+     ],
+     [
+      "2026-08-06",
+      1.40102
+     ],
+     [
+      "2026-08-07",
+      1.40137
+     ],
+     [
+      "2026-08-10",
+      1.39509
+     ],
+     [
+      "2026-08-11",
+      1.39336
+     ],
+     [
+      "2026-08-12",
+      1.3919
+     ],
+     [
+      "2026-08-13",
+      1.39406
+     ],
+     [
+      "2026-08-14",
+      1.39271
+     ],
+     [
+      "2026-08-17",
+      1.38719
+     ],
+     [
+      "2026-08-18",
+      1.38697
+     ],
+     [
+      "2026-08-19",
+      1.38979
+     ],
+     [
+      "2026-08-20",
+      1.38104
+     ],
+     [
+      "2026-08-21",
+      1.37814
+     ],
+     [
+      "2026-08-24",
+      1.37928
+     ],
+     [
+      "2026-08-25",
+      1.38408
+     ],
+     [
+      "2026-08-26",
+      1.38362
+     ],
+     [
+      "2026-08-27",
+      1.3875
+     ],
+     [
+      "2026-08-28",
+      1.38515
+     ],
+     [
+      "2026-08-31",
+      1.38991
+     ],
+     [
+      "2026-09-01",
+      1.3851
+     ],
+     [
+      "2026-09-02",
+      1.38941
+     ],
+     [
+      "2026-09-03",
+      1.38449
+     ],
+     [
+      "2026-09-04",
+      1.37895
+     ],
+     [
+      "2026-09-07",
+      1.38337
+     ],
+     [
+      "2026-09-08",
+      1.38049
+     ],
+     [
+      "2026-09-09",
+      1.37775
+     ],
+     [
+      "2026-09-10",
+      1.38048
+     ],
+     [
+      "2026-09-11",
+      1.38353
+     ],
+     [
+      "2026-09-14",
+      1.3867
+     ],
+     [
+      "2026-09-15",
+      1.38997
+     ],
+     [
+      "2026-09-16",
+      1.3924
+     ],
+     [
+      "2026-09-17",
+      1.39882
+     ],
+     [
+      "2026-09-18",
+      1.39903
+     ],
+     [
+      "2026-09-21",
+      1.39941
+     ],
+     [
+      "2026-09-22",
+      1.40328
+     ],
+     [
+      "2026-09-23",
+      1.40657
+     ],
+     [
+      "2026-09-24",
+      1.41048
+     ],
+     [
+      "2026-09-25",
+      1.4146
+     ],
+     [
+      "2026-09-28",
+      1.41548
+     ],
+     [
+      "2026-09-29",
+      1.41771
+     ],
+     [
+      "2026-09-30",
+      1.41913
+     ],
+     [
+      "2026-10-01",
+      1.42357
+     ],
+     [
+      "2026-10-02",
+      1.42204
+     ],
+     [
+      "2026-10-05",
+      1.42539
+     ],
+     [
+      "2026-10-06",
+      1.42637
+     ],
+     [
+      "2026-10-07",
+      1.42122
+     ],
+     [
+      "2026-10-08",
+      1.42578
+     ],
+     [
+      "2026-10-09",
+      1.42237
+     ],
+     [
+      "2026-10-12",
+      1.4259
+     ],
+     [
+      "2026-10-13",
+      1.42803
+     ],
+     [
+      "2026-10-14",
+      1.42168
+     ],
+     [
+      "2026-10-15",
+      1.42128
+     ],
+     [
+      "2026-10-16",
+      1.41934
+     ],
+     [
+      "2026-10-19",
+      1.41192
+     ],
+     [
+      "2026-10-20",
+      1.41053
+     ],
+     [
+      "2026-10-21",
+      1.40662
+     ],
+     [
+      "2026-10-22",
+      1.4042
+     ],
+     [
+      "2026-10-23",
+      1.40026
+     ],
+     [
+      "2026-10-26",
+      1.40125
+     ],
+     [
+      "2026-10-27",
+      1.40126
+     ],
+     [
+      "2026-10-28",
+      1.40502
+     ],
+     [
+      "2026-10-29",
+      1.39869
+     ],
+     [
+      "2026-10-30",
+      1.39864
+     ],
+     [
+      "2026-11-02",
+      1.39703
+     ],
+     [
+      "2026-11-03",
+      1.39828
+     ],
+     [
+      "2026-11-04",
+      1.40049
+     ],
+     [
+      "2026-11-05",
+      1.39719
+     ],
+     [
+      "2026-11-06",
+      1.40172
+     ],
+     [
+      "2026-11-09",
+      1.41187
+     ],
+     [
+      "2026-11-10",
+      1.41189
+     ],
+     [
+      "2026-11-11",
+      1.4186
+     ],
+     [
+      "2026-11-12",
+      1.42479
+     ],
+     [
+      "2026-11-13",
+      1.4261
+     ],
+     [
+      "2026-11-16",
+      1.42687
+     ],
+     [
+      "2026-11-17",
+      1.4297
+     ],
+     [
+      "2026-11-18",
+      1.42991
+     ],
+     [
+      "2026-11-19",
+      1.43308
+     ],
+     [
+      "2026-11-20",
+      1.43435
+     ],
+     [
+      "2026-11-23",
+      1.43388
+     ],
+     [
+      "2026-11-24",
+      1.43653
+     ],
+     [
+      "2026-11-25",
+      1.42729
+     ],
+     [
+      "2026-11-26",
+      1.42156
+     ],
+     [
+      "2026-11-27",
+      1.42453
+     ],
+     [
+      "2026-11-30",
+      1.42525
+     ],
+     [
+      "2026-12-01",
+      1.42812
+     ],
+     [
+      "2026-12-02",
+      1.42731
+     ],
+     [
+      "2026-12-03",
+      1.42324
+     ],
+     [
+      "2026-12-04",
+      1.42731
+     ],
+     [
+      "2026-12-07",
+      1.423
+     ],
+     [
+      "2026-12-08",
+      1.42508
+     ],
+     [
+      "2026-12-09",
+      1.42473
+     ],
+     [
+      "2026-12-10",
+      1.42895
+     ],
+     [
+      "2026-12-11",
+      1.44069
+     ],
+     [
+      "2026-12-14",
+      1.43798
+     ],
+     [
+      "2026-12-15",
+      1.44268
+     ]
+    ]
+   },
+   {
+    "id": "usdjpy",
+    "name": "USD/JPY",
+    "dp": 2,
+    "series": [
+     [
+      "2025-12-31",
+      156.413
+     ],
+     [
+      "2026-01-02",
+      156.731
+     ],
+     [
+      "2026-01-05",
+      156.989
+     ],
+     [
+      "2026-01-06",
+      156.626
+     ],
+     [
+      "2026-01-07",
+      156.68
+     ],
+     [
+      "2026-01-08",
+      156.731
+     ],
+     [
+      "2026-01-09",
+      156.88
+     ],
+     [
+      "2026-01-12",
+      158.149
+     ],
+     [
+      "2026-01-13",
+      157.986
+     ],
+     [
+      "2026-01-14",
+      159.179
+     ],
+     [
+      "2026-01-15",
+      158.402
+     ],
+     [
+      "2026-01-16",
+      158.596
+     ],
+     [
+      "2026-01-19",
+      157.535
+     ],
+     [
+      "2026-01-20",
+      158.177
+     ],
+     [
+      "2026-01-21",
+      158.162
+     ],
+     [
+      "2026-01-22",
+      158.456
+     ],
+     [
+      "2026-01-23",
+      158.501
+     ],
+     [
+      "2026-01-26",
+      155.166
+     ],
+     [
+      "2026-01-27",
+      154.336
+     ],
+     [
+      "2026-01-28",
+      152.453
+     ],
+     [
+      "2026-01-29",
+      153.096
+     ],
+     [
+      "2026-01-30",
+      153.162
+     ],
+     [
+      "2026-02-02",
+      155.202
+     ],
+     [
+      "2026-02-03",
+      155.443
+     ],
+     [
+      "2026-02-04",
+      155.799
+     ],
+     [
+      "2026-02-05",
+      156.917
+     ],
+     [
+      "2026-02-06",
+      156.784
+     ],
+     [
+      "2026-02-09",
+      157.244
+     ],
+     [
+      "2026-02-10",
+      156.132
+     ],
+     [
+      "2026-02-11",
+      154.482
+     ],
+     [
+      "2026-02-12",
+      153.269
+     ],
+     [
+      "2026-02-13",
+      152.821
+     ],
+     [
+      "2026-02-16",
+      152.779
+     ],
+     [
+      "2026-02-17",
+      153.609
+     ],
+     [
+      "2026-02-18",
+      153.149
+     ],
+     [
+      "2026-02-19",
+      154.693
+     ],
+     [
+      "2026-02-20",
+      155.16
+     ],
+     [
+      "2026-02-23",
+      154.339
+     ],
+     [
+      "2026-02-24",
+      154.635
+     ],
+     [
+      "2026-02-25",
+      155.88
+     ],
+     [
+      "2026-02-26",
+      156.2
+     ],
+     [
+      "2026-02-27",
+      155.859
+     ],
+     [
+      "2026-03-02",
+      156.633
+     ],
+     [
+      "2026-03-03",
+      157.257
+     ],
+     [
+      "2026-03-04",
+      157.773
+     ],
+     [
+      "2026-03-05",
+      156.983
+     ],
+     [
+      "2026-03-06",
+      157.534
+     ],
+     [
+      "2026-03-09",
+      158.427
+     ],
+     [
+      "2026-03-10",
+      157.848
+     ],
+     [
+      "2026-03-11",
+      158.114
+     ],
+     [
+      "2026-03-12",
+      159.075
+     ],
+     [
+      "2026-03-13",
+      159.206
+     ],
+     [
+      "2026-03-16",
+      159.568
+     ],
+     [
+      "2026-03-17",
+      159.105
+     ],
+     [
+      "2026-03-18",
+      158.889
+     ],
+     [
+      "2026-03-19",
+      159.795
+     ],
+     [
+      "2026-03-20",
+      157.924
+     ],
+     [
+      "2026-03-23",
+      159.234
+     ],
+     [
+      "2026-03-24",
+      158.479
+     ],
+     [
+      "2026-03-25",
+      158.718
+     ],
+     [
+      "2026-03-26",
+      159.384
+     ],
+     [
+      "2026-03-27",
+      159.704
+     ],
+     [
+      "2026-03-30",
+      160.234
+     ],
+     [
+      "2026-03-31",
+      159.841
+     ],
+     [
+      "2026-04-01",
+      158.579
+     ],
+     [
+      "2026-04-02",
+      158.688
+     ],
+     [
+      "2026-04-03",
+      159.491
+     ],
+     [
+      "2026-04-06",
+      159.78
+     ],
+     [
+      "2026-04-07",
+      159.683
+     ],
+     [
+      "2026-04-08",
+      158.716
+     ],
+     [
+      "2026-04-09",
+      158.642
+     ],
+     [
+      "2026-04-10",
+      159.112
+     ],
+     [
+      "2026-04-13",
+      159.68
+     ],
+     [
+      "2026-04-14",
+      159.214
+     ],
+     [
+      "2026-04-15",
+      158.792
+     ],
+     [
+      "2026-04-16",
+      158.809
+     ],
+     [
+      "2026-04-17",
+      159.195
+     ],
+     [
+      "2026-04-20",
+      159.161
+     ],
+     [
+      "2026-04-21",
+      158.844
+     ],
+     [
+      "2026-04-22",
+      159.373
+     ],
+     [
+      "2026-04-23",
+      159.488
+     ],
+     [
+      "2026-04-24",
+      159.747
+     ],
+     [
+      "2026-04-27",
+      159.576
+     ],
+     [
+      "2026-04-28",
+      159.357
+     ],
+     [
+      "2026-04-29",
+      159.552
+     ],
+     [
+      "2026-04-30",
+      160.184
+     ],
+     [
+      "2026-05-01",
+      156.978
+     ],
+     [
+      "2026-05-04",
+      156.846
+     ],
+     [
+      "2026-05-05",
+      157.194
+     ],
+     [
+      "2026-05-06",
+      157.677
+     ],
+     [
+      "2026-05-07",
+      156.508
+     ],
+     [
+      "2026-05-08",
+      156.829
+     ],
+     [
+      "2026-05-11",
+      156.858
+     ],
+     [
+      "2026-05-12",
+      157.231
+     ],
+     [
+      "2026-05-13",
+      157.671
+     ],
+     [
+      "2026-05-14",
+      157.851
+     ],
+     [
+      "2026-05-15",
+      158.382
+     ],
+     [
+      "2026-05-18",
+      158.844
+     ],
+     [
+      "2026-05-19",
+      158.861
+     ],
+     [
+      "2026-05-20",
+      159.035
+     ],
+     [
+      "2026-05-21",
+      158.888
+     ],
+     [
+      "2026-05-22",
+      159.018
+     ],
+     [
+      "2026-05-25",
+      158.946
+     ],
+     [
+      "2026-05-26",
+      158.954
+     ],
+     [
+      "2026-05-27",
+      159.243
+     ],
+     [
+      "2026-05-28",
+      159.568
+     ],
+     [
+      "2026-05-29",
+      159.27
+     ],
+     [
+      "2026-06-01",
+      159.353
+     ],
+     [
+      "2026-06-02",
+      159.636
+     ],
+     [
+      "2026-06-03",
+      159.968
+     ],
+     [
+      "2026-06-04",
+      159.94
+     ],
+     [
+      "2026-06-05",
+      159.99
+     ],
+     [
+      "2026-06-08",
+      160.327
+     ],
+     [
+      "2026-06-09",
+      160.174
+     ],
+     [
+      "2026-06-10",
+      160.384
+     ],
+     [
+      "2026-06-11",
+      160.527
+     ],
+     [
+      "2026-06-12",
+      160.13
+     ],
+     [
+      "2026-06-15",
+      159.955
+     ],
+     [
+      "2026-06-16",
+      160.229
+     ],
+     [
+      "2026-06-17",
+      160.419
+     ],
+     [
+      "2026-06-18",
+      160.6
+     ],
+     [
+      "2026-06-19",
+      161.289
+     ],
+     [
+      "2026-06-22",
+      161.433
+     ],
+     [
+      "2026-06-23",
+      161.57
+     ],
+     [
+      "2026-06-24",
+      161.599
+     ],
+     [
+      "2026-06-25",
+      161.763
+     ],
+     [
+      "2026-06-26",
+      161.805
+     ],
+     [
+      "2026-06-29",
+      161.787
+     ],
+     [
+      "2026-06-30",
+      161.923
+     ],
+     [
+      "2026-07-01",
+      162.628
+     ],
+     [
+      "2026-07-02",
+      162.539
+     ],
+     [
+      "2026-07-03",
+      161.449
+     ],
+     [
+      "2026-07-06",
+      161.452
+     ],
+     [
+      "2026-07-07",
+      162.088
+     ],
+     [
+      "2026-07-08",
+      162.363
+     ],
+     [
+      "2026-07-09",
+      162.539
+     ],
+     [
+      "2026-07-10",
+      162.363
+     ],
+     [
+      "2026-07-13",
+      161.878
+     ],
+     [
+      "2026-07-14",
+      162.429
+     ],
+     [
+      "2026-07-15",
+      162.187
+     ],
+     [
+      "2026-07-16",
+      162.072
+     ],
+     [
+      "2026-07-17",
+      162.376
+     ],
+     [
+      "2026-07-20",
+      162.512
+     ],
+     [
+      "2026-07-21",
+      162.487
+     ],
+     [
+      "2026-07-22",
+      163.186
+     ],
+     [
+      "2026-07-23",
+      163.081
+     ],
+     [
+      "2026-07-24",
+      163.832
+     ],
+     [
+      "2026-07-27",
+      163.611
+     ],
+     [
+      "2026-07-28",
+      163.771
+     ],
+     [
+      "2026-07-29",
+      163.864
+     ],
+     [
+      "2026-07-30",
+      163.3
+     ],
+     [
+      "2026-07-31",
+      160.183
+     ],
+     [
+      "2026-08-03",
+      157.582
+     ],
+     [
+      "2026-08-04",
+      157.529
+     ],
+     [
+      "2026-08-05",
+      157.692
+     ],
+     [
+      "2026-08-06",
+      157.6
+     ],
+     [
+      "2026-08-07",
+      158.409
+     ],
+     [
+      "2026-08-10",
+      157.891
+     ],
+     [
+      "2026-08-11",
+      159.156
+     ],
+     [
+      "2026-08-12",
+      159.265
+     ],
+     [
+      "2026-08-13",
+      159.328
+     ],
+     [
+      "2026-08-14",
+      159.426
+     ],
+     [
+      "2026-08-17",
+      159.223
+     ],
+     [
+      "2026-08-18",
+      159.34
+     ],
+     [
+      "2026-08-19",
+      159.55
+     ],
+     [
+      "2026-08-20",
+      158.276
+     ],
+     [
+      "2026-08-21",
+      158.883
+     ],
+     [
+      "2026-08-24",
+      158.904
+     ],
+     [
+      "2026-08-25",
+      159.139
+     ],
+     [
+      "2026-08-26",
+      159.223
+     ],
+     [
+      "2026-08-27",
+      159.255
+     ],
+     [
+      "2026-08-28",
+      159.321
+     ],
+     [
+      "2026-08-31",
+      160.122
+     ],
+     [
+      "2026-09-01",
+      159.747
+     ],
+     [
+      "2026-09-02",
+      160.196
+     ],
+     [
+      "2026-09-03",
+      158.923
+     ],
+     [
+      "2026-09-04",
+      155.66
+     ],
+     [
+      "2026-09-07",
+      156.197
+     ],
+     [
+      "2026-09-08",
+      153.855
+     ],
+     [
+      "2026-09-09",
+      153.478
+     ],
+     [
+      "2026-09-10",
+      153.573
+     ],
+     [
+      "2026-09-11",
+      154.482
+     ],
+     [
+      "2026-09-14",
+      153.424
+     ],
+     [
+      "2026-09-15",
+      154.385
+     ],
+     [
+      "2026-09-16",
+      155.266
+     ],
+     [
+      "2026-09-17",
+      156.014
+     ],
+     [
+      "2026-09-18",
+      156.129
+     ],
+     [
+      "2026-09-21",
+      157.046
+     ],
+     [
+      "2026-09-22",
+      157.369
+     ],
+     [
+      "2026-09-23",
+      157.464
+     ],
+     [
+      "2026-09-24",
+      158.265
+     ],
+     [
+      "2026-09-25",
+      158.811
+     ],
+     [
+      "2026-09-28",
+      157.463
+     ],
+     [
+      "2026-09-29",
+      157.361
+     ],
+     [
+      "2026-09-30",
+      157.404
+     ],
+     [
+      "2026-10-01",
+      157.558
+     ],
+     [
+      "2026-10-02",
+      157.927
+     ],
+     [
+      "2026-10-05",
+      157.734
+     ],
+     [
+      "2026-10-06",
+      157.963
+     ],
+     [
+      "2026-10-07",
+      158.296
+     ],
+     [
+      "2026-10-08",
+      158.06
+     ],
+     [
+      "2026-10-09",
+      158.063
+     ],
+     [
+      "2026-10-12",
+      158.203
+     ],
+     [
+      "2026-10-13",
+      158.52
+     ],
+     [
+      "2026-10-14",
+      158.322
+     ],
+     [
+      "2026-10-15",
+      157.957
+     ],
+     [
+      "2026-10-16",
+      158.143
+     ],
+     [
+      "2026-10-19",
+      157.806
+     ],
+     [
+      "2026-10-20",
+      158.523
+     ],
+     [
+      "2026-10-21",
+      158.268
+     ],
+     [
+      "2026-10-22",
+      158.132
+     ],
+     [
+      "2026-10-23",
+      156.494
+     ],
+     [
+      "2026-10-26",
+      156.83
+     ],
+     [
+      "2026-10-27",
+      157.528
+     ],
+     [
+      "2026-10-28",
+      157.993
+     ],
+     [
+      "2026-10-29",
+      157.833
+     ],
+     [
+      "2026-10-30",
+      157.804
+     ],
+     [
+      "2026-11-02",
+      157.677
+     ],
+     [
+      "2026-11-03",
+      157.915
+     ],
+     [
+      "2026-11-04",
+      158.469
+     ],
+     [
+      "2026-11-05",
+      158.357
+     ],
+     [
+      "2026-11-06",
+      157.498
+     ],
+     [
+      "2026-11-09",
+      158.292
+     ],
+     [
+      "2026-11-10",
+      157.983
+     ],
+     [
+      "2026-11-11",
+      158.705
+     ],
+     [
+      "2026-11-12",
+      159.734
+     ],
+     [
+      "2026-11-13",
+      159.875
+     ],
+     [
+      "2026-11-16",
+      159.78
+     ],
+     [
+      "2026-11-17",
+      159.523
+     ],
+     [
+      "2026-11-18",
+      159.504
+     ],
+     [
+      "2026-11-19",
+      159.381
+     ],
+     [
+      "2026-11-20",
+      159.707
+     ],
+     [
+      "2026-11-23",
+      158.931
+     ],
+     [
+      "2026-11-24",
+      159.009
+     ],
+     [
+      "2026-11-25",
+      159.262
+     ],
+     [
+      "2026-11-26",
+      159.215
+     ],
+     [
+      "2026-11-27",
+      159.281
+     ],
+     [
+      "2026-11-30",
+      159.561
+     ],
+     [
+      "2026-12-01",
+      159.611
+     ],
+     [
+      "2026-12-02",
+      160.71
+     ],
+     [
+      "2026-12-03",
+      160.578
+     ],
+     [
+      "2026-12-04",
+      160.935
+     ],
+     [
+      "2026-12-07",
+      160.74
+     ],
+     [
+      "2026-12-08",
+      160.332
+     ],
+     [
+      "2026-12-09",
+      160.734
+     ],
+     [
+      "2026-12-10",
+      161.094
+     ],
+     [
+      "2026-12-11",
+      161.56
+     ],
+     [
+      "2026-12-14",
+      161.41
+     ],
+     [
+      "2026-12-15",
+      161.762
+     ]
+    ]
+   },
+   {
+    "id": "usdeur",
+    "name": "USD/EUR",
+    "dp": 4,
+    "inv": "EUR/USD",
+    "series": [
+     [
+      "2025-12-31",
+      0.85126
+     ],
+     [
+      "2026-01-02",
+      0.85103
+     ],
+     [
+      "2026-01-05",
+      0.85436
+     ],
+     [
+      "2026-01-06",
+      0.85361
+     ],
+     [
+      "2026-01-07",
+      0.85556
+     ],
+     [
+      "2026-01-08",
+      0.8564
+     ],
+     [
+      "2026-01-09",
+      0.85779
+     ],
+     [
+      "2026-01-12",
+      0.86031
+     ],
+     [
+      "2026-01-13",
+      0.85712
+     ],
+     [
+      "2026-01-14",
+      0.85892
+     ],
+     [
+      "2026-01-15",
+      0.85864
+     ],
+     [
+      "2026-01-16",
+      0.8614
+     ],
+     [
+      "2026-01-19",
+      0.86022
+     ],
+     [
+      "2026-01-20",
+      0.85917
+     ],
+     [
+      "2026-01-21",
+      0.85267
+     ],
+     [
+      "2026-01-22",
+      0.85668
+     ],
+     [
+      "2026-01-23",
+      0.85073
+     ],
+     [
+      "2026-01-26",
+      0.84328
+     ],
+     [
+      "2026-01-27",
+      0.842
+     ],
+     [
+      "2026-01-28",
+      0.83211
+     ],
+     [
+      "2026-01-29",
+      0.83488
+     ],
+     [
+      "2026-01-30",
+      0.83572
+     ],
+     [
+      "2026-02-02",
+      0.84394
+     ],
+     [
+      "2026-02-03",
+      0.84755
+     ],
+     [
+      "2026-02-04",
+      0.8463
+     ],
+     [
+      "2026-02-05",
+      0.84734
+     ],
+     [
+      "2026-02-06",
+      0.84905
+     ],
+     [
+      "2026-02-09",
+      0.84561
+     ],
+     [
+      "2026-02-10",
+      0.84005
+     ],
+     [
+      "2026-02-11",
+      0.84107
+     ],
+     [
+      "2026-02-12",
+      0.84203
+     ],
+     [
+      "2026-02-13",
+      0.84257
+     ],
+     [
+      "2026-02-16",
+      0.84264
+     ],
+     [
+      "2026-02-17",
+      0.84389
+     ],
+     [
+      "2026-02-18",
+      0.84375
+     ],
+     [
+      "2026-02-19",
+      0.84826
+     ],
+     [
+      "2026-02-20",
+      0.84968
+     ],
+     [
+      "2026-02-23",
+      0.84497
+     ],
+     [
+      "2026-02-24",
+      0.8479
+     ],
+     [
+      "2026-02-25",
+      0.84924
+     ],
+     [
+      "2026-02-26",
+      0.84637
+     ],
+     [
+      "2026-02-27",
+      0.84724
+     ],
+     [
+      "2026-03-02",
+      0.85038
+     ],
+     [
+      "2026-03-03",
+      0.8549
+     ],
+     [
+      "2026-03-04",
+      0.86116
+     ],
+     [
+      "2026-03-05",
+      0.85943
+     ],
+     [
+      "2026-03-06",
+      0.86147
+     ],
+     [
+      "2026-03-09",
+      0.86781
+     ],
+     [
+      "2026-03-10",
+      0.86079
+     ],
+     [
+      "2026-03-11",
+      0.86123
+     ],
+     [
+      "2026-03-12",
+      0.86631
+     ],
+     [
+      "2026-03-13",
+      0.86793
+     ],
+     [
+      "2026-03-16",
+      0.8745
+     ],
+     [
+      "2026-03-17",
+      0.8696
+     ],
+     [
+      "2026-03-18",
+      0.86659
+     ],
+     [
+      "2026-03-19",
+      0.87226
+     ],
+     [
+      "2026-03-20",
+      0.86374
+     ],
+     [
+      "2026-03-23",
+      0.86504
+     ],
+     [
+      "2026-03-24",
+      0.86154
+     ],
+     [
+      "2026-03-25",
+      0.86098
+     ],
+     [
+      "2026-03-26",
+      0.86494
+     ],
+     [
+      "2026-03-27",
+      0.86692
+     ],
+     [
+      "2026-03-30",
+      0.87017
+     ],
+     [
+      "2026-03-31",
+      0.8726
+     ],
+     [
+      "2026-04-01",
+      0.86399
+     ],
+     [
+      "2026-04-02",
+      0.86277
+     ],
+     [
+      "2026-04-03",
+      0.86642
+     ],
+     [
+      "2026-04-06",
+      0.86881
+     ],
+     [
+      "2026-04-07",
+      0.86646
+     ],
+     [
+      "2026-04-08",
+      0.85568
+     ],
+     [
+      "2026-04-09",
+      0.85768
+     ],
+     [
+      "2026-04-10",
+      0.85534
+     ],
+     [
+      "2026-04-13",
+      0.85652
+     ],
+     [
+      "2026-04-14",
+      0.8497
+     ],
+     [
+      "2026-04-15",
+      0.8475
+     ],
+     [
+      "2026-04-16",
+      0.8468
+     ],
+     [
+      "2026-04-17",
+      0.8487
+     ],
+     [
+      "2026-04-20",
+      0.8517
+     ],
+     [
+      "2026-04-21",
+      0.84858
+     ],
+     [
+      "2026-04-22",
+      0.85148
+     ],
+     [
+      "2026-04-23",
+      0.85426
+     ],
+     [
+      "2026-04-24",
+      0.85588
+     ],
+     [
+      "2026-04-27",
+      0.85423
+     ],
+     [
+      "2026-04-28",
+      0.85299
+     ],
+     [
+      "2026-04-29",
+      0.8534
+     ],
+     [
+      "2026-04-30",
+      0.85582
+     ],
+     [
+      "2026-05-01",
+      0.85258
+     ],
+     [
+      "2026-05-04",
+      0.85276
+     ],
+     [
+      "2026-05-05",
+      0.85529
+     ],
+     [
+      "2026-05-06",
+      0.85355
+     ],
+     [
+      "2026-05-07",
+      0.85125
+     ],
+     [
+      "2026-05-08",
+      0.8524
+     ],
+     [
+      "2026-05-11",
+      0.8497
+     ],
+     [
+      "2026-05-12",
+      0.8489
+     ],
+     [
+      "2026-05-13",
+      0.85212
+     ],
+     [
+      "2026-05-14",
+      0.85353
+     ],
+     [
+      "2026-05-15",
+      0.85748
+     ],
+     [
+      "2026-05-18",
+      0.861
+     ],
+     [
+      "2026-05-19",
+      0.85799
+     ],
+     [
+      "2026-05-20",
+      0.86154
+     ],
+     [
+      "2026-05-21",
+      0.86019
+     ],
+     [
+      "2026-05-22",
+      0.8605
+     ],
+     [
+      "2026-05-25",
+      0.85894
+     ],
+     [
+      "2026-05-26",
+      0.8593
+     ],
+     [
+      "2026-05-27",
+      0.85934
+     ],
+     [
+      "2026-05-28",
+      0.86074
+     ],
+     [
+      "2026-05-29",
+      0.85816
+     ],
+     [
+      "2026-06-01",
+      0.85845
+     ],
+     [
+      "2026-06-02",
+      0.85944
+     ],
+     [
+      "2026-06-03",
+      0.86043
+     ],
+     [
+      "2026-06-04",
+      0.86137
+     ],
+     [
+      "2026-06-05",
+      0.86113
+     ],
+     [
+      "2026-06-08",
+      0.86786
+     ],
+     [
+      "2026-06-09",
+      0.86742
+     ],
+     [
+      "2026-06-10",
+      0.8669
+     ],
+     [
+      "2026-06-11",
+      0.86688
+     ],
+     [
+      "2026-06-12",
+      0.86386
+     ],
+     [
+      "2026-06-15",
+      0.86184
+     ],
+     [
+      "2026-06-16",
+      0.8625
+     ],
+     [
+      "2026-06-17",
+      0.86133
+     ],
+     [
+      "2026-06-18",
+      0.86901
+     ],
+     [
+      "2026-06-19",
+      0.87271
+     ],
+     [
+      "2026-06-22",
+      0.87239
+     ],
+     [
+      "2026-06-23",
+      0.87511
+     ],
+     [
+      "2026-06-24",
+      0.87877
+     ],
+     [
+      "2026-06-25",
+      0.88073
+     ],
+     [
+      "2026-06-26",
+      0.88015
+     ],
+     [
+      "2026-06-29",
+      0.8783
+     ],
+     [
+      "2026-06-30",
+      0.8755
+     ],
+     [
+      "2026-07-01",
+      0.87617
+     ],
+     [
+      "2026-07-02",
+      0.87889
+     ],
+     [
+      "2026-07-03",
+      0.87545
+     ],
+     [
+      "2026-07-06",
+      0.8743
+     ],
+     [
+      "2026-07-07",
+      0.87399
+     ],
+     [
+      "2026-07-08",
+      0.8769
+     ],
+     [
+      "2026-07-09",
+      0.8755
+     ],
+     [
+      "2026-07-10",
+      0.87463
+     ],
+     [
+      "2026-07-13",
+      0.87685
+     ],
+     [
+      "2026-07-14",
+      0.8784
+     ],
+     [
+      "2026-07-15",
+      0.8753
+     ],
+     [
+      "2026-07-16",
+      0.87182
+     ],
+     [
+      "2026-07-17",
+      0.87377
+     ],
+     [
+      "2026-07-20",
+      0.87507
+     ],
+     [
+      "2026-07-21",
+      0.8758
+     ],
+     [
+      "2026-07-22",
+      0.8769
+     ],
+     [
+      "2026-07-23",
+      0.87629
+     ],
+     [
+      "2026-07-24",
+      0.87898
+     ],
+     [
+      "2026-07-27",
+      0.87758
+     ],
+     [
+      "2026-07-28",
+      0.87955
+     ],
+     [
+      "2026-07-29",
+      0.87823
+     ],
+     [
+      "2026-07-30",
+      0.87205
+     ],
+     [
+      "2026-07-31",
+      0.86779
+     ],
+     [
+      "2026-08-03",
+      0.86625
+     ],
+     [
+      "2026-08-04",
+      0.86901
+     ],
+     [
+      "2026-08-05",
+      0.86712
+     ],
+     [
+      "2026-08-06",
+      0.86525
+     ],
+     [
+      "2026-08-07",
+      0.8677
+     ],
+     [
+      "2026-08-10",
+      0.86532
+     ],
+     [
+      "2026-08-11",
+      0.86607
+     ],
+     [
+      "2026-08-12",
+      0.86627
+     ],
+     [
+      "2026-08-13",
+      0.8673
+     ],
+     [
+      "2026-08-14",
+      0.8669
+     ],
+     [
+      "2026-08-17",
+      0.86401
+     ],
+     [
+      "2026-08-18",
+      0.86335
+     ],
+     [
+      "2026-08-19",
+      0.8636
+     ],
+     [
+      "2026-08-20",
+      0.85662
+     ],
+     [
+      "2026-08-21",
+      0.85559
+     ],
+     [
+      "2026-08-24",
+      0.85605
+     ],
+     [
+      "2026-08-25",
+      0.85702
+     ],
+     [
+      "2026-08-26",
+      0.85655
+     ],
+     [
+      "2026-08-27",
+      0.85801
+     ],
+     [
+      "2026-08-28",
+      0.8579
+     ],
+     [
+      "2026-08-31",
+      0.86289
+     ],
+     [
+      "2026-09-01",
+      0.86076
+     ],
+     [
+      "2026-09-02",
+      0.8624
+     ],
+     [
+      "2026-09-03",
+      0.86316
+     ],
+     [
+      "2026-09-04",
+      0.85997
+     ],
+     [
+      "2026-09-07",
+      0.86103
+     ],
+     [
+      "2026-09-08",
+      0.86002
+     ],
+     [
+      "2026-09-09",
+      0.86004
+     ],
+     [
+      "2026-09-10",
+      0.85956
+     ],
+     [
+      "2026-09-11",
+      0.86133
+     ],
+     [
+      "2026-09-14",
+      0.86252
+     ],
+     [
+      "2026-09-15",
+      0.86591
+     ],
+     [
+      "2026-09-16",
+      0.86673
+     ],
+     [
+      "2026-09-17",
+      0.87185
+     ],
+     [
+      "2026-09-18",
+      0.87138
+     ],
+     [
+      "2026-09-21",
+      0.8711
+     ],
+     [
+      "2026-09-22",
+      0.87225
+     ],
+     [
+      "2026-09-23",
+      0.87352
+     ],
+     [
+      "2026-09-24",
+      0.87859
+     ],
+     [
+      "2026-09-25",
+      0.87914
+     ],
+     [
+      "2026-09-28",
+      0.87889
+     ],
+     [
+      "2026-09-29",
+      0.8793
+     ],
+     [
+      "2026-09-30",
+      0.88177
+     ],
+     [
+      "2026-10-01",
+      0.88283
+     ],
+     [
+      "2026-10-02",
+      0.8889
+     ],
+     [
+      "2026-10-05",
+      0.88853
+     ],
+     [
+      "2026-10-06",
+      0.8915
+     ],
+     [
+      "2026-10-07",
+      0.88861
+     ],
+     [
+      "2026-10-08",
+      0.89275
+     ],
+     [
+      "2026-10-09",
+      0.89182
+     ],
+     [
+      "2026-10-12",
+      0.89248
+     ],
+     [
+      "2026-10-13",
+      0.89604
+     ],
+     [
+      "2026-10-14",
+      0.8925
+     ],
+     [
+      "2026-10-15",
+      0.89325
+     ],
+     [
+      "2026-10-16",
+      0.89181
+     ],
+     [
+      "2026-10-19",
+      0.89083
+     ],
+     [
+      "2026-10-20",
+      0.8916
+     ],
+     [
+      "2026-10-21",
+      0.89073
+     ],
+     [
+      "2026-10-22",
+      0.8901
+     ],
+     [
+      "2026-10-23",
+      0.89115
+     ],
+     [
+      "2026-10-26",
+      0.89146
+     ],
+     [
+      "2026-10-27",
+      0.89495
+     ],
+     [
+      "2026-10-28",
+      0.8985
+     ],
+     [
+      "2026-10-29",
+      0.8964
+     ],
+     [
+      "2026-10-30",
+      0.89423
+     ],
+     [
+      "2026-11-02",
+      0.89631
+     ],
+     [
+      "2026-11-03",
+      0.89349
+     ],
+     [
+      "2026-11-04",
+      0.89228
+     ],
+     [
+      "2026-11-05",
+      0.89008
+     ],
+     [
+      "2026-11-06",
+      0.89061
+     ],
+     [
+      "2026-11-09",
+      0.89708
+     ],
+     [
+      "2026-11-10",
+      0.89107
+     ],
+     [
+      "2026-11-11",
+      0.89534
+     ],
+     [
+      "2026-11-12",
+      0.90129
+     ],
+     [
+      "2026-11-13",
+      0.90496
+     ],
+     [
+      "2026-11-16",
+      0.90704
+     ],
+     [
+      "2026-11-17",
+      0.90924
+     ],
+     [
+      "2026-11-18",
+      0.90968
+     ],
+     [
+      "2026-11-19",
+      0.91141
+     ],
+     [
+      "2026-11-20",
+      0.9116
+     ],
+     [
+      "2026-11-23",
+      0.91145
+     ],
+     [
+      "2026-11-24",
+      0.91675
+     ],
+     [
+      "2026-11-25",
+      0.91222
+     ],
+     [
+      "2026-11-26",
+      0.91157
+     ],
+     [
+      "2026-11-27",
+      0.9114
+     ],
+     [
+      "2026-11-30",
+      0.91464
+     ],
+     [
+      "2026-12-01",
+      0.91887
+     ],
+     [
+      "2026-12-02",
+      0.92094
+     ],
+     [
+      "2026-12-03",
+      0.92216
+     ],
+     [
+      "2026-12-04",
+      0.9248
+     ],
+     [
+      "2026-12-07",
+      0.92408
+     ],
+     [
+      "2026-12-08",
+      0.91984
+     ],
+     [
+      "2026-12-09",
+      0.9203
+     ],
+     [
+      "2026-12-10",
+      0.9181
+     ],
+     [
+      "2026-12-11",
+      0.9292
+     ],
+     [
+      "2026-12-14",
+      0.92722
+     ],
+     [
+      "2026-12-15",
+      0.93082
+     ]
+    ]
+   },
+   {
+    "id": "usdcny",
+    "name": "USD/CNY",
+    "dp": 4,
+    "series": [
+     [
+      "2025-12-31",
+      6.9961
+     ],
+     [
+      "2026-01-02",
+      6.9961
+     ],
+     [
+      "2026-01-05",
+      6.9931
+     ],
+     [
+      "2026-01-06",
+      6.988
+     ],
+     [
+      "2026-01-07",
+      6.9834
+     ],
+     [
+      "2026-01-08",
+      6.9965
+     ],
+     [
+      "2026-01-09",
+      6.9835
+     ],
+     [
+      "2026-01-12",
+      6.9772
+     ],
+     [
+      "2026-01-13",
+      6.9731
+     ],
+     [
+      "2026-01-14",
+      6.9775
+     ],
+     [
+      "2026-01-15",
+      6.973
+     ],
+     [
+      "2026-01-16",
+      6.966
+     ],
+     [
+      "2026-01-19",
+      6.9681
+     ],
+     [
+      "2026-01-20",
+      6.9681
+     ],
+     [
+      "2026-01-21",
+      6.9599
+     ],
+     [
+      "2026-01-22",
+      6.9637
+     ],
+     [
+      "2026-01-23",
+      6.9726
+     ],
+     [
+      "2026-01-26",
+      6.9726
+     ],
+     [
+      "2026-01-27",
+      6.9542
+     ],
+     [
+      "2026-01-28",
+      6.9545
+     ],
+     [
+      "2026-01-29",
+      6.9545
+     ],
+     [
+      "2026-01-30",
+      6.948
+     ],
+     [
+      "2026-02-02",
+      6.951
+     ],
+     [
+      "2026-02-03",
+      6.9463
+     ],
+     [
+      "2026-02-04",
+      6.9377
+     ],
+     [
+      "2026-02-05",
+      6.9377
+     ],
+     [
+      "2026-02-06",
+      6.9378
+     ],
+     [
+      "2026-02-09",
+      6.9388
+     ],
+     [
+      "2026-02-10",
+      6.922
+     ],
+     [
+      "2026-02-11",
+      6.9106
+     ],
+     [
+      "2026-02-12",
+      6.9125
+     ],
+     [
+      "2026-02-13",
+      6.9001
+     ],
+     [
+      "2026-02-16",
+      6.908
+     ],
+     [
+      "2026-02-17",
+      6.908
+     ],
+     [
+      "2026-02-18",
+      6.908
+     ],
+     [
+      "2026-02-19",
+      6.908
+     ],
+     [
+      "2026-02-20",
+      6.9081
+     ],
+     [
+      "2026-02-23",
+      6.908
+     ],
+     [
+      "2026-02-24",
+      6.908
+     ],
+     [
+      "2026-02-25",
+      6.8831
+     ],
+     [
+      "2026-02-26",
+      6.8692
+     ],
+     [
+      "2026-02-27",
+      6.8409
+     ],
+     [
+      "2026-03-02",
+      6.8579
+     ],
+     [
+      "2026-03-03",
+      6.882
+     ],
+     [
+      "2026-03-04",
+      6.8997
+     ],
+     [
+      "2026-03-05",
+      6.897
+     ],
+     [
+      "2026-03-06",
+      6.897
+     ],
+     [
+      "2026-03-09",
+      6.8965
+     ],
+     [
+      "2026-03-10",
+      6.911
+     ],
+     [
+      "2026-03-11",
+      6.8765
+     ],
+     [
+      "2026-03-12",
+      6.8655
+     ],
+     [
+      "2026-03-13",
+      6.8689
+     ],
+     [
+      "2026-03-16",
+      6.8961
+     ],
+     [
+      "2026-03-17",
+      6.9555
+     ],
+     [
+      "2026-03-18",
+      6.8863
+     ],
+     [
+      "2026-03-19",
+      6.8726
+     ],
+     [
+      "2026-03-20",
+      6.8998
+     ],
+     [
+      "2026-03-23",
+      6.8857
+     ],
+     [
+      "2026-03-24",
+      6.88
+     ],
+     [
+      "2026-03-25",
+      6.8918
+     ],
+     [
+      "2026-03-26",
+      6.901
+     ],
+     [
+      "2026-03-27",
+      6.9107
+     ],
+     [
+      "2026-03-30",
+      6.9116
+     ],
+     [
+      "2026-03-31",
+      6.9116
+     ],
+     [
+      "2026-04-01",
+      6.8942
+     ],
+     [
+      "2026-04-02",
+      6.8705
+     ],
+     [
+      "2026-04-03",
+      6.8851
+     ],
+     [
+      "2026-04-06",
+      6.8824
+     ],
+     [
+      "2026-04-07",
+      6.8823
+     ],
+     [
+      "2026-04-08",
+      6.8567
+     ],
+     [
+      "2026-04-09",
+      6.8287
+     ],
+     [
+      "2026-04-10",
+      6.8314
+     ],
+     [
+      "2026-04-13",
+      6.8278
+     ],
+     [
+      "2026-04-14",
+      6.8303
+     ],
+     [
+      "2026-04-15",
+      6.8157
+     ],
+     [
+      "2026-04-16",
+      6.818
+     ],
+     [
+      "2026-04-17",
+      6.8211
+     ],
+     [
+      "2026-04-20",
+      6.817
+     ],
+     [
+      "2026-04-21",
+      6.8174
+     ],
+     [
+      "2026-04-22",
+      6.8208
+     ],
+     [
+      "2026-04-23",
+      6.8242
+     ],
+     [
+      "2026-04-24",
+      6.826
+     ],
+     [
+      "2026-04-27",
+      6.8359
+     ],
+     [
+      "2026-04-28",
+      6.8228
+     ],
+     [
+      "2026-04-29",
+      6.8374
+     ],
+     [
+      "2026-04-30",
+      6.8375
+     ],
+     [
+      "2026-05-01",
+      6.8273
+     ],
+     [
+      "2026-05-04",
+      6.8275
+     ],
+     [
+      "2026-05-05",
+      6.83
+     ],
+     [
+      "2026-05-06",
+      6.8301
+     ],
+     [
+      "2026-05-07",
+      6.811
+     ],
+     [
+      "2026-05-08",
+      6.8014
+     ],
+     [
+      "2026-05-11",
+      6.8005
+     ],
+     [
+      "2026-05-12",
+      6.7948
+     ],
+     [
+      "2026-05-13",
+      6.792
+     ],
+     [
+      "2026-05-14",
+      6.7908
+     ],
+     [
+      "2026-05-15",
+      6.7851
+     ],
+     [
+      "2026-05-18",
+      6.8092
+     ],
+     [
+      "2026-05-19",
+      6.8
+     ],
+     [
+      "2026-05-20",
+      6.8145
+     ],
+     [
+      "2026-05-21",
+      6.8005
+     ],
+     [
+      "2026-05-22",
+      6.8025
+     ],
+     [
+      "2026-05-25",
+      6.7945
+     ],
+     [
+      "2026-05-26",
+      6.7945
+     ],
+     [
+      "2026-05-27",
+      6.786
+     ],
+     [
+      "2026-05-28",
+      6.7788
+     ],
+     [
+      "2026-05-29",
+      6.7795
+     ],
+     [
+      "2026-06-01",
+      6.7662
+     ],
+     [
+      "2026-06-02",
+      6.765
+     ],
+     [
+      "2026-06-03",
+      6.7622
+     ],
+     [
+      "2026-06-04",
+      6.7692
+     ],
+     [
+      "2026-06-05",
+      6.7735
+     ],
+     [
+      "2026-06-08",
+      6.7655
+     ],
+     [
+      "2026-06-09",
+      6.7655
+     ],
+     [
+      "2026-06-10",
+      6.7725
+     ],
+     [
+      "2026-06-11",
+      6.7725
+     ],
+     [
+      "2026-06-12",
+      6.7755
+     ],
+     [
+      "2026-06-15",
+      6.766
+     ],
+     [
+      "2026-06-16",
+      6.757
+     ],
+     [
+      "2026-06-17",
+      6.7572
+     ],
+     [
+      "2026-06-18",
+      6.7572
+     ],
+     [
+      "2026-06-19",
+      6.7686
+     ],
+     [
+      "2026-06-22",
+      6.7686
+     ],
+     [
+      "2026-06-23",
+      6.7745
+     ],
+     [
+      "2026-06-24",
+      6.79
+     ],
+     [
+      "2026-06-25",
+      6.79
+     ],
+     [
+      "2026-06-26",
+      6.79
+     ],
+     [
+      "2026-06-29",
+      6.798
+     ],
+     [
+      "2026-06-30",
+      6.7936
+     ],
+     [
+      "2026-07-01",
+      6.7936
+     ],
+     [
+      "2026-07-02",
+      6.7942
+     ],
+     [
+      "2026-07-03",
+      6.7886
+     ],
+     [
+      "2026-07-06",
+      6.7886
+     ],
+     [
+      "2026-07-07",
+      6.7958
+     ],
+     [
+      "2026-07-08",
+      6.7934
+     ],
+     [
+      "2026-07-09",
+      6.8025
+     ],
+     [
+      "2026-07-10",
+      6.7921
+     ],
+     [
+      "2026-07-13",
+      6.7766
+     ],
+     [
+      "2026-07-14",
+      6.7795
+     ],
+     [
+      "2026-07-15",
+      6.77
+     ],
+     [
+      "2026-07-16",
+      6.7682
+     ],
+     [
+      "2026-07-17",
+      6.7725
+     ],
+     [
+      "2026-07-20",
+      6.7725
+     ],
+     [
+      "2026-07-21",
+      6.7725
+     ],
+     [
+      "2026-07-22",
+      6.7656
+     ],
+     [
+      "2026-07-23",
+      6.7725
+     ],
+     [
+      "2026-07-24",
+      6.7725
+     ],
+     [
+      "2026-07-27",
+      6.7718
+     ],
+     [
+      "2026-07-28",
+      6.7657
+     ],
+     [
+      "2026-07-29",
+      6.771
+     ],
+     [
+      "2026-07-30",
+      6.7661
+     ],
+     [
+      "2026-07-31",
+      6.755
+     ],
+     [
+      "2026-08-03",
+      6.7509
+     ],
+     [
+      "2026-08-04",
+      6.7523
+     ],
+     [
+      "2026-08-05",
+      6.7532
+     ],
+     [
+      "2026-08-06",
+      6.7497
+     ],
+     [
+      "2026-08-07",
+      6.7488
+     ],
+     [
+      "2026-08-10",
+      6.7474
+     ],
+     [
+      "2026-08-11",
+      6.7474
+     ],
+     [
+      "2026-08-12",
+      6.745
+     ],
+     [
+      "2026-08-13",
+      6.7433
+     ],
+     [
+      "2026-08-14",
+      6.7428
+     ],
+     [
+      "2026-08-17",
+      6.7428
+     ],
+     [
+      "2026-08-18",
+      6.7399
+     ],
+     [
+      "2026-08-19",
+      6.7426
+     ],
+     [
+      "2026-08-20",
+      6.7295
+     ],
+     [
+      "2026-08-21",
+      6.7225
+     ],
+     [
+      "2026-08-24",
+      6.721
+     ],
+     [
+      "2026-08-25",
+      6.7219
+     ],
+     [
+      "2026-08-26",
+      6.7203
+     ],
+     [
+      "2026-08-27",
+      6.7225
+     ],
+     [
+      "2026-08-28",
+      6.7225
+     ],
+     [
+      "2026-08-31",
+      6.726
+     ],
+     [
+      "2026-09-01",
+      6.726
+     ],
+     [
+      "2026-09-02",
+      6.7202
+     ],
+     [
+      "2026-09-03",
+      6.719
+     ],
+     [
+      "2026-09-04",
+      6.719
+     ],
+     [
+      "2026-09-07",
+      6.7108
+     ],
+     [
+      "2026-09-08",
+      6.7108
+     ],
+     [
+      "2026-09-09",
+      6.7105
+     ],
+     [
+      "2026-09-10",
+      6.7105
+     ],
+     [
+      "2026-09-11",
+      6.7061
+     ],
+     [
+      "2026-09-14",
+      6.708
+     ],
+     [
+      "2026-09-15",
+      6.7082
+     ],
+     [
+      "2026-09-16",
+      6.7112
+     ],
+     [
+      "2026-09-17",
+      6.706
+     ],
+     [
+      "2026-09-18",
+      6.7074
+     ],
+     [
+      "2026-09-21",
+      6.6975
+     ],
+     [
+      "2026-09-22",
+      6.6953
+     ],
+     [
+      "2026-09-23",
+      6.6996
+     ],
+     [
+      "2026-09-24",
+      6.7111
+     ],
+     [
+      "2026-09-25",
+      6.7111
+     ],
+     [
+      "2026-09-28",
+      6.7128
+     ],
+     [
+      "2026-09-29",
+      6.7103
+     ],
+     [
+      "2026-09-30",
+      6.703
+     ],
+     [
+      "2026-10-01",
+      6.7045
+     ],
+     [
+      "2026-10-02",
+      6.7045
+     ],
+     [
+      "2026-10-05",
+      6.7045
+     ],
+     [
+      "2026-10-06",
+      6.7045
+     ],
+     [
+      "2026-10-07",
+      6.7045
+     ],
+     [
+      "2026-10-08",
+      6.7045
+     ],
+     [
+      "2026-10-09",
+      6.7021
+     ],
+     [
+      "2026-10-12",
+      6.692
+     ],
+     [
+      "2026-10-13",
+      6.692
+     ],
+     [
+      "2026-10-14",
+      6.692
+     ],
+     [
+      "2026-10-15",
+      6.6926
+     ],
+     [
+      "2026-10-16",
+      6.6909
+     ],
+     [
+      "2026-10-19",
+      6.6909
+     ],
+     [
+      "2026-10-20",
+      6.6909
+     ],
+     [
+      "2026-10-21",
+      6.6779
+     ],
+     [
+      "2026-10-22",
+      6.6779
+     ],
+     [
+      "2026-10-23",
+      6.6779
+     ],
+     [
+      "2026-10-26",
+      6.6779
+     ],
+     [
+      "2026-10-27",
+      6.67
+     ],
+     [
+      "2026-10-28",
+      6.668
+     ],
+     [
+      "2026-10-29",
+      6.666
+     ],
+     [
+      "2026-10-30",
+      6.661
+     ],
+     [
+      "2026-11-02",
+      6.661
+     ],
+     [
+      "2026-11-03",
+      6.648
+     ],
+     [
+      "2026-11-04",
+      6.6701
+     ],
+     [
+      "2026-11-05",
+      6.6731
+     ],
+     [
+      "2026-11-06",
+      6.688
+     ],
+     [
+      "2026-11-09",
+      6.676
+     ],
+     [
+      "2026-11-10",
+      6.6727
+     ],
+     [
+      "2026-11-11",
+      6.6703
+     ],
+     [
+      "2026-11-12",
+      6.6703
+     ],
+     [
+      "2026-11-13",
+      6.6704
+     ],
+     [
+      "2026-11-16",
+      6.671
+     ],
+     [
+      "2026-11-17",
+      6.6642
+     ],
+     [
+      "2026-11-18",
+      6.6659
+     ],
+     [
+      "2026-11-19",
+      6.6676
+     ],
+     [
+      "2026-11-20",
+      6.6665
+     ],
+     [
+      "2026-11-23",
+      6.677
+     ],
+     [
+      "2026-11-24",
+      6.6643
+     ],
+     [
+      "2026-11-25",
+      6.664
+     ],
+     [
+      "2026-11-26",
+      6.664
+     ],
+     [
+      "2026-11-27",
+      6.664
+     ],
+     [
+      "2026-11-30",
+      6.664
+     ],
+     [
+      "2026-12-01",
+      6.664
+     ],
+     [
+      "2026-12-02",
+      6.6633
+     ],
+     [
+      "2026-12-03",
+      6.6606
+     ],
+     [
+      "2026-12-04",
+      6.66
+     ],
+     [
+      "2026-12-07",
+      6.6701
+     ],
+     [
+      "2026-12-08",
+      6.6661
+     ],
+     [
+      "2026-12-09",
+      6.6743
+     ],
+     [
+      "2026-12-10",
+      6.6739
+     ],
+     [
+      "2026-12-11",
+      6.6781
+     ],
+     [
+      "2026-12-14",
+      6.6781
+     ],
+     [
+      "2026-12-15",
+      6.6781
+     ]
+    ]
+   },
+   {
+    "id": "cadcny",
+    "name": "CAD/CNY",
+    "dp": 4,
+    "series": [
+     [
+      "2025-12-31",
+      5.108619
+     ],
+     [
+      "2026-01-02",
+      5.100685
+     ],
+     [
+      "2026-01-05",
+      5.087112
+     ],
+     [
+      "2026-01-06",
+      5.073879
+     ],
+     [
+      "2026-01-07",
+      5.054757
+     ],
+     [
+      "2026-01-08",
+      5.048745
+     ],
+     [
+      "2026-01-09",
+      5.03711
+     ],
+     [
+      "2026-01-12",
+      5.014554
+     ],
+     [
+      "2026-01-13",
+      5.025404
+     ],
+     [
+      "2026-01-14",
+      5.024664
+     ],
+     [
+      "2026-01-15",
+      5.022111
+     ],
+     [
+      "2026-01-16",
+      5.015697
+     ],
+     [
+      "2026-01-19",
+      5.013238
+     ],
+     [
+      "2026-01-20",
+      5.022416
+     ],
+     [
+      "2026-01-21",
+      5.031374
+     ],
+     [
+      "2026-01-22",
+      5.030412
+     ],
+     [
+      "2026-01-23",
+      5.058437
+     ],
+     [
+      "2026-01-26",
+      5.088783
+     ],
+     [
+      "2026-01-27",
+      5.071616
+     ],
+     [
+      "2026-01-28",
+      5.116801
+     ],
+     [
+      "2026-01-29",
+      5.13706
+     ],
+     [
+      "2026-01-30",
+      5.149718
+     ],
+     [
+      "2026-02-02",
+      5.097611
+     ],
+     [
+      "2026-02-03",
+      5.080044
+     ],
+     [
+      "2026-02-04",
+      5.086514
+     ],
+     [
+      "2026-02-05",
+      5.075425
+     ],
+     [
+      "2026-02-06",
+      5.059582
+     ],
+     [
+      "2026-02-09",
+      5.080058
+     ],
+     [
+      "2026-02-10",
+      5.103892
+     ],
+     [
+      "2026-02-11",
+      5.099321
+     ],
+     [
+      "2026-02-12",
+      5.091931
+     ],
+     [
+      "2026-02-13",
+      5.069614
+     ],
+     [
+      "2026-02-16",
+      5.072735
+     ],
+     [
+      "2026-02-17",
+      5.065927
+     ],
+     [
+      "2026-02-18",
+      5.06537
+     ],
+     [
+      "2026-02-19",
+      5.043772
+     ],
+     [
+      "2026-02-20",
+      5.047272
+     ],
+     [
+      "2026-02-23",
+      5.061362
+     ],
+     [
+      "2026-02-24",
+      5.044619
+     ],
+     [
+      "2026-02-25",
+      5.024051
+     ],
+     [
+      "2026-02-26",
+      5.022887
+     ],
+     [
+      "2026-02-27",
+      5.002194
+     ],
+     [
+      "2026-03-02",
+      5.017339
+     ],
+     [
+      "2026-03-03",
+      5.034014
+     ],
+     [
+      "2026-03-04",
+      5.045817
+     ],
+     [
+      "2026-03-05",
+      5.054969
+     ],
+     [
+      "2026-03-06",
+      5.045392
+     ],
+     [
+      "2026-03-09",
+      5.070173
+     ],
+     [
+      "2026-03-10",
+      5.08633
+     ],
+     [
+      "2026-03-11",
+      5.062615
+     ],
+     [
+      "2026-03-12",
+      5.047531
+     ],
+     [
+      "2026-03-13",
+      5.038584
+     ],
+     [
+      "2026-03-16",
+      5.029354
+     ],
+     [
+      "2026-03-17",
+      5.082944
+     ],
+     [
+      "2026-03-18",
+      5.030352
+     ],
+     [
+      "2026-03-19",
+      5.005754
+     ],
+     [
+      "2026-03-20",
+      5.023224
+     ],
+     [
+      "2026-03-23",
+      5.022466
+     ],
+     [
+      "2026-03-24",
+      5.01067
+     ],
+     [
+      "2026-03-25",
+      5.009595
+     ],
+     [
+      "2026-03-26",
+      4.995584
+     ],
+     [
+      "2026-03-27",
+      4.988991
+     ],
+     [
+      "2026-03-30",
+      4.972553
+     ],
+     [
+      "2026-03-31",
+      4.962271
+     ],
+     [
+      "2026-04-01",
+      4.958822
+     ],
+     [
+      "2026-04-02",
+      4.951212
+     ],
+     [
+      "2026-04-03",
+      4.947259
+     ],
+     [
+      "2026-04-06",
+      4.935141
+     ],
+     [
+      "2026-04-07",
+      4.947166
+     ],
+     [
+      "2026-04-08",
+      4.953547
+     ],
+     [
+      "2026-04-09",
+      4.930291
+     ],
+     [
+      "2026-04-10",
+      4.94216
+     ],
+     [
+      "2026-04-13",
+      4.921753
+     ],
+     [
+      "2026-04-14",
+      4.954878
+     ],
+     [
+      "2026-04-15",
+      4.951075
+     ],
+     [
+      "2026-04-16",
+      4.965298
+     ],
+     [
+      "2026-04-17",
+      4.97876
+     ],
+     [
+      "2026-04-20",
+      4.974097
+     ],
+     [
+      "2026-04-21",
+      4.996629
+     ],
+     [
+      "2026-04-22",
+      4.994142
+     ],
+     [
+      "2026-04-23",
+      4.992209
+     ],
+     [
+      "2026-04-24",
+      4.983064
+     ],
+     [
+      "2026-04-27",
+      4.998464
+     ],
+     [
+      "2026-04-28",
+      5.008846
+     ],
+     [
+      "2026-04-29",
+      4.998465
+     ],
+     [
+      "2026-04-30",
+      5.001353
+     ],
+     [
+      "2026-05-01",
+      5.027615
+     ],
+     [
+      "2026-05-04",
+      5.024617
+     ],
+     [
+      "2026-05-05",
+      5.014279
+     ],
+     [
+      "2026-05-06",
+      5.02084
+     ],
+     [
+      "2026-05-07",
+      4.994537
+     ],
+     [
+      "2026-05-08",
+      4.978808
+     ],
+     [
+      "2026-05-11",
+      4.970036
+     ],
+     [
+      "2026-05-12",
+      4.96754
+     ],
+     [
+      "2026-05-13",
+      4.958641
+     ],
+     [
+      "2026-05-14",
+      4.955088
+     ],
+     [
+      "2026-05-15",
+      4.944075
+     ],
+     [
+      "2026-05-18",
+      4.948079
+     ],
+     [
+      "2026-05-19",
+      4.949522
+     ],
+     [
+      "2026-05-20",
+      4.957045
+     ],
+     [
+      "2026-05-21",
+      4.946646
+     ],
+     [
+      "2026-05-22",
+      4.937971
+     ],
+     [
+      "2026-05-25",
+      4.922802
+     ],
+     [
+      "2026-05-26",
+      4.922088
+     ],
+     [
+      "2026-05-27",
+      4.914613
+     ],
+     [
+      "2026-05-28",
+      4.89688
+     ],
+     [
+      "2026-05-29",
+      4.918776
+     ],
+     [
+      "2026-06-01",
+      4.904358
+     ],
+     [
+      "2026-06-02",
+      4.888288
+     ],
+     [
+      "2026-06-03",
+      4.884395
+     ],
+     [
+      "2026-06-04",
+      4.872312
+     ],
+     [
+      "2026-06-05",
+      4.870919
+     ],
+     [
+      "2026-06-08",
+      4.851768
+     ],
+     [
+      "2026-06-09",
+      4.847632
+     ],
+     [
+      "2026-06-10",
+      4.853517
+     ],
+     [
+      "2026-06-11",
+      4.855953
+     ],
+     [
+      "2026-06-12",
+      4.849203
+     ],
+     [
+      "2026-06-15",
+      4.845455
+     ],
+     [
+      "2026-06-16",
+      4.829878
+     ],
+     [
+      "2026-06-17",
+      4.828054
+     ],
+     [
+      "2026-06-18",
+      4.792408
+     ],
+     [
+      "2026-06-19",
+      4.786609
+     ],
+     [
+      "2026-06-22",
+      4.775262
+     ],
+     [
+      "2026-06-23",
+      4.784792
+     ],
+     [
+      "2026-06-24",
+      4.77846
+     ],
+     [
+      "2026-06-25",
+      4.769866
+     ],
+     [
+      "2026-06-26",
+      4.781488
+     ],
+     [
+      "2026-06-29",
+      4.790765
+     ],
+     [
+      "2026-06-30",
+      4.781195
+     ],
+     [
+      "2026-07-01",
+      4.782541
+     ],
+     [
+      "2026-07-02",
+      4.778826
+     ],
+     [
+      "2026-07-03",
+      4.783972
+     ],
+     [
+      "2026-07-06",
+      4.779291
+     ],
+     [
+      "2026-07-07",
+      4.783147
+     ],
+     [
+      "2026-07-08",
+      4.782906
+     ],
+     [
+      "2026-07-09",
+      4.801652
+     ],
+     [
+      "2026-07-10",
+      4.795868
+     ],
+     [
+      "2026-07-13",
+      4.784586
+     ],
+     [
+      "2026-07-14",
+      4.791369
+     ],
+     [
+      "2026-07-15",
+      4.817991
+     ],
+     [
+      "2026-07-16",
+      4.821651
+     ],
+     [
+      "2026-07-17",
+      4.824749
+     ],
+     [
+      "2026-07-20",
+      4.830909
+     ],
+     [
+      "2026-07-21",
+      4.812988
+     ],
+     [
+      "2026-07-22",
+      4.796563
+     ],
+     [
+      "2026-07-23",
+      4.808136
+     ],
+     [
+      "2026-07-24",
+      4.808341
+     ],
+     [
+      "2026-07-27",
+      4.807298
+     ],
+     [
+      "2026-07-28",
+      4.790147
+     ],
+     [
+      "2026-07-29",
+      4.800051
+     ],
+     [
+      "2026-07-30",
+      4.820602
+     ],
+     [
+      "2026-07-31",
+      4.821143
+     ],
+     [
+      "2026-08-03",
+      4.817598
+     ],
+     [
+      "2026-08-04",
+      4.807173
+     ],
+     [
+      "2026-08-05",
+      4.801251
+     ],
+     [
+      "2026-08-06",
+      4.817704
+     ],
+     [
+      "2026-08-07",
+      4.815859
+     ],
+     [
+      "2026-08-10",
+      4.836534
+     ],
+     [
+      "2026-08-11",
+      4.842539
+     ],
+     [
+      "2026-08-12",
+      4.845894
+     ],
+     [
+      "2026-08-13",
+      4.837166
+     ],
+     [
+      "2026-08-14",
+      4.841496
+     ],
+     [
+      "2026-08-17",
+      4.860762
+     ],
+     [
+      "2026-08-18",
+      4.859442
+     ],
+     [
+      "2026-08-19",
+      4.851524
+     ],
+     [
+      "2026-08-20",
+      4.872777
+     ],
+     [
+      "2026-08-21",
+      4.877951
+     ],
+     [
+      "2026-08-24",
+      4.872832
+     ],
+     [
+      "2026-08-25",
+      4.856583
+     ],
+     [
+      "2026-08-26",
+      4.857042
+     ],
+     [
+      "2026-08-27",
+      4.845045
+     ],
+     [
+      "2026-08-28",
+      4.853265
+     ],
+     [
+      "2026-08-31",
+      4.839162
+     ],
+     [
+      "2026-09-01",
+      4.855967
+     ],
+     [
+      "2026-09-02",
+      4.836729
+     ],
+     [
+      "2026-09-03",
+      4.853051
+     ],
+     [
+      "2026-09-04",
+      4.872548
+     ],
+     [
+      "2026-09-07",
+      4.851052
+     ],
+     [
+      "2026-09-08",
+      4.861172
+     ],
+     [
+      "2026-09-09",
+      4.870622
+     ],
+     [
+      "2026-09-10",
+      4.86099
+     ],
+     [
+      "2026-09-11",
+      4.847094
+     ],
+     [
+      "2026-09-14",
+      4.837384
+     ],
+     [
+      "2026-09-15",
+      4.826147
+     ],
+     [
+      "2026-09-16",
+      4.819879
+     ],
+     [
+      "2026-09-17",
+      4.794041
+     ],
+     [
+      "2026-09-18",
+      4.794322
+     ],
+     [
+      "2026-09-21",
+      4.785946
+     ],
+     [
+      "2026-09-22",
+      4.771179
+     ],
+     [
+      "2026-09-23",
+      4.763076
+     ],
+     [
+      "2026-09-24",
+      4.758026
+     ],
+     [
+      "2026-09-25",
+      4.744168
+     ],
+     [
+      "2026-09-28",
+      4.74242
+     ],
+     [
+      "2026-09-29",
+      4.733196
+     ],
+     [
+      "2026-09-30",
+      4.723316
+     ],
+     [
+      "2026-10-01",
+      4.709638
+     ],
+     [
+      "2026-10-02",
+      4.714706
+     ],
+     [
+      "2026-10-05",
+      4.703625
+     ],
+     [
+      "2026-10-06",
+      4.700393
+     ],
+     [
+      "2026-10-07",
+      4.717426
+     ],
+     [
+      "2026-10-08",
+      4.702338
+     ],
+     [
+      "2026-10-09",
+      4.711924
+     ],
+     [
+      "2026-10-12",
+      4.693176
+     ],
+     [
+      "2026-10-13",
+      4.686176
+     ],
+     [
+      "2026-10-14",
+      4.707107
+     ],
+     [
+      "2026-10-15",
+      4.708854
+     ],
+     [
+      "2026-10-16",
+      4.714092
+     ],
+     [
+      "2026-10-19",
+      4.738866
+     ],
+     [
+      "2026-10-20",
+      4.743536
+     ],
+     [
+      "2026-10-21",
+      4.74748
+     ],
+     [
+      "2026-10-22",
+      4.755662
+     ],
+     [
+      "2026-10-23",
+      4.769043
+     ],
+     [
+      "2026-10-26",
+      4.765674
+     ],
+     [
+      "2026-10-27",
+      4.760002
+     ],
+     [
+      "2026-10-28",
+      4.74584
+     ],
+     [
+      "2026-10-29",
+      4.765888
+     ],
+     [
+      "2026-10-30",
+      4.762484
+     ],
+     [
+      "2026-11-02",
+      4.767972
+     ],
+     [
+      "2026-11-03",
+      4.754413
+     ],
+     [
+      "2026-11-04",
+      4.76269
+     ],
+     [
+      "2026-11-05",
+      4.776086
+     ],
+     [
+      "2026-11-06",
+      4.771281
+     ],
+     [
+      "2026-11-09",
+      4.728481
+     ],
+     [
+      "2026-11-10",
+      4.726076
+     ],
+     [
+      "2026-11-11",
+      4.70203
+     ],
+     [
+      "2026-11-12",
+      4.681602
+     ],
+     [
+      "2026-11-13",
+      4.677372
+     ],
+     [
+      "2026-11-16",
+      4.675268
+     ],
+     [
+      "2026-11-17",
+      4.661258
+     ],
+     [
+      "2026-11-18",
+      4.661762
+     ],
+     [
+      "2026-11-19",
+      4.652636
+     ],
+     [
+      "2026-11-20",
+      4.64775
+     ],
+     [
+      "2026-11-23",
+      4.656596
+     ],
+     [
+      "2026-11-24",
+      4.639165
+     ],
+     [
+      "2026-11-25",
+      4.668988
+     ],
+     [
+      "2026-11-26",
+      4.687808
+     ],
+     [
+      "2026-11-27",
+      4.678034
+     ],
+     [
+      "2026-11-30",
+      4.675671
+     ],
+     [
+      "2026-12-01",
+      4.666275
+     ],
+     [
+      "2026-12-02",
+      4.668432
+     ],
+     [
+      "2026-12-03",
+      4.679885
+     ],
+     [
+      "2026-12-04",
+      4.66612
+     ],
+     [
+      "2026-12-07",
+      4.687351
+     ],
+     [
+      "2026-12-08",
+      4.677702
+     ],
+     [
+      "2026-12-09",
+      4.684607
+     ],
+     [
+      "2026-12-10",
+      4.670492
+     ],
+     [
+      "2026-12-11",
+      4.635348
+     ],
+     [
+      "2026-12-14",
+      4.644084
+     ],
+     [
+      "2026-12-15",
+      4.628954
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -28,7 +28,9 @@ export async function dailySeries(sym, from, to) {
     const tz = res.meta.exchangeTimezoneName || "America/New_York";
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: tz });
     const m = new Map();
-    res.timestamp.forEach((t, i) => { const c = res.indicators.quote[0].close[i]; const d = fmt.format(new Date(t * 1000)); if (c != null && d <= to) m.set(d, +c.toFixed(4)); });
+    // Yahoo 当日最后一根日线的 close 偶尔为 null（盘中/结算前），用 meta.regularMarketPrice 顶上
+    const metaDate = res.meta?.regularMarketTime ? fmt.format(new Date(res.meta.regularMarketTime * 1000)) : null;
+    res.timestamp.forEach((t, i) => { let c = res.indicators.quote[0].close[i]; const d = fmt.format(new Date(t * 1000)); if (c == null && d === metaDate && res.meta?.regularMarketPrice != null) c = res.meta.regularMarketPrice; if (c != null && d <= to) m.set(d, +c.toFixed(4)); });
     return { series: [...m.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)), meta: res.meta };
   });
 }
