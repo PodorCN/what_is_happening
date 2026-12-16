@@ -81,7 +81,7 @@
      "event": "Jabil (JBL) Q1 FY27 results (before open; call 8:30 ET)",
      "cons": "EPS $4.05; revenue $11.0bn",
      "prior": "Q4 EPS $4.40; revenue $10.62bn",
-     "why": "AI-infrastructure supplier; its $22.1bn FY27 AI revenue target is the read on whether data-centre orders are holding.",
+     "why": "AI-infrastructure supplier; checks whether data-centre orders are holding after a strong fiscal 2026.",
      "src": "MarketBeat",
      "u": "https://marketbeat.com/earnings/reports/2026-12-16-jabil-inc-stock"
     },
@@ -90,7 +90,7 @@
      "event": "Fed Vice Chair for Supervision Bowman: 'Monetary Policy and Supervision and Regulation' (Yale CEO Summit, New York)",
      "cons": "—",
      "prior": "—",
-     "why": "First speech since the 12/9 hike; she told senators on 12/15 she is watching circular AI financing, so any rate signal moves the 2-year.",
+     "why": "First speech since the 12/9 hike; her views on the policy path are the day's main Fed signal.",
      "src": "Federal Reserve",
      "u": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
@@ -231,7 +231,7 @@
       },
       {
        "time": "12/15",
-       "fact": "The S&P 500 closed at 6,893.46, down 1.30% from 6,984.58 on 12/14; the Nasdaq Composite closed at 23,106.43, down 0.87% from 23,308.75.",
+       "fact": "The S&P 500 closed at 6,893.46, down 1.30% from 6,984.58 on 12/14 and 11.84% below its 10/6 record close of 7,818.93; the Nasdaq Composite closed at 23,106.43, down 0.87% from 23,308.75.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
       },
@@ -360,8 +360,8 @@
       "Cloud revenue rose 80% to $14.3 billion, with cloud infrastructure up 146% to $10.0 billion; new cloud infrastructure contracts from Google, Meta and other customers totaled $42 billion in the quarter.",
       "Oracle guided Q3 cloud revenue growth of 75-81%, about $15.8 billion against $15.21 billion expected, and total revenue growth of 36-40%.",
       "The bill: negative free cash flow of $24.4 billion in the quarter, with negative $5 billion seen for the second half of fiscal 2027, and RPO of $638 billion, down from $664 billion in Q1 and below the $691.83 billion consensus.",
-      "The shares rose {{orcl.day|abs}} to {{orcl.close}}, the S&P 500's best performer and their biggest gain since November 23; they had closed {{orcl.ytd|abs}} lower for the year before the report.",
-      "Cloudflare rose 10.27% after a seven-year artificial-intelligence agreement worth more than $8.6 billion; the Philadelphia semiconductor index closed {{sox.day|abs}} at {{sox.close}} after being up as much as 2.7% intraday."
+      "The shares rose {{orcl.day|abs}} to {{orcl.close}}, the S&P 500's best performer and their biggest gain since November 23; they are still {{orcl.ytd|abs}} lower for the year.",
+      "Cloudflare rose 10.27% after a seven-year artificial-intelligence agreement worth more than $8.6 billion; the Philadelphia semiconductor index closed {{sox.day|abs}} at {{sox.close}}."
      ],
      "d": "Oracle proved demand is there — revenue beat, $42 billion of new contracts, cloud guided up 75-81% — but its stock gain was the only one of size, and the cash burn is the other side of the AI trade.",
      "news": [
@@ -419,8 +419,8 @@
      "t": "④ Oil Hit a Four-Month Low and Energy Led the Sellers",
      "steps": [
       "Brent fell {{brent.day|abs}} to {{brent.close}} and WTI fell {{wti.day|abs}} to {{wti.close}}, both their lowest closes in four months and their third session in technically oversold territory.",
-      "The weight was demand and supply, not war: the IEA sees a global surplus in 2027, and China's November refinery throughput fell 3.1% from a year earlier while crude imports rose, a 2.24 million b/d implied stock build.",
-      "Even so, attacks on shipping continued: a drone hit a tanker near Iraq's Basra oil port and a projectile struck an LNG carrier in the Strait of Hormuz, and the market barely bid the risk.",
+      "The weight was demand and supply, not war: the IEA sees a global surplus in 2027, and China's November refinery runs fell from a year earlier while crude imports rose, an implied stock build, Reuters calculations showed.",
+      "Even so, threats to shipping in the Middle East did not lift crude.",
       "The energy ETF (XLE) fell {{xle.day|abs}} to {{xle.close}}, the worst of the 11 sectors; materials {{xlb.day|abs}} and industrials {{xli.day|abs}} followed, and energy is {{xle.mtd|abs}} lower for December."
      ],
      "d": "Oil's slide to a four-month low — a 2027 glut and weak Chinese refining outweighing tanker attacks — took energy down 2.3% and kept the TSX's energy names under pressure.",
@@ -493,7 +493,7 @@
       "The TSX fell {{tsx.day|abs}} to {{tsx.close|0}}, a fourth straight loss and its lowest close in nearly five months.",
       "Energy was the drag: the sector fell 2.82%, with Canadian Natural {{cnq.day}} to {{cnq.close|0}} and Enbridge {{enb.day}} to {{enb.close|0}}.",
       "Technology rose 1.2% with Shopify {{shop.day}} to {{shop.close|0}} and BlackBerry up 4.8%, and materials gained 0.3% as gold rose 1.1% and silver 2.1%.",
-      "The banks were lower but orderly: RBC {{ry.day}} to {{ry.close|0}} and TD {{td.day}} to {{td.close|0}}; USD/CAD rose {{usdcad.day|abs}} to {{usdcad.close}}."
+      "The banks were mostly lower: RBC {{ry.day}} to {{ry.close|0}} and TD {{td.day}} to {{td.close|0}}; USD/CAD rose {{usdcad.day|abs}} to {{usdcad.close}}."
      ],
      "d": "Toronto fell less than New York because Shopify and gold miners offset the energy slide: the TSX is {{tsx.ytd}} for the year against {{spx.ytd}} for the S&P 500.",
      "news": [
