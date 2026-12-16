@@ -123,7 +123,7 @@
      "t": "① A Hot PPI, Nvidia's China Halt, and a Failed Oracle Bounce",
      "main": 1,
      "steps": [
-      "The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}} — its lowest close since April 13 and 11.84% below the October 6 record — after giving back an opening gain that took it to 7,025.14.",
+      "The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}} — its lowest close since April 13 and 11.84% below the October 6 record after giving back an opening gain.",
       "The Nasdaq Composite fell {{ixic.day|abs}} to {{ixic.close}} and is {{ixic.ytd|abs}} lower for 2026; the Russell 2000 fell {{rut.day|abs}} and the TSX {{tsx.day|abs}} to {{tsx.close|0}}.",
       "November core producer prices rose 0.4% against 0.2% expected, the second straight month at that pace, while the headline index fell 0.1% on a 15.6% drop in gasoline.",
       "CME FedWatch put the odds of a January hike at 82.7%, up from roughly 67% a week earlier; New York Fed President John Williams said 'some further tightening' will likely be appropriate next year.",
@@ -994,7 +994,7 @@
      "news": [
       {
        "time": "12/15 close",
-       "fact": "The S&P 500 closed at 6,893.46, up 0.70% from its 2025 close of 6,845.50, after peaking at 7,818.93 on 10/6.",
+       "fact": "The S&P 500 closed at 6,893.46, up 0.70% from its 2025 close of 6,845.50, after peaking at 7,818.93 on 10/6, a gain of 14.22%.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
       },
