@@ -4314,6 +4314,100 @@
    "resolved": true,
    "fixedAt": "2026-12-15T11:08:13.275Z",
    "fixNote": "F1-F9 已修：F3 部分驳回——Fed 12 月日历 2:15 p.m. Cook speech 在 12/11（day 列 11，演讲已发生），不在 12/15；按规则补齐 12/15 官方日历实际缺项：7:00 a.m. Bowman 预录发言 + TreasuryDirect $90bn 6-week bill（11:30，912797VU8）。另按类修：F7 同模式共 3 处（含 THESIS toronto-ai-weight 的 rose {{shop.day}}）；F8 的 RPO $664bn 并入 CNBC n0 fact；F9 官方日程挂 qtd ①（Fed/ECB/BoE/BoJ 四条）与 today ⑤（BoC 2027 schedule）。premarket 06:01 ET 已刷新（ES +1.26% / NQ +1.39% / RTY +1.01%，speak「Futures point higher」仍成立）。"
+  },
+  {
+   "date": "2026-12-15",
+   "reviewedAt": "2026-12-16T05:46:38-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "取数",
+       "symptom": "today 期货条与 speak 第一句的百分比把 12 月合约的 12/15 收盘当成 3 月合约的基准（12/16 凌晨 Yahoo ES=F/NQ=F/RTY=F 已切到 3 月合约）：pm.es +1.67%（7,014.5 vs 6,899）、pm.nq +2.24%（26,326 vs 25,748.5）、pm.rty +1.21%（2,620 vs 2,588.60）；按同一合约 12/15 结算（ESH27 6,959.75 / NQH27 26,016.25 / RTYH27 2,607.10）应为 +0.79% / +1.19% / +0.49%，涨幅被放大近一倍。speak 由此写成 'Futures are up 1.7%'（应约 0.8%），打印/网页期货条同错。Bloomberg 12/16 04:33 亦写 S&P futures +0.8%、Nasdaq 100 +1.2%（本档 n22 写 +0.7%/+1%）。",
+       "evidence": "data/2026-12-15.premarket.json futures：es last 7014.5/ref 6899/refDate 2026-12-15/pct 1.67；nq 26326/25748.5/2.24；rty 2620/2588.6001/1.21（asOf 04:37 ET）。Yahoo chart：ESZ26.CME 12/15 close 6899 vs ESH27.CME 12/15 close 6959.75；NQZ26 25748.5 vs NQH27 26016.25；RTYZ26 2588.60 vs RTYH27 2607.10；ES=F 12/16 04:27 7014.5 为 3 月合约价（ES=F 12/16 日线 6991 = ESH27）。n22 https://www.swissinfo.ch/eng/us-futures-rise-as-tech-leads-fresh-recovery-bid%3A-markets-wrap/92549032（04:33 ET 稿：S&P 500 futures rose 0.8%，Nasdaq 100 rose 1.2%）。",
+       "rule": "premarket.mjs 的期货 ref 必须取当前 front-month 同一合约的上一结算（换月日用新合约前收：ESH27 6,959.75 / NQH27 26,016.25 / RTYH27 2,607.10，或 quote 的 previousClose），不得拿 dailySeries 里换月前最后一条旧合约日线当 ref；修后重跑 premarket，speak 的 {{pm.es|abs|1}} 应读约 0.8%，并与 Reuters/Bloomberg 同向同量级核对。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "today ③ s5 写成 'the Philadelphia semiconductor index closed 0.52% at 8,840.19'，缺方向词：模板用 {{sox.day|abs}} 把负号剥掉，读者会误读成上涨 0.52%（实为 −0.52%，n6）。",
+       "evidence": "P.today.chains[2].steps[5]（draft 模板 {{sox.day|abs}}）；data ext.equity.sox day −0.52、close 8,840.187；P.today.chains[2].news n6 'down 0.52% on the day'。",
+       "rule": "`|abs` 必须配方向动词：改成 'closed down {{sox.day|abs}}% at ...' 或改用带符号 token；定稿前 grep 'closed {{[^}]*|abs' 逐个核对。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "h '…Snuffed Out Oracle's Rebound'、c1 首句 'snuffed out Oracle's rebound' 与 d 'erased Oracle's early lift' 把被抹掉的对象写成 Oracle 自己的反弹；但 Oracle 收涨 9.86% 至 $108.32、是 S&P 500 当日最佳（s5/n9），被抹掉的是 Oracle 带动的开盘涨幅（n1：S&P 曾涨 0.6% 后收跌 1.30%）。听/读首句容易记成 Oracle 的反弹失败。",
+       "evidence": "P.today.h/c1/d；P.today.chains[0].steps[5]、n9（Oracle +9.86%，best performer）；n1（gave up a 0.6% opening gain）。",
+       "rule": "把对象写成 'the Oracle-led rebound' / 'an early Oracle-led lift' 或 'Oracle's lift faded'，不要用所有格让读者以为 Oracle 自己的上涨被抹掉；h/c1/d 三处同步改。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "today c4 第 1 条 'a core above +0.3% keeps the January hike fully priced'：当日 CME FedWatch 的 1 月加息概率为 82.7%（s3/n6），不是 fully priced；同档 speak 写 'priced' 正确。12/03 已定规则：<99% 不得写 fully priced。",
+       "evidence": "P.today.c4；P.today.chains[1].steps[2] 与 n6（82.7%，up from roughly 67% a week ago）；LESSONS 2026-12-03 '12/9 加息概率…<99% 不得写 fully priced/100%'。",
+       "rule": "把 'fully priced' 改 'priced' 或 'firmly in play'；只有合约/概率 ≥99% 才写 fully priced。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "earnings[0].note 与 today ① n23 同一事实两个数：盘后跌幅写 'about 3.4%' vs 'around 3.5%'（PRINCIPLES #2 一个值）；且 note 写 'adjusted EPS $1.77'，HEICO 12/15 新闻稿的 $1.77 是 GAAP diluted EPS（净利 $250.4m），所挂 Investing.com 稿亦只写 EPS $1.77，无 adjusted 口径。",
+       "evidence": "P.today.earnings[0].note；P.today.chains[0].news n23；HEICO 12/15 8-K exhibit 99.1（$1.77 diluted、net income $250.4m、dividend $.14 +8%）；Investing.com 12/15 'EPS of $1.77 vs $1.65'。",
+       "rule": "统一盘后跌幅为一个值（按所挂稿 3.5%），去掉 'adjusted'（或注明 GAAP diluted EPS）；HEICO IR 稿可补 u 替换 Investing 转稿。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "calendar[1] Jabil 的 src 挂 MarketBeat（marketbeat.com/earnings/reports/2026-12-16-jabil-inc-stock）——MarketBeat 是 WRITING.md 点名的聚合站（PRINCIPLES #22；12/14 F8 已因同一站在 n17 记过）；该页也没有 8:30 ET 电话会与 prior 季度细节。",
+       "evidence": "P.today.calendar[1].src/u；WRITING.md 'named offenders … MarketBeat'；Jabil IR 2026-12-02 公告 https://investors.jabil.com/news/news-details/2026/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set/default.aspx（before open，call 8:30 ET）；Benzinga/AlphaStreet 共识 EPS $4.05 / rev $11.01bn。",
+       "rule": "calendar[1] 的 u 换 Jabil IR 公告，共识数另挂 Benzinga/AlphaStreet；MarketBeat 只做线索、不做日历 URL。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① n24（Trump-Xi 晚餐）唯一 URL 为 economyworldwide.com（聚合站，页面自标 'Original source: Xinhua'，全库首次使用）；同一事实 Reuters/CNBC/Bloomberg 12/16 均有；c4 第 3 条据此写 'ending without a truce extension'，原文只到 'no new agreement … verified'，应写 'without an announced extension'。",
+       "evidence": "P.today.chains[0].news n24 u=https://economyworldwide.com/en/2026-12-16/trump-xi-miami-trade-truce/（页头 'Today 16.12.2026 … Original source: Xinhua'）；P.today.c4；CNBC 12/16 02:01 ET 'Xinhua … made no mention of extending the … truce'；Reuters 12/16 'no apparent concrete agreements'。",
+       "rule": "n24 换一线源（Reuters/AP/CNBC/Bloomberg 12/16 稿）并把措辞降为 'without an announced extension'；聚合站只做线索。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "qtd ① n13 写 11/20 的 6,910.39 是 'its lowest close of the quarter'；12/15 收 6,893.46 后季度最低收盘已是 12/15，此句在今日档内自相矛盾（同档 s3 自己说 11/20 low 已 gave way）。",
+       "evidence": "P.qtd.chains[0].news n13；P.qtd.chains[0].steps[3]；data ext.spxSeries Q4 最低收盘 2026-12-15 6893.46，前低 11/20 6910.39。",
+       "rule": "历史低点写成 'then its lowest close of the quarter' 或 'the quarter's prior low'，不得以现在时称为季度最低。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "取数",
+       "symptom": "premarket 的 DXY 行 ref 落在 2026-12-14（105.92）而不是 12/15 收盘：Yahoo DX-Y.NYB 的 12/15 日线 close 为 null（ext 回退没补到 12/15），所以显示 +0.30%；按本档 data 的 12/15 DXY 105.807（foot 口径）应为 +0.41%。",
+       "evidence": "data/2026-12-15.premarket.json futures 行 dxy last 106.241/ref 105.92/refDate 2026-12-14/pct 0.30；data/2026-12-15.json closes.dxy today 105.807、computed.dxy.dayPct −0.11；Yahoo DX-Y.NYB 日线 12/15=null、12/16=106.261。",
+       "rule": "premarket 的每日 ref 为 null 时用本档 data/today 的定稿收盘（105.807）或 quote 的合理前收，refDate 标 12/15；修后 DXY 表与正文的 105.81 同源。"
+      },
+      {
+       "id": "F10",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "qtd ① s5 的 'with Q4 earnings season starting in mid-January' 在本档 qtd news 无来源（同句 ECB/BoE/BoJ/FOMC 四条已挂官方源）；这是一条日历断言，无出处。",
+       "evidence": "P.qtd.chains[0].steps[5]；qtd 31 条 news 里 grep 'earnings season|mid-January' 0 次。",
+       "rule": "补一条 Nasdaq/公司 IR 的财报日历 fact（写明 mid-January 起始），或删掉该分句。"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
