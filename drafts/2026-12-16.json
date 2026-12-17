@@ -296,6 +296,18 @@
               "fact": "US gold futures for February delivery settled at $3,638.80 an ounce, down $99.30 or 2.7% from the December 15 settlement of $3,738.10.",
               "src": "Nation Thailand (Reuters)",
               "u": "https://www.nationthailand.com/business/trading-investment/40074724"
+            },
+            {
+              "time": "12/16",
+              "fact": "Sales excluding autos, gasoline, building materials and food services — the retail control group — rose 0.7% in November against about 0.4% expected, and October was revised to a 0.3% gain.",
+              "src": "Advisor Perspectives",
+              "u": "https://www.advisorperspectives.com/dshort/updates/2026/12/16/retail-sales-november-2026"
+            },
+            {
+              "time": "12/16",
+              "fact": "The US December S&P Global flash services PMI came in at 51.7 versus 54.4 expected, and the flash manufacturing PMI at 52.2 versus 54.0 expected.",
+              "src": "InvestingLive",
+              "u": "https://investinglive.com/news/us-december-s-p-global-flash-services-pmi-51-7-vs-54-4-expected/"
             }
           ]
         },
@@ -448,6 +460,12 @@
               "fact": "Lennar shares fell about 9% in after-hours trading after the results.",
               "src": "Investing.com",
               "u": "https://finance.yahoo.com/markets/stocks/articles/lennar-stock-drops-9-q4-222350449.html"
+            },
+            {
+              "time": "12/16",
+              "fact": "Jabil said customer inventory deposits rose nearly $800 million in the quarter to a total of $2.7 billion, and it now expects AI-related revenue of approximately $27.6 billion, up 92%, in fiscal 2027.",
+              "src": "Investing.com transcript",
+              "u": "https://www.investing.com/news/transcripts/earnings-call-transcript-jabil-beats-q1-2027-forecasts-and-lifts-outlook-93CH-5090344"
             }
           ]
         }
@@ -866,7 +884,7 @@
       "h": "Energy Still Leads, and Toronto Beat New York",
       "d": "The S&P 500 is {{spx.ytd}} for the year, the TSX {{tsx.ytd}} and the Russell 2000 {{rut.ytd}}; energy {{xle.ytd}} leads and communications {{xlc.ytd}} is the worst sector.",
       "badges": [],
-      "c1": "<p>2026 is still a positive year for all four indexes. The S&amp;P 500 is {{spx.ytd|abs}} higher at {{spx.close}} after peaking at +14.22% on 10/6, keeping about an eighth of the year's best gain; the Nasdaq is {{ixic.ytd}}, the Russell 2000 {{rut.ytd}} and the TSX {{tsx.ytd}}, the best of the four. Seven sectors are ahead of the index, led by energy {{xle.ytd}} (XLE), health {{xlv.ytd}} (XLV) and staples {{xlp.ytd}} (XLP); communications {{xlc.ytd}} (XLC) is the worst, and consumer discretionary {{xly.ytd}} (XLY), financials {{xlf.ytd}} (XLF) and utilities {{xlu.ytd}} (XLU) are also below the index. The 10-year is {{tnx.ytd|abs}} higher at {{tnx.close}}, the 30-year {{ust30.ytd|abs}} higher and the 2-year {{ust2.ytd|abs}} higher; 2s10s has flattened from 71bp to 19bp. Gold is {{gold.ytd|abs}} lower at {{gold.close}} and bitcoin {{btc.ytd|abs}} lower, while Brent is {{brent.ytd|abs}} higher and WTI {{wti.ytd|abs}} higher; the dollar index is {{dxy.ytd|abs}} higher.</p>",
+      "c1": "<p>2026 is still a positive year for the S&amp;P 500, the Nasdaq, the Russell 2000 and the TSX. The S&amp;P 500 is {{spx.ytd|abs}} higher at {{spx.close}} after peaking at +14.22% on 10/6, keeping about an eighth of the year's best gain; the Nasdaq is {{ixic.ytd}}, the Russell 2000 {{rut.ytd}} and the TSX {{tsx.ytd}}, the best of the four. Seven sectors are ahead of the index, led by energy {{xle.ytd}} (XLE), health {{xlv.ytd}} (XLV) and staples {{xlp.ytd}} (XLP); communications {{xlc.ytd}} (XLC) is the worst, and consumer discretionary {{xly.ytd}} (XLY), financials {{xlf.ytd}} (XLF) and utilities {{xlu.ytd}} (XLU) are also below the index. The 10-year is {{tnx.ytd|abs}} higher at {{tnx.close}}, the 30-year {{ust30.ytd|abs}} higher and the 2-year {{ust2.ytd|abs}} higher; 2s10s has flattened from 71bp to 19bp. Gold is {{gold.ytd|abs}} lower at {{gold.close}} and bitcoin {{btc.ytd|abs}} lower, while Brent is {{brent.ytd|abs}} higher and WTI {{wti.ytd|abs}} higher; the dollar index is {{dxy.ytd|abs}} higher.</p>",
       "c4": "<ul class='play'><li><b>Energy is still the year's leader.</b> {{xle.ytd}}, far ahead of the index.</li><li><b>The Nasdaq is back in the green.</b> It is {{ixic.ytd}} for 2026 and 15.04% below its 10/6 record.</li><li><b>The 2-year is {{ust2.ytd|abs}} higher.</b> That is the year's tightening bill; the 10-year added {{tnx.ytd|abs}}.</li><li><b>Gold and bitcoin failed as hedges.</b> They fell {{gold.ytd|abs}} and {{btc.ytd|abs}} against a {{spx.ytd}} index.</li></ul>",
       "kpi": "auto",
       "tbl": "auto",
