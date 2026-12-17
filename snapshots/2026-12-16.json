@@ -43,7 +43,7 @@
  "P": {
   "today": {
    "h": "Chip Stocks Lead a Risk-On Rebound After Beijing's Export Signal",
-   "d": "Chip stocks rebounded on Beijing's readout that Trump was willing to export more chips to China, lifting the S&P 500 1.17% to 6,974.08, while oil's 3.0% jump and a 21-month-high dollar kept the January hike priced.",
+   "d": "Chip stocks rebounded on Beijing's readout that Trump was willing to export more chips to China, lifting the S&P 500 1.17% to 6,974.08, even as oil jumped 3.0% and the dollar hit a 21-month high with a January hike priced.",
    "tone": "risk-on",
    "badges": [
     "S&P 6,974.08 +1.17%",
@@ -52,8 +52,8 @@
     "10Y 4.90% +6bp",
     "WTI $78.34 +2.97%"
    ],
-   "c1": "<p><b>Risk-on:</b> chip stocks rebounded after Beijing's readout said Trump was willing to export more chips to China. The S&amp;P 500 rose 1.2%, the Nasdaq 1.5% and the TSX was flat. The semis index jumped 6.0%, Nvidia rose 3% after touching a 52-week low, and Broadcom and Meta each gained 3%. Micron jumped on Apple's memory commitment, and Jabil rose 21% on a raised AI outlook. Oil rose on Gulf tanker attacks. The 10-year yield rose 6bp and the dollar hit a 21-month high, while gold slid. After the close, Lennar missed and fell 9%.</p>",
-   "speak": "<p>Futures are up 1.0% even after Lennar's miss, as the chip rebound extends. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
+   "c1": "<p><b>Risk-on:</b> Beijing's readout said Trump was open to more chip exports, lifting chip stocks. The S&amp;P 500 rose 1.2%, the Nasdaq 1.5% and the TSX was flat. The semis index jumped 6.0%, Nvidia rose 3% after touching a 52-week low, and Broadcom and Meta each gained 3%. Micron jumped on Apple's memory commitment, and Jabil rose 21% on a raised AI outlook. Oil rose on Gulf tanker attacks. The 10-year yield rose 6bp and the dollar hit a 21-month high with a January hike still priced, while gold slid. After the close, Lennar missed and fell 9%.</p>",
+   "speak": "<p>Futures are up 1.3% even after Lennar's miss. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
    "overseas": false,
    "earnings": [
     {
@@ -61,7 +61,7 @@
      "name": "Jabil",
      "key": "jbl",
      "when": "12/16 before open",
-     "note": "Q1 FY27 revenue $12.55 billion vs about $11.0 billion expected; core EPS $4.96 vs $4.05 expected; raised FY27 outlook to $50.4 billion revenue and $22.25 core EPS, with AI-related revenue seen near $27.6 billion, up 92%. Shares rose 21%.",
+     "note": "Q1 FY27 revenue $12.55 billion and core EPS $4.96; raised FY27 outlook to $50.4 billion revenue and $22.25 core EPS, with AI-related revenue seen near $27.6 billion, up 92%. Shares rose 21%.",
      "src": "Jabil IR",
      "u": "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx"
     },
@@ -87,19 +87,10 @@
     },
     {
      "time": "8:30",
-     "event": "Philadelphia Fed manufacturing index (Dec)",
-     "cons": "12.3",
-     "prior": "6.3",
-     "why": "A weak print after December flash PMIs (manufacturing 52.2) with prices still high would feed the stagflation read.",
-     "src": "Investing.com",
-     "u": "https://www.investing.com/news/stock-market-news/pending-home-sales-jobless-claims-and-philly-fed-among-key-data-due-thursday-93CH-5090743"
-    },
-    {
-     "time": "8:30",
      "event": "US housing starts and building permits (Nov)",
      "cons": "Starts 1.26M; permits 1.31M",
      "prior": "Starts 1.309M; permits 1.297M",
-     "why": "Housing is the most rate-sensitive corner: with 30-year mortgage rates near 7.35%, another drop in starts confirms the slowdown the Fed is hiking into.",
+     "why": "Housing is the most rate-sensitive corner: another drop in starts would confirm the slowdown the Fed is hiking into.",
      "src": "Investing.com",
      "u": "https://uk.investing.com/news/stock-market-news/us-economic-data-and-fed-speakers-to-watch-this-week-93CH-5035811"
     },
@@ -342,12 +333,12 @@
      "t": "② Yields Rose as a January Hike Stayed Priced",
      "steps": [
       "The 10-year Treasury par yield rose 6bp to 4.90%, the 2-year 4bp to 4.71% and the 5-year 7bp to 4.73%; 2s10s steepened 2bp to 19bp.",
-      "November retail sales were unchanged at $748.7 billion, in line with consensus, but the control group rose 0.7% against about 0.4% expected and October was revised up to +0.3%.",
-      "December flash PMIs cooled: the composite fell to 51.3, a nine-month low, with manufacturing 52.2 against 54.0 expected and services 51.7 against 54.4; price pressures stayed elevated.",
+      "November retail sales were unchanged at $748.7 billion, but the control group rose 0.7% against about 0.4% expected and October was revised up to +0.3%.",
+      "December flash PMIs cooled: the composite fell to 51.3, a nine-month low, with manufacturing 52.2 against 54.0 expected and services 51.7 against 54.4.",
       "CME FedWatch put the odds of a January hike at 83%, and the dollar index rose 0.77% to 106.62, a 21-month high; gold fell 2.66% to $3,638.80 on higher real yields and a firm dollar.",
       "Credit was steady: HY OAS 391bp (as of 12/15), with HYG +0.01% and LQD -0.40%; high-yield spreads are 31bp wider this month."
      ],
-     "d": "Soft data but not weak enough: a firm retail control group and sticky prices kept a January hike near 83% priced, lifting yields and the dollar and pressuring gold while credit stayed calm.",
+     "d": "Soft data but not weak enough: a firm retail control group kept a January hike near 83% priced, lifting yields and the dollar and pressuring gold while credit stayed calm.",
      "news": [
       {
        "time": "12/16 close",
@@ -533,15 +524,15 @@
      ]
     },
     {
-     "t": "⑤ Jabil's AI Beat and Lennar's Housing Miss",
+     "t": "⑤ Jabil's AI Raise and Lennar's Housing Miss",
      "steps": [
-      "Jabil, before the open, reported fiscal Q1 revenue of $12.55 billion against about $11.0 billion expected and core EPS of $4.96 against $4.05.",
-      "It raised fiscal 2027 revenue guidance to $50.4 billion from $44.5 billion and core EPS to $22.25 from $17.55, with AI-related revenue now seen near $27.6 billion, up 92%.",
+      "Jabil, before the open, reported fiscal Q1 revenue of $12.55 billion and core EPS of $4.96.",
+      "It raised fiscal 2027 revenue guidance to $50.4 billion and core EPS to $22.25, with AI-related revenue now seen near $27.6 billion, up 92%.",
       "Jabil closed 20.99% higher at $287.42.",
       "Lennar, after the close, reported Q4 fiscal 2026 adjusted EPS of $0.79 against $1.43 expected and revenue of $7.65 billion against $8.73 billion.",
-      "New orders fell 20% to 15,954 homes, below its 19,500-20,500 guidance, and gross margin fell to 12.2%; the stock fell about 9% after hours."
+      "New orders fell 20% to 15,954 homes, and gross margin fell to 12.2%; the stock fell about 9% after hours."
      ],
-     "d": "The micro read split: Jabil's raised AI outlook says data-centre demand is still accelerating, while Lennar's 20% order drop says 7% mortgage rates are breaking housing — the two earnings that frame Thursday.",
+     "d": "The micro read split: Jabil's raised AI outlook says data-centre demand is still accelerating, while Lennar's 20% order drop and 12.2% gross margin say housing is breaking — the two earnings that frame Thursday.",
      "news": [
       {
        "time": "12/16",
@@ -1554,7 +1545,7 @@
       "Gold is 16.78% lower at $3,638.80 on the February contract, and bitcoin 49.73% lower at $43,988.54.",
       "Brent is 49.80% higher at $86.18 on a roll-adjusted base, and WTI 36.43% higher at $78.34.",
       "The dollar index is 8.49% higher at 106.62.",
-      "Gold is about 30% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
+      "Gold is about 31% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
      ],
      "d": "Gold is 16.78% lower and bitcoin 49.73% lower while the dollar rose 8.49%: the hedges failed, and both crude benchmarks are still far above their 2025 closes.",
      "news": [
@@ -2291,7 +2282,7 @@
  },
  "v": 2,
  "mode": "daily",
- "updatedAt": "2026-12-17T09:56:12.692Z",
+ "updatedAt": "2026-12-17T11:06:33.844Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-16",
@@ -3012,8 +3003,8 @@
    }
   ],
   "premarket": {
-   "asOf": "2026-12-17T09:32:41.711Z",
-   "asOfET": "2026-12-17 04:32",
+   "asOf": "2026-12-17T11:01:41.904Z",
+   "asOfET": "2026-12-17 06:01",
    "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
    "futures": [
     {
@@ -3021,36 +3012,36 @@
      "name": "S&P 500 fut",
      "sym": "ES=F",
      "group": "na",
-     "last": 7100.25,
+     "last": 7123.25,
      "ref": 7032.75,
      "refDate": "2026-12-16",
-     "chg": 67.5,
-     "pct": 0.96,
-     "time": "12/17, 04:22"
+     "chg": 90.5,
+     "pct": 1.29,
+     "time": "12/17, 05:51"
     },
     {
      "id": "nq",
      "name": "Nasdaq 100 fut",
      "sym": "NQ=F",
      "group": "na",
-     "last": 26940.75,
+     "last": 27038.25,
      "ref": 26520.25,
      "refDate": "2026-12-16",
-     "chg": 420.5,
-     "pct": 1.59,
-     "time": "12/17, 04:22"
+     "chg": 518,
+     "pct": 1.95,
+     "time": "12/17, 05:51"
     },
     {
      "id": "rty",
      "name": "Russell 2000 fut",
      "sym": "RTY=F",
      "group": "na",
-     "last": 2637,
+     "last": 2640.1,
      "ref": 2625.4,
      "refDate": "2026-12-16",
-     "chg": 11.6,
-     "pct": 0.44,
-     "time": "12/17, 04:22"
+     "chg": 14.7,
+     "pct": 0.56,
+     "time": "12/17, 05:51"
     },
     {
      "id": "zn",
@@ -3058,84 +3049,84 @@
      "sym": "ZN=F",
      "group": "cross",
      "note": "price; up = yields down",
-     "last": 106.453125,
+     "last": 106.4375,
      "ref": 106.7344,
      "refDate": "2026-12-16",
-     "chg": -0.2813,
-     "pct": -0.26,
-     "time": "12/17, 04:22"
+     "chg": -0.2969,
+     "pct": -0.28,
+     "time": "12/17, 05:51"
     },
     {
      "id": "cl",
      "name": "WTI",
      "sym": "CL=F",
      "group": "cross",
-     "last": 79.38,
+     "last": 79.3,
      "ref": 77.94,
      "refDate": "2026-12-16",
-     "chg": 1.44,
-     "pct": 1.85,
-     "time": "12/17, 04:22"
+     "chg": 1.36,
+     "pct": 1.74,
+     "time": "12/17, 05:51"
     },
     {
      "id": "gc",
      "name": "Gold",
      "sym": "GC=F",
      "group": "cross",
-     "last": 3699,
+     "last": 3696.5,
      "ref": 3638.8,
      "refDate": "2026-12-16",
-     "chg": 60.2,
-     "pct": 1.65,
-     "time": "12/17, 04:22"
+     "chg": 57.7,
+     "pct": 1.59,
+     "time": "12/17, 05:51"
     },
     {
      "id": "usdcad",
      "name": "USD/CAD",
      "sym": "CAD=X",
      "group": "cross",
-     "last": 1.4444,
+     "last": 1.4452,
      "ref": 1.4424,
      "refDate": "2026-12-16",
-     "chg": 0.002,
-     "pct": 0.14,
-     "time": "12/17, 04:32"
+     "chg": 0.0028,
+     "pct": 0.19,
+     "time": "12/17, 06:01"
     },
     {
      "id": "dxy",
      "name": "DXY",
      "sym": "DX-Y.NYB",
      "group": "cross",
-     "last": 106.252,
+     "last": 106.241,
      "ref": 106.62,
      "refDate": "2026-12-16",
-     "chg": -0.368,
-     "pct": -0.35,
-     "time": "12/17, 04:22"
+     "chg": -0.379,
+     "pct": -0.36,
+     "time": "12/17, 05:51"
     },
     {
      "id": "bz",
      "name": "Brent",
      "sym": "BZ=F",
      "group": "other",
-     "last": 85.95,
+     "last": 85.94,
      "ref": 84.6,
      "refDate": "2026-12-16",
-     "chg": 1.35,
-     "pct": 1.6,
-     "time": "12/17, 04:21"
+     "chg": 1.34,
+     "pct": 1.58,
+     "time": "12/17, 05:50"
     },
     {
      "id": "btc",
      "name": "Bitcoin",
      "sym": "BTC-USD",
      "group": "other",
-     "last": 45044.11,
+     "last": 45522.2,
      "ref": 43988.5391,
      "refDate": "2026-12-16",
-     "chg": 1055.5709,
-     "pct": 2.4,
-     "time": "12/17, 04:32"
+     "chg": 1533.6609,
+     "pct": 3.49,
+     "time": "12/17, 06:01"
     }
    ],
    "overnight": [
@@ -3188,33 +3179,33 @@
      "name": "Euro Stoxx 50",
      "region": "Europe",
      "date": "2026-12-17",
-     "last": 6012.16,
+     "last": 6023.44,
      "prev": 5948.7202,
-     "pct": 1.07,
+     "pct": 1.26,
      "state": "trading",
-     "time": "12/17, 04:17"
+     "time": "12/17, 05:46"
     },
     {
      "id": "dax",
      "name": "DAX",
      "region": "Europe",
      "date": "2026-12-17",
-     "last": 25061.34,
+     "last": 25120.04,
      "prev": 24823.3691,
-     "pct": 0.96,
+     "pct": 1.2,
      "state": "trading",
-     "time": "12/17, 04:17"
+     "time": "12/17, 05:46"
     },
     {
      "id": "ftse",
      "name": "FTSE 100",
      "region": "Europe",
      "date": "2026-12-17",
-     "last": 10519,
+     "last": 10533.54,
      "prev": 10496.5996,
-     "pct": 0.21,
+     "pct": 0.35,
      "state": "trading",
-     "time": "12/17, 04:17"
+     "time": "12/17, 05:46"
     }
    ],
    "fed": {

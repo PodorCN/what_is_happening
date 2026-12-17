@@ -43,7 +43,7 @@
   "P": {
     "today": {
       "h": "Chip Stocks Lead a Risk-On Rebound After Beijing's Export Signal",
-      "d": "Chip stocks rebounded on Beijing's readout that Trump was willing to export more chips to China, lifting the S&P 500 {{spx.day|abs}} to {{spx.close}}, while oil's {{wti.day|abs|1}} jump and a 21-month-high dollar kept the January hike priced.",
+      "d": "Chip stocks rebounded on Beijing's readout that Trump was willing to export more chips to China, lifting the S&P 500 {{spx.day|abs}} to {{spx.close}}, even as oil jumped {{wti.day|abs|1}} and the dollar hit a 21-month high with a January hike priced.",
       "tone": "risk-on",
       "badges": [
         "S&P {{spx.close}} {{spx.day}}",
@@ -52,8 +52,8 @@
         "10Y {{tnx.close}} {{tnx.day}}",
         "WTI {{wti.close}} {{wti.day}}"
       ],
-      "c1": "<p><b>Risk-on:</b> chip stocks rebounded after Beijing's readout said Trump was willing to export more chips to China. The S&amp;P 500 rose {{spx.day|abs|1}}, the Nasdaq {{ixic.day|abs|1}} and the TSX was flat. The semis index jumped {{sox.day|abs|1}}, Nvidia rose {{nvda.day|abs|0}} after touching a 52-week low, and Broadcom and Meta each gained {{avgo.day|abs|0}}. Micron jumped on Apple's memory commitment, and Jabil rose {{jbl.day|abs|0}} on a raised AI outlook. Oil rose on Gulf tanker attacks. The 10-year yield rose {{tnx.day|abs}} and the dollar hit a 21-month high, while gold slid. After the close, Lennar missed and fell 9%.</p>",
-      "speak": "<p>Futures are up {{pm.es|abs|1}} even after Lennar's miss, as the chip rebound extends. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
+      "c1": "<p><b>Risk-on:</b> Beijing's readout said Trump was open to more chip exports, lifting chip stocks. The S&amp;P 500 rose {{spx.day|abs|1}}, the Nasdaq {{ixic.day|abs|1}} and the TSX was flat. The semis index jumped {{sox.day|abs|1}}, Nvidia rose {{nvda.day|abs|0}} after touching a 52-week low, and Broadcom and Meta each gained {{avgo.day|abs|0}}. Micron jumped on Apple's memory commitment, and Jabil rose {{jbl.day|abs|0}} on a raised AI outlook. Oil rose on Gulf tanker attacks. The 10-year yield rose {{tnx.day|abs}} and the dollar hit a 21-month high with a January hike still priced, while gold slid. After the close, Lennar missed and fell 9%.</p>",
+      "speak": "<p>Futures are up {{pm.es|abs|1}} even after Lennar's miss. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
       "overseas": false,
       "earnings": [
         {
@@ -61,7 +61,7 @@
           "name": "Jabil",
           "key": "jbl",
           "when": "12/16 before open",
-          "note": "Q1 FY27 revenue $12.55 billion vs about $11.0 billion expected; core EPS $4.96 vs $4.05 expected; raised FY27 outlook to $50.4 billion revenue and $22.25 core EPS, with AI-related revenue seen near $27.6 billion, up 92%. Shares rose 21%.",
+          "note": "Q1 FY27 revenue $12.55 billion and core EPS $4.96; raised FY27 outlook to $50.4 billion revenue and $22.25 core EPS, with AI-related revenue seen near $27.6 billion, up 92%. Shares rose 21%.",
           "src": "Jabil IR",
           "u": "https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx"
         },
@@ -87,19 +87,10 @@
         },
         {
           "time": "8:30",
-          "event": "Philadelphia Fed manufacturing index (Dec)",
-          "cons": "12.3",
-          "prior": "6.3",
-          "why": "A weak print after December flash PMIs (manufacturing 52.2) with prices still high would feed the stagflation read.",
-          "src": "Investing.com",
-          "u": "https://www.investing.com/news/stock-market-news/pending-home-sales-jobless-claims-and-philly-fed-among-key-data-due-thursday-93CH-5090743"
-        },
-        {
-          "time": "8:30",
           "event": "US housing starts and building permits (Nov)",
           "cons": "Starts 1.26M; permits 1.31M",
           "prior": "Starts 1.309M; permits 1.297M",
-          "why": "Housing is the most rate-sensitive corner: with 30-year mortgage rates near 7.35%, another drop in starts confirms the slowdown the Fed is hiking into.",
+          "why": "Housing is the most rate-sensitive corner: another drop in starts would confirm the slowdown the Fed is hiking into.",
           "src": "Investing.com",
           "u": "https://uk.investing.com/news/stock-market-news/us-economic-data-and-fed-speakers-to-watch-this-week-93CH-5035811"
         },
@@ -236,12 +227,12 @@
           "t": "② Yields Rose as a January Hike Stayed Priced",
           "steps": [
             "The 10-year Treasury par yield rose {{tnx.day|abs}} to {{tnx.close}}, the 2-year {{ust2.day|abs}} to {{ust2.close}} and the 5-year {{ust5.day|abs}} to {{ust5.close}}; 2s10s steepened 2bp to 19bp.",
-            "November retail sales were unchanged at $748.7 billion, in line with consensus, but the control group rose 0.7% against about 0.4% expected and October was revised up to +0.3%.",
-            "December flash PMIs cooled: the composite fell to 51.3, a nine-month low, with manufacturing 52.2 against 54.0 expected and services 51.7 against 54.4; price pressures stayed elevated.",
+            "November retail sales were unchanged at $748.7 billion, but the control group rose 0.7% against about 0.4% expected and October was revised up to +0.3%.",
+            "December flash PMIs cooled: the composite fell to 51.3, a nine-month low, with manufacturing 52.2 against 54.0 expected and services 51.7 against 54.4.",
             "CME FedWatch put the odds of a January hike at 83%, and the dollar index rose {{dxy.day|abs}} to {{dxy.close}}, a 21-month high; gold fell {{gold.day|abs}} to {{gold.close}} on higher real yields and a firm dollar.",
             "Credit was steady: HY OAS {{hyoas.close}} (as of {{hyoas.asof}}), with HYG {{hyg.day}} and LQD {{lqd.day}}; high-yield spreads are {{hyoas.mtd|abs}} wider this month."
           ],
-          "d": "Soft data but not weak enough: a firm retail control group and sticky prices kept a January hike near 83% priced, lifting yields and the dollar and pressuring gold while credit stayed calm.",
+          "d": "Soft data but not weak enough: a firm retail control group kept a January hike near 83% priced, lifting yields and the dollar and pressuring gold while credit stayed calm.",
           "news": [
             {
               "time": "12/16 close",
@@ -427,15 +418,15 @@
           ]
         },
         {
-          "t": "⑤ Jabil's AI Beat and Lennar's Housing Miss",
+          "t": "⑤ Jabil's AI Raise and Lennar's Housing Miss",
           "steps": [
-            "Jabil, before the open, reported fiscal Q1 revenue of $12.55 billion against about $11.0 billion expected and core EPS of $4.96 against $4.05.",
-            "It raised fiscal 2027 revenue guidance to $50.4 billion from $44.5 billion and core EPS to $22.25 from $17.55, with AI-related revenue now seen near $27.6 billion, up 92%.",
+            "Jabil, before the open, reported fiscal Q1 revenue of $12.55 billion and core EPS of $4.96.",
+            "It raised fiscal 2027 revenue guidance to $50.4 billion and core EPS to $22.25, with AI-related revenue now seen near $27.6 billion, up 92%.",
             "Jabil closed {{jbl.day|abs}} higher at {{jbl.close}}.",
             "Lennar, after the close, reported Q4 fiscal 2026 adjusted EPS of $0.79 against $1.43 expected and revenue of $7.65 billion against $8.73 billion.",
-            "New orders fell 20% to 15,954 homes, below its 19,500-20,500 guidance, and gross margin fell to 12.2%; the stock fell about 9% after hours."
+            "New orders fell 20% to 15,954 homes, and gross margin fell to 12.2%; the stock fell about 9% after hours."
           ],
-          "d": "The micro read split: Jabil's raised AI outlook says data-centre demand is still accelerating, while Lennar's 20% order drop says 7% mortgage rates are breaking housing — the two earnings that frame Thursday.",
+          "d": "The micro read split: Jabil's raised AI outlook says data-centre demand is still accelerating, while Lennar's 20% order drop and 12.2% gross margin say housing is breaking — the two earnings that frame Thursday.",
           "news": [
             {
               "time": "12/16",
@@ -1000,7 +991,7 @@
             "Gold is {{gold.ytd|abs}} lower at {{gold.close}} on the February contract, and bitcoin {{btc.ytd|abs}} lower at {{btc.close}}.",
             "Brent is {{brent.ytd|abs}} higher at {{brent.close}} on a roll-adjusted base, and WTI {{wti.ytd|abs}} higher at {{wti.close}}.",
             "The dollar index is {{dxy.ytd|abs}} higher at {{dxy.close}}.",
-            "Gold is about 30% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
+            "Gold is about 31% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
           ],
           "d": "Gold is {{gold.ytd|abs}} lower and bitcoin {{btc.ytd|abs}} lower while the dollar rose {{dxy.ytd|abs}}: the hedges failed, and both crude benchmarks are still far above their 2025 closes.",
           "news": [

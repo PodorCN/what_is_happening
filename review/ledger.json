@@ -4415,6 +4415,83 @@
    "resolved": true,
    "fixedAt": "2026-12-16T11:07:45.379Z",
    "fixNote": "F1-F10 已修：premarket.mjs 的 futures ref 改用 meta.fulldayChange 反推同一合约前结算（es +0.45% / nq +0.81% / rty +0.14%，并同修 BZ 换月假跌、ZN 换月差；DXY 缺 12/15 日线回退 data 105.807、refDate 12/15）；lint 增 refDate≠closeDate 检查与 pct 现算。draft：Oracle-led 措辞 h/c1/d/链标题；sox 补 down；c4 fully priced→priced 与 without an announced extension；HEICO note 改 GAAP diluted、3.5%；Jabil 换 Jabil IR；Trump-Xi 换 Reuters；qtd n13 改 then its lowest close；删 qtd s5 mid-January 分句。06:04 ET 盘前已刷新，speak「Futures are up 0.5%」同向。"
+  },
+  {
+   "date": "2026-12-16",
+   "reviewedAt": "2026-12-17T05:55:00-05:00",
+   "verdict": "PASS",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "PASS",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ s1/s2/s5（及 earnings[0].note）的 Jabil 共识（约 $11.0B/$4.05）、Jabil 旧 FY27 指引（$44.5B/$17.55）、Lennar 旧订单指引（19,500-20,500）在今天 news/calendar 无出处（数字已核实正确；Jabil IR 页无 44.5/17.55，Lennar 文无区间）。",
+       "evidence": "draft P.today.chains[4].steps[0,1,4]、P.today.earnings[0].note；本链 news 只给 Jabil 新指引 $50.4B/$22.25 与 Lennar 订单 15,954（−20%）、毛利率 12.2%。",
+       "rule": "没有同档 fact 背书的共识/旧指引/区间要么补 IR 8-K 或 Q3 release fact，要么删掉「against… from… below its…」对比（本次选删）。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "ytd ③ s4「Gold is about 30% below its 28 January record of $5,307」为 12/15 原句未改；今日 3,638.80/5,307−1 = −31.4%（昨天 −29.6%），应改 about 31%。",
+       "evidence": "data/2026-12-16.json closes.gold 3638.80；draft P.ytd.chains[2].steps[3]。",
+       "rule": "含当日价的比例句（距纪录高点 %/回撤 %）每天现算不沿用昨日措辞：3,638.80/5,307−1=−31.4% → about 31%。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today ⑤ d 的「7% mortgage rates」不在本链 steps 内（只在 calendar[2].why），d 引用了本链没出现的数字。",
+       "evidence": "draft P.today.chains[4].d；steps 只有订单 −20%、毛利率 12.2%、股价 −9%。",
+       "rule": "d 只用本链 steps 里的对象/数字（12/11 F6 先例）：改为「Lennar's 20% order drop and 12.2% gross margin」。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "逻辑/风格",
+       "symptom": "today c1 首句 17 词 > WRITING §2 的 ≤15 词；跨资产句「The 10-year yield rose 6bp and the dollar hit a 21-month high, while gold slid.」只报数未点出含义（WRITING §4.2）。",
+       "evidence": "draft P.today.c1 原首句「Risk-on: chip stocks rebounded after Beijing's readout said Trump was willing to export more chips to China.」=17 词；跨资产句无解释。",
+       "rule": "c1 首句 ≤15 词且含定调+主驱动；跨资产句补含义（如「with a January hike still priced」）不只列方向。改后 97 词、首句 14 词、最长 21 词。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ② s2「in line with consensus」的零售持平共识不在今日 fact（12/15 calendar 有 0.0% m/m；Advisor Perspectives 只给 control group 0.4% 预期）；s3「price pressures stayed elevated」只在 S&P Global PDF 原文、fact 摘录未含。",
+       "evidence": "draft P.today.chains[1].steps[1,2]；Census fact 写 virtually unchanged、不含 consensus；S&P Global fact 只列 composite/manufacturing/services 三个数。",
+       "rule": "共识措辞（in line with consensus）只有同条 fact 写了该共识值才用，否则删；fact 摘录没有的定性句（price pressures stayed elevated）补原句 fact 或删（本次删，并同步去 d 的 sticky prices）。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "日历",
+       "symptom": "calendar[1] Philadelphia Fed 属 WRITING §6 第三档地区联储指标（why 未写明特别理由，首次出现）；calendar[2].why 的「30-year mortgage rates near 7.35%」无出处。",
+       "evidence": "draft P.today.calendar[1]、calendar[2].why（删行前）；WRITING.md §6 tier 3。",
+       "rule": "calendar 只放 tier 1/2，地区联储小指标不留；why 里的数字（如 7.35% 房贷）要有出处，否则删（本次删行并删 7.35% 句）。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "speak 首句「as the chip rebound extends」与 d「oil's jump kept the January hike priced」是因果断言，今日快照无同档 fact 直接背书（隔夜 Nikkei/Kospi 可作背景但未收隔夜 news）。",
+       "evidence": "draft P.today.speak、P.today.d；本档 news 无隔夜走势或 oil→hike-pricing 链条。",
+       "rule": "speak/d 不写本档 fact 没背书的因果连接词（as…extends / kept…priced）；改为方向性陈述或删（本次删 speak 分句、d 改 even as）。"
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
+    }
+   ],
+   "resolved": true,
+   "fixedAt": "2026-12-17T11:07:45.867Z",
+   "fixNote": "reviewer 2026-12-17 05:30 轮次触及工具上限，未写 ledger；fixer 06:00 据其 cron 输出补录 PASS + F1-F7 并当场修完（改 drafts/2026-12-16.json）：F1 删 ⑤ s1/s2/s5 与 earnings[0].note 无出处的 Jabil 共识/旧指引与 Lennar 旧订单区间，链标题 Beat→Raise；F2 ytd ③ s4 30%→31%；F3 ⑤ d 去 7% mortgage rates 改引 steps 内的 20% 订单降幅与 12.2% 毛利率；F4 c1 首句 17→14 词、跨资产句加「with a January hike still priced」，改后 97 词；F5 ② s2 删 in line with consensus、s3 删 price pressures stayed elevated（d 同步去 sticky prices）；F6 删 calendar Philadelphia Fed 行（余 4 行）、housing why 删 7.35% 房贷句；F7 speak 删 as the chip rebound extends（47 词）、d 改 even as。premarket 06:01 ET 已刷新（ES +1.29% / NQ +1.95% / RTY +0.56%，speak 首句仍是 up）；fill → print（1 页）→ lint 0 ERROR 0 WARN → build-shell → verify 重跑。"
   }
  ]
 }

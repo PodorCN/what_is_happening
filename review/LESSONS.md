@@ -305,6 +305,13 @@
 | 2026-12-15 | 引用 | F8 qtd ① n13 写 11/20 的 6,910.39 是「its lowest close of the quarter」；12/15 收 6,893.46 后季度最低收盘已换人，同档 s3 自己承认前低已破 | 历史低点写「then its lowest close of the quarter」或「the quarter's prior low」，不得用现在时称季度最低；写 lowest/low 前先对 data 序列末值 |
 | 2026-12-15 | 取数 | F9 premarket DXY ref 落 12/14（105.92、+0.30%），因 DX-Y.NYB 的 12/15 日线 close 为 null；本档 data 的 12/15 收盘 105.807 应为 +0.41% | 日线没有 closeDate 的 bar 时用 `data/<DATE>.json` 的 closes[id].today 当 ref 并标 refDate=closeDate；`premarket.mjs` 已加 fallback，lint 查 refDate≠closeDate `[lint]` |
 | 2026-12-15 | 引用 | F10 qtd ① s5「with Q4 earnings season starting in mid-January」在本档 31 条 qtd news 无来源（同句其他日历项已挂官方日程） | 窗口档的日历断言必须本档挂得到官方日历/财报日历 fact，否则删该分句；不要把今天档或常识当来源 |
+| 2026-12-16 | 引用 | F1 today ⑤ s1/s2/s5 与 earnings[0].note 用了 Jabil 共识（$11.0B/$4.05）、Jabil 旧 FY27 指引（$44.5B/$17.55）、Lennar 旧订单区间（19,500-20,500），今日 news/calendar 均无出处 | 共识/旧指引/区间没有同档 fact 背书就补 IR 8-K 或 Q3 release fact，否则删掉「against… from… below its…」对比；grep 全草稿同类一次性清掉 |
+| 2026-12-16 | 数字 | F2 ytd ③ s4 沿用 12/15 原句「about 30% below its 28 January record of $5,307」，今日金价 3,638.80 实为 −31.4% | 距纪录高点/回撤类比例句每天按当日价现算：3,638.80/5,307−1=−31.4% → about 31%，不得沿用昨日措辞 |
+| 2026-12-16 | 逻辑 | F3 today ⑤ d 的「7% mortgage rates」不在本链 steps 内（只在 calendar.why） | d 只用本链 steps 里的对象/数字（12/11 F6 先例）；Lennar 一条改为引 steps 内的 20% 订单降幅与 12.2% 毛利率 |
+| 2026-12-16 | 风格 | F4 c1 首句 17 词（>WRITING §2 的 ≤15 词）；跨资产句只报 10Y/美元/黄金方向未说含义（§4.2） | c1 首句 ≤15 词且含定调+主驱动；跨资产句补一句含义（如 with a January hike still priced）；改后 97 词、首句 14 词、最长 21 词 |
+| 2026-12-16 | 引用 | F5 today ② s2「in line with consensus」无同条 fact 背书；s3「price pressures stayed elevated」只在 S&P Global PDF 原文、fact 摘录未含 | 共识措辞只有同条 fact 写了该共识值才用，否则删；fact 摘录没有的定性句补原句 fact 或删（并同步 d 的 sticky prices） |
+| 2026-12-16 | 日历 | F6 calendar[1] Philadelphia Fed 属 WRITING §6 第三档地区联储指标；calendar[2].why「30-year mortgage rates near 7.35%」无出处 | calendar 只放 tier 1/2，地区联储小指标不留；why 里的每个数字都要有出处，否则删（本次删行并删 7.35% 句） |
+| 2026-12-16 | 逻辑 | F7 speak 首句「as the chip rebound extends」与 d「oil's jump kept the January hike priced」为无同档 fact 背书的因果断言 | speak/d 不用本档 fact 没背书的因果连接词；改方向性陈述或删（本次删 speak 分句 52→47 词、d 改 even as） |
 
 ## 链结构（主链 / 辅链）
 
