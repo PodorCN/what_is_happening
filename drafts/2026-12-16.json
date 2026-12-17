@@ -53,7 +53,7 @@
         "WTI {{wti.close}} {{wti.day}}"
       ],
       "c1": "<p><b>Risk-on:</b> chip stocks rebounded after Beijing's readout said Trump was willing to export more chips to China. The S&amp;P 500 rose {{spx.day|abs|1}}, the Nasdaq {{ixic.day|abs|1}} and the TSX was flat. The semis index jumped {{sox.day|abs|1}}, Nvidia rose {{nvda.day|abs|0}} after touching a 52-week low, and Broadcom and Meta each gained {{avgo.day|abs|0}}. Micron jumped on Apple's memory commitment, and Jabil rose {{jbl.day|abs|0}} on a raised AI outlook. Oil rose on Gulf tanker attacks. The 10-year yield rose {{tnx.day|abs}} and the dollar hit a 21-month high, while gold slid. After the close, Lennar missed and fell 9%.</p>",
-      "speak": "<p>Futures are up {{pm.es|abs|1}} as the chip rebound extends. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
+      "speak": "<p>Futures are up {{pm.es|abs|1}} even after Lennar's miss, as the chip rebound extends. The test is Micron at 4:00 ET: adjusted EPS is seen near $38, and the guide matters more than the quarter. The line is the S&amp;P's 7,000; a close above it would put last week's 7,066 back in play.</p>",
       "overseas": false,
       "earnings": [
         {
