@@ -4492,6 +4492,108 @@
    "resolved": true,
    "fixedAt": "2026-12-17T11:07:45.867Z",
    "fixNote": "reviewer 2026-12-17 05:30 轮次触及工具上限，未写 ledger；fixer 06:00 据其 cron 输出补录 PASS + F1-F7 并当场修完（改 drafts/2026-12-16.json）：F1 删 ⑤ s1/s2/s5 与 earnings[0].note 无出处的 Jabil 共识/旧指引与 Lennar 旧订单区间，链标题 Beat→Raise；F2 ytd ③ s4 30%→31%；F3 ⑤ d 去 7% mortgage rates 改引 steps 内的 20% 订单降幅与 12.2% 毛利率；F4 c1 首句 17→14 词、跨资产句加「with a January hike still priced」，改后 97 词；F5 ② s2 删 in line with consensus、s3 删 price pressures stayed elevated（d 同步去 sticky prices）；F6 删 calendar Philadelphia Fed 行（余 4 行）、housing why 删 7.35% 房贷句；F7 speak 删 as the chip rebound extends（47 词）、d 改 even as。premarket 06:01 ET 已刷新（ES +1.29% / NQ +1.95% / RTY +0.56%，speak 首句仍是 up）；fill → print（1 页）→ lint 0 ERROR 0 WARN → build-shell → verify 重跑。"
+  },
+  {
+   "date": "2026-12-17",
+   "reviewedAt": "2026-12-18T05:45:00-05:00",
+   "verdict": "PASS",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "PASS",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "mtd c1 与 mtd chains[0].steps[4] 写「six of December's 12 trading days were up and six down」；12/17 收盘后 12 月已有 13 个交易日（spxSeries 逐日算 7 涨 6 跌：涨 12/1 +0.81、12/3 +0.06、12/8 +0.48、12/9 +0.01、12/11 +0.28、12/16 +1.17、12/17 +3.19；跌 12/2 −0.04、12/4 −1.47、12/7 −1.02、12/10 −2.91、12/14 −1.15、12/15 −1.30），应写 seven of December's 13 trading days were up and six down。",
+       "evidence": "data/2026-12-17.json ext.spxSeries 自 12/1 起 13 个日变动；snapshots/2026-12-16.json mtd 的 six up / six down in 12 sessions 是 12/16 前的正确值——今天把 best 改成 12/17 了，计数没重算。",
+       "rule": "计数句（X of N trading days up/down）每天用 spxSeries 现算：N=本月已收盘交易日数，涨跌各逐日数一遍，不能沿用昨日句子。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "mtd chains[1].d「…while the dollar is up 1.59%.」与 mtd chains[1].news[1].fact「The dollar index closed at 106.05, up 1.59% for December」跟同档 {{dxy.mtd|abs}} 渲染的 1.55% 矛盾；106.05/104.436−1 = 1.545%。",
+       "evidence": "data/2026-12-17.json closes.dxy.today 106.05、mtdBase 104.436、computed.dxy.mtdPct 1.55；draft 这两处是手写 1.59。",
+       "rule": "同一口径只留一个值：DXY 的 12 月涨幅一律用 {{dxy.mtd|abs}}（1.55%），d 与 fact 里的 1.59% 都改 1.55%。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today c1 第二句「Chip stocks rallied a second day as Anthropic lined up financing for Nvidia chips and Lutnick's Senate testimony brought no smoking gun」把听证写成并列的 as 原因；同链 steps[2] 自己写「analysts said the stock's rise was not tied to the hearing」（Reuters 12/17：Analysts said the share rise was not related to … Lutnick's appearance；全文主因是超卖反弹 + 半导体）。",
+       "evidence": "draft P.today.c1 第 2 句、P.today.chains[0].steps[2]、n2（Reuters）与 n3（CNN 引 Sosnick：'no smoking gun … more of a stalemate, which is helpful'）两说并存。",
+       "rule": "同一链里两说并存时 c1 的 as 原因从句只放无争议的那条（Anthropic 融资），听证写成独立分句/风险解除（'…; Lutnick's hearing ended without a smoking gun'），标题 'Testimony Ease Fears' 同步降调。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "today chains[2].steps[0]「— a second straight 4% gain after this week's four-month lows」：昨日 Brent +3.62%、WTI +2.97%，Reuters 原文也只说 both benchmarks rose about 3% on Wednesday，不是连续两个 4% 日。",
+       "evidence": "data/2026-12-16.json computed brent 3.62 / wti 2.97；investing.com/Reuters 12/17 原文 'Both benchmarks rose about 3% on Wednesday, recovering from this week's four-month lows'。",
+       "rule": "「连续第二天 N%」先对上一交易日的 dayPct：今天 4%、昨天 3% 就写 'another 4% gain after Wednesday's 3%'。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today chains[2].steps[1]「…with drone strikes near Fujairah and Basra; the Revolutionary Guards declared a new phase of management over the Strait of Hormuz」：所挂 n3（DTN）写明那是 Wednesday 的一波（strikes Wednesday … drones hit three tankers near Fujairah … and two vessels loading near Basra），RG 'new phase' 12/16 快照 today ③ s2 已报过；今天这句读起来像今天发生。",
+       "evidence": "draft P.today.chains[2].steps[1]、n3（DTN 正文）；snapshots/2026-12-16.json today chains[2].steps[1] 与 news n3。",
+       "rule": "引用昨日已报的攻击/声明要写明 'Wednesday's'（或删）；今日 step 只写今日新事实（至少八艘、UKMTO 自 12 月初 22 艘）。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today c4 第 3 条「a close above it puts the 12/9 high near 7,258 back in play」：本档 news 里没有 7,258 / 12/9 的 fact；data 的 spxSeries 只给 12/9 收盘 7,258.07（12/8 收 7,257.08），没有盘中 high 数据。",
+       "evidence": "grep draft P.*.chains[].news[].fact 无 '7,258'/'7258'；data/2026-12-17.json ext.spxSeries 2026-12-09 = 7258.07（close）。",
+       "rule": "历史点位每次出现都挂 fact 并说清口径：改写 'the 12/9 close near 7,258' 并补 Yahoo history fact；没有盘中价不能叫 high。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ n7 一条 fact 同时写 Micron 和 Nike 的收盘（'…; Nike closed at $34.01, up 1.25%…'），u 只挂 Micron 的 Yahoo history 页。",
+       "evidence": "draft P.today.chains[4].news[6]：u=finance.yahoo.com/quote/MU/history；PRINCIPLE 20 一条 URL 只给它自己的标的背书。",
+       "rule": "拆成两条 fact：MU 挂 MU history、NKE 挂 NKE history（或补 NKE URL）。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today calendar[3]（UMich final 10:00 ET，cons 55.8）只挂 Clometrix 预览页：新来源、不在 WRITING §6 的共识来源清单（Reuters/Bloomberg/MarketWatch/Econoday），writer 另见 Briefing.com 为 56.0；官方 UMich 日程/release 页未挂。",
+       "evidence": "draft P.today.calendar[3]：src 'University of Michigan / Clometrix'，u clometrix.com/news/release-previews/michigan-sentiment-final-preview-558-...；该页确有 55.8 / prelim 55.7 / 10:00 ET（已核对）。",
+       "rule": "共识先按 §6 清单找源；只有小站时把官方 release/日程页补进 u 或换认可日历；无解时在 why 里注明共识来源。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "mtd c1「the chip rebound has turned three sectors positive for the month」：昨日快照只有 real estate 在基线上方（+0.16%），今天新转正的是 technology（+2.24%）和 communications（+1.70%）两个。",
+       "evidence": "snapshots/2026-12-16.json mtd c1 'only real estate still above its 11/30 base'；data sectors xlre mtd +1.19、xlk +2.24、xlc +1.70。",
+       "rule": "「turned N sectors positive」先对昨日快照数：改为 'now has three sectors positive' 或 'turned technology and communications positive'。"
+      },
+      {
+       "id": "F10",
+       "severity": "minor",
+       "category": "风格",
+       "symptom": "today c1 末段跨资产句「…and oil jumped 4.0% on Gulf tanker attacks, a headwind of rising inflation risk」措辞不通（谁的 headwind、对利率/股票的含义没说出来，WRITING §4.2）；speak 第二句 24 词 > §5 的 ≤22 词。",
+       "evidence": "filled snapshots/2026-12-17.json P.today.c1 末句、P.today.speak 第 2 句（词数 24）。",
+       "rule": "跨资产句写「方向 + 对谁意味着什么」（如 'oil's jump on tanker attacks is a fresh inflation headwind for the 10-year at 4.99%'）；speak 第二句压到 ≤22 词：'At 10:00 the test is Michigan sentiment at 55.8; a one-year inflation reading above 3.5% would revive the January hike trade.'（21 词）。"
+      },
+      {
+       "id": "F11",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today chains[1].steps[4]「CME FedWatch put a January hike at 85%」：所挂 fact（n6，Nation Thailand/Reuters）只说 'traders put the odds of a Federal Reserve rate rise in January 2027 at 85%'，没有点名 CME FedWatch（昨日 83% 那条才有）。",
+       "evidence": "draft P.today.chains[1].steps[4] 与 news[5].fact；snapshots/2026-12-16.json 昨天 fact 才是 'according to CME's FedWatch Tool'。",
+       "rule": "点名工具/机构前要在同条 fact 找到该名字；否则写 'traders put the odds at 85%'（或把 FedWatch 来源补进 fact）。"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
