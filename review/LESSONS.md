@@ -312,6 +312,17 @@
 | 2026-12-16 | 引用 | F5 today ② s2「in line with consensus」无同条 fact 背书；s3「price pressures stayed elevated」只在 S&P Global PDF 原文、fact 摘录未含 | 共识措辞只有同条 fact 写了该共识值才用，否则删；fact 摘录没有的定性句补原句 fact 或删（并同步 d 的 sticky prices） |
 | 2026-12-16 | 日历 | F6 calendar[1] Philadelphia Fed 属 WRITING §6 第三档地区联储指标；calendar[2].why「30-year mortgage rates near 7.35%」无出处 | calendar 只放 tier 1/2，地区联储小指标不留；why 里的每个数字都要有出处，否则删（本次删行并删 7.35% 句） |
 | 2026-12-16 | 逻辑 | F7 speak 首句「as the chip rebound extends」与 d「oil's jump kept the January hike priced」为无同档 fact 背书的因果断言 | speak/d 不用本档 fact 没背书的因果连接词；改方向性陈述或删（本次删 speak 分句 52→47 词、d 改 even as） |
+| 2026-12-17 | 数字 | F1 mtd c1 与 mtd ① s4 沿用「six of December's 12 trading days / six up days and six down」：12/17 后 12 月 13 个交易日、7 涨 6 跌（含 12/1 对 11/30 的 +0.81%） | 计数句（X of N trading days up/down）每天用 spxSeries 逐日现算，N=本月已收盘交易日数，不能只改 best 不重数 |
+| 2026-12-17 | 数字 | F2 mtd ② d 与 n2 的 DXY 手写 1.59%，与同档 DXY token 的 1.55% 矛盾（106.05/104.436−1=1.545%） | 同一口径只留一个值：DXY 12 月涨幅一律用 token（1.55%），d 与 fact 同步改 |
+| 2026-12-17 | 逻辑 | F3 today c1 把 Lutnick 听证写成并列 as 原因，同链 s3 自引 Reuters「not tied to the hearing」；h 与 ① 标题也写 Testimony Ease Fears / Cleared the Air | 同一链两说并存时 c1 的 as 只放无争议原因（Anthropic 融资），听证改分号独立句 / 风险解除；标题同步降调 |
+| 2026-12-17 | 数字 | F4 today ③ s1「a second straight 4% gain」：昨日 Brent +3.62 / WTI +2.97，Reuters 也说 about 3% | 「连续第二天 N%」先对上一交易日 dayPct：今天 4% 昨天 3% 就写 another 4% gain after Wednesday's 3% |
+| 2026-12-17 | 逻辑 | F5 today ③ s2 把 Wednesday 的 Fujairah/Basra 无人机与 RG「new phase」写成今日事实（12/16 快照已报） | 引用昨日已报的攻击/声明要写 Wednesday's 或删；今日 step 只写今日新事实（至少八艘、UKMTO 自 12 月初 22 起） |
+| 2026-12-17 | 引用 | F6 today c4 第 3 条「the 12/9 high near 7,258」本档无 fact，data 只有 12/9 收盘 7,258.07 | 历史点位每次出现都挂 fact 并说清口径：只有收盘就写 the 12/9 close near 7,258 并补 Yahoo history fact |
+| 2026-12-17 | 引用 | F7 today ⑤ n7 同一条 fact 写 Micron 和 Nike 收盘、u 只挂 MU history | 一条 fact 一个标的、一个 URL：拆两条各挂自家 Yahoo history（NKE） |
+| 2026-12-17 | 引用 | F8 today calendar[3] UMich 共识只挂 Clometrix（非 WRITING §6 清单），官方日程页未挂 | 只有小站共识时把官方 release/日程页补进 u（data.sca.isr.umich.edu release dates），why 注明 consensus 来源 |
+| 2026-12-17 | 逻辑 | F9 mtd c1「the chip rebound has turned three sectors positive」：昨日只有 real estate 已正，今天新转正是 tech 和 comms | 「turned N sectors positive」先对昨日快照数：改 three sectors are now positive for the month |
+| 2026-12-17 | 风格 | F10 today c1 跨资产句「a headwind of rising inflation risk」没说是谁的 headwind；speak 第二句 24 词 > 22 | 跨资产句写「方向 + 对谁意味着什么」；speak 第二句压到 ≤22 词（24→21，总 48 词） |
+| 2026-12-17 | 引用 | F11 today ② s5「CME FedWatch put a January hike at 85%」所挂 fact 只说 traders put the odds … 85%，未点名 FedWatch | 点名工具/机构前要在同条 fact 找到该名字；否则写 traders put the odds of a January hike at 85% |
 
 ## 链结构（主链 / 辅链）
 

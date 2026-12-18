@@ -4591,9 +4591,16 @@
        "rule": "点名工具/机构前要在同条 fact 找到该名字；否则写 'traders put the odds at 85%'（或把 FedWatch 来源补进 fact）。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false
+   "resolved": true,
+   "fixedAt": "2026-12-18T11:05:41.645Z",
+   "fixNote": "fixer 06:00 按 reviewer PASS 后的 minor 清单修完 F1-F11（改 drafts/2026-12-17.json，重跑 fill/print/lint/build-shell/verify，lint 0 error 0 warning、print 1 页）：F1 mtd c1 与 mtd ① s4 计数改 seven of December's 13 trading days / seven up days and six down；F2 mtd ② d 与 n2 的 DXY 1.59%→1.55%；F3 c1 第二句把 Lutnick 听证改分号独立句 'Lutnick's hearing ended without a smoking gun'，today h 与 today ① t 去掉 Testimony/Ease Fears 归因（h 改 on Anthropic's $17 Billion Nvidia Financing）；F4 today ③ s1 改 'another 4% gain after Wednesday's 3% bounce'；F5 today ③ s2 删 RG 旧句、把 Fujairah/Basra 无人机标为 Wednesday's 并补 UKMTO 22 起；F6 c4 第 3 条 high→close 并在 today ① news 补 12/9 与 11/20 收盘 Yahoo history fact；F7 today ⑤ n7 拆 MU/NKE 两条 fact 各挂自家 history；F8 calendar[3] 改挂 UMich 官方 release 日程页（docid=79628）、why 注明 consensus 55.8 per Clometrix；F9 mtd c1 改 'three sectors are now positive for the month'；F10 c1 跨资产句改 'oil's 4.0% jump … is a fresh inflation headwind, and the 10-year rose to 4.99%'、speak 第二句 24→21 词（总 48 词）；F11 today ② s5 CME FedWatch 改 'traders put the odds of a January hike at 85%'（所挂 fact 只说 traders）。改后 c1 98 词、speak 48 词。"
   }
  ]
 }

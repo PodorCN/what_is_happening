@@ -42,8 +42,8 @@
   ],
   "P": {
     "today": {
-      "h": "Chip Stocks Lead a Second Risk-On Day as Anthropic's Nvidia Financing and Lutnick's Testimony Ease Fears",
-      "d": "Chip stocks rallied a second day after Anthropic lined up about $17 billion for Nvidia chips and Lutnick's Senate testimony produced no smoking gun, lifting the S&P 500 {{spx.day|abs}} to {{spx.close}} even as the 10-year rose to {{tnx.close}} and oil jumped on Gulf tanker attacks.",
+      "h": "Chip Stocks Lead a Second Risk-On Day on Anthropic's $17 Billion Nvidia Financing",
+      "d": "Chip stocks rallied a second day after Anthropic lined up about $17 billion for Nvidia chips, while Lutnick's Senate testimony produced no smoking gun; the S&P 500 rose {{spx.day|abs}} to {{spx.close}} even as the 10-year rose to {{tnx.close}} and oil jumped on Gulf tanker attacks.",
       "tone": "risk-on",
       "badges": [
         "S&P {{spx.close}} {{spx.day}}",
@@ -52,8 +52,8 @@
         "10Y {{tnx.close}} {{tnx.day}}",
         "WTI {{wti.close}} {{wti.day}}"
       ],
-      "c1": "<p><b>Risk-on:</b> the AI trade came back. Chip stocks rallied a second day as Anthropic lined up financing for Nvidia chips and Lutnick's Senate testimony brought no smoking gun. The S&amp;P 500 rose {{spx.day|abs|1}}, the Nasdaq {{ixic.day|abs|1}} and the TSX {{tsx.day|abs|1}}. Nvidia jumped {{nvda.day|abs|0}} and Broadcom {{avgo.day|abs|0}}, with Alphabet, Microsoft, Amazon, Meta, Tesla and JPMorgan all higher. The equal-weight S&amp;P lagged, so megacaps did the work. For other desks: the 10-year rose to {{tnx.close}} and oil jumped {{wti.day|abs|1}} on Gulf tanker attacks, a headwind of rising inflation risk. After the close, Micron beat and slid 5% on a slower growth guide.</p>",
-      "speak": "<p>Futures are down {{pm.es|abs|1}} as Micron's record quarter failed to lift chip stocks. At 10:00 the test is University of Michigan sentiment, seen at 55.8; a one-year inflation reading above 3.5% would revive the January hike trade. The line is the S&amp;P's 7,200: a close above it keeps the rebound alive.</p>",
+      "c1": "<p><b>Risk-on:</b> the AI trade came back. Chip stocks rallied a second day as Anthropic lined up financing for Nvidia chips; Lutnick's hearing ended without a smoking gun. The S&amp;P 500 rose {{spx.day|abs|1}}, the Nasdaq {{ixic.day|abs|1}} and the TSX {{tsx.day|abs|1}}. Nvidia jumped {{nvda.day|abs|0}} and Broadcom {{avgo.day|abs|0}}, with Alphabet, Microsoft, Amazon, Meta, Tesla and JPMorgan all higher. The equal-weight S&amp;P lagged, so megacaps did the work. For other desks: oil's {{wti.day|abs|1}} jump on Gulf tanker attacks is a fresh inflation headwind, and the 10-year rose to {{tnx.close}}. After the close, Micron beat and slid 5% on a slower growth guide.</p>",
+      "speak": "<p>Futures are down {{pm.es|abs|1}} as Micron's record quarter failed to lift chip stocks. At 10:00 the test is Michigan sentiment at 55.8; a one-year inflation reading above 3.5% would revive the January hike trade. The line is the S&amp;P's 7,200: a close above it keeps the rebound alive.</p>",
       "overseas": false,
       "earnings": [
         {
@@ -117,19 +117,19 @@
           "event": "US University of Michigan sentiment, final (Dec)",
           "cons": "55.8 (prelim 55.7); 1-yr inflation expectations 3.5%",
           "prior": "55.7 prelim; 3.5% 1-yr",
-          "why": "The inflation expectations are the Fed-relevant piece: an upward revision revives the January hike trade, 85% priced.",
-          "src": "University of Michigan / Clometrix",
-          "u": "https://www.clometrix.com/news/release-previews/michigan-sentiment-final-preview-558-consensus-awaits-december-print"
+          "why": "The inflation expectations are the Fed-relevant piece: an upward revision revives the January hike trade, 85% priced; consensus 55.8 per Clometrix.",
+          "src": "University of Michigan Surveys of Consumers / Clometrix (consensus)",
+          "u": "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628"
         }
       ],
-      "c4": "<ul class='play'><li><b>Michigan inflation expectations, 10:00 ET.</b> Final sentiment is seen at 55.8 after the 55.7 preliminary; the Fed-relevant number is the 1-year expectation at 3.5% — an upward revision revives the January hike trade and keeps the 10-year near 5%.</li><li><b>The chip bid after Micron.</b> Micron fell 5% premarket despite a record quarter and a $68 billion guide, citing export licensing, data-centre financing and weak consumer demand; a slide in the PHLX semiconductor index through 10,000 would put the S&amp;P's 7,000 back on the table.</li><li><b>Quad witching and the S&amp;P's 7,200.</b> Futures and options expire today with the index at 7,196.60, just under 7,200; a close above it puts the 12/9 high near 7,258 back in play, while a drop through 7,000 reopens the November low near 6,910.</li></ul>",
+      "c4": "<ul class='play'><li><b>Michigan inflation expectations, 10:00 ET.</b> Final sentiment is seen at 55.8 after the 55.7 preliminary; the Fed-relevant number is the 1-year expectation at 3.5% — an upward revision revives the January hike trade and keeps the 10-year near 5%.</li><li><b>The chip bid after Micron.</b> Micron fell 5% premarket despite a record quarter and a $68 billion guide, citing export licensing, data-centre financing and weak consumer demand; a slide in the PHLX semiconductor index through 10,000 would put the S&amp;P's 7,000 back on the table.</li><li><b>Quad witching and the S&amp;P's 7,200.</b> Futures and options expire today with the index at 7,196.60, just under 7,200; a close above it puts the 12/9 close near 7,258 back in play, while a drop through 7,000 reopens the November low near 6,910.</li></ul>",
       "kpi": "auto",
       "tbl": "auto",
       "labels": "auto",
       "data": "auto",
       "chains": [
         {
-          "t": "① Chips Led a Second Day as Anthropic's Nvidia Financing and Lutnick's Testimony Cleared the Air",
+          "t": "① Chips Led a Second Day on Anthropic's $17 Billion Nvidia Financing",
           "main": 1,
           "steps": [
             "The S&amp;P 500 rose {{spx.day|abs}} to {{spx.close}}, the Nasdaq Composite {{ixic.day}} to {{ixic.close}} — the biggest gain for both since 11/23 — with the Russell 2000 {{rut.day}} and the TSX {{tsx.day}} to {{tsx.close|0}}.",
@@ -247,6 +247,12 @@
               "fact": "The Russell 2000 closed at 2,667.86, up 2.34% from 2,606.77.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+            },
+            {
+              "time": "12/09 close",
+              "fact": "The S&P 500 closed at 7,258.07 on 12/9 and at 6,910.39 on 11/20, its lowest close in November; it closed at 7,196.60 on 12/17.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
             }
           ]
         },
@@ -257,7 +263,7 @@
             "Initial jobless claims fell 14,000 to 181,000 against 195,000 expected — matching the lowest reading of 2026 and a level last seen in 1969 — and the four-week average dropped to 187,000, though cyberattacks on state filing systems likely depressed the count.",
             "November import prices rose 0.8% against a 0.4% fall expected, and are up 9.7% from a year earlier with imported capital goods up 1.8%; the Philadelphia Fed index fell to 2.3 against 12.0 expected and housing starts dropped 7.1%.",
             "The dollar index fell {{dxy.day|abs}} to {{dxy.close}} despite higher yields, after the Bank of England held Bank Rate at 4% in a 5-4 vote and the ECB raised its deposit rate 25bp to 2.75%.",
-            "Gold rose {{gold.day|abs}} to {{gold.close}} on the softer dollar and short-covering, CME FedWatch put a January hike at 85%, and credit stayed calm: HY OAS {{hyoas.close}} as of {{hyoas.asof}}."
+            "Gold rose {{gold.day|abs}} to {{gold.close}} on the softer dollar and short-covering, traders put the odds of a January hike at 85%, and credit stayed calm: HY OAS {{hyoas.close}} as of {{hyoas.asof}}."
           ],
           "d": "Yields rose across the curve on tight claims and hot import prices, while a softer dollar and short-covering lifted gold; the move did not touch credit.",
           "news": [
@@ -320,8 +326,8 @@
         {
           "t": "③ Oil Jumped 4% on the Biggest Day of Gulf Tanker Attacks of the War",
           "steps": [
-            "Brent settled at {{brent.close}}, up {{brent.day|abs}}, and WTI at {{wti.close}}, up {{wti.day|abs}} — a second straight 4% gain after this week's four-month lows.",
-            "Iran hit at least eight oil tankers in 24 hours, the most in a single day since the war began in February, with drone strikes near Fujairah and Basra; the Revolutionary Guards declared a new phase of management over the Strait of Hormuz.",
+            "Brent settled at {{brent.close}}, up {{brent.day|abs}}, and WTI at {{wti.close}}, up {{wti.day|abs}} — another 4% gain after Wednesday's 3% bounce from this week's four-month lows.",
+            "Iran hit at least eight oil tankers in 24 hours, the most in a single day since the war began in February, and UKMTO has now logged 22 attacks since early December after Wednesday's drone strikes near Fujairah and Basra.",
             "Wednesday's EIA report showed crude stocks fell 2.1 million barrels to 422.5 million, against an expected build, snapping a five-week build streak, and short-covering added to the rally.",
             "The IEA's projected 2.5 million bpd surplus in 2027 and bypass flows near 80-90% of pre-war levels cap the move; energy gained {{xle.day|abs}} and Brent is still {{brent.mtd|abs}} lower for December."
           ],
@@ -468,9 +474,15 @@
             },
             {
               "time": "12/17 close",
-              "fact": "Micron Technology closed at $859.81, up 7.24% from $801.79; Nike closed at $34.01, up 1.25% from $33.59.",
+              "fact": "Micron Technology closed at $859.81, up 7.24% from $801.79.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/MU/history"
+            },
+            {
+              "time": "12/17 close",
+              "fact": "Nike closed at $34.01, up 1.25% from $33.59.",
+              "src": "Yahoo Finance",
+              "u": "https://finance.yahoo.com/quote/NKE/history"
             }
           ]
         }
@@ -480,7 +492,7 @@
       "h": "December's Drawdown Is Still Broad, but Chips and Communications Have Turned Positive",
       "d": "The S&P 500 is {{spx.mtd|abs}} lower for December at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} lower; eight of 11 sectors are down, with energy, materials and financials leading, while technology, communications and real estate are up.",
       "badges": [],
-      "c1": "<p>December is still a drawdown, but the chip rebound has turned three sectors positive for the month. The S&amp;P 500 is {{spx.mtd|abs}} lower at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} lower, the Russell 2000 {{rut.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} lower at {{tsx.close|0}}. Eight of 11 sectors are lower for the month: energy {{xle.mtd|abs}} (XLE), materials {{xlb.mtd|abs}} (XLB) and financials {{xlf.mtd|abs}} (XLF) lead the decline, while technology {{xlk.mtd}} (XLK), communications {{xlc.mtd}} (XLC) and real estate {{xlre.mtd}} (XLRE) are the three still up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 2.83% below it; six of December's 12 trading days were up and six down, with 12/17's {{spx.day|abs}} gain the best and 12/10's 2.91% slide the worst. The equal-weight S&amp;P 500 is {{rsp.mtd}} against {{spy.mtd}} for SPY, so the average stock has lost its December edge. The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}, with 2s10s at 18bp against 19bp on 11/30. The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}}; gold is up {{gold.mtd|abs}} at {{gold.close}} on the February contract, Brent {{brent.mtd|abs}} lower, WTI {{wti.mtd|abs}} lower and bitcoin {{btc.mtd|abs}} lower.</p>",
+      "c1": "<p>December is still a drawdown, but three sectors are now positive for the month. The S&amp;P 500 is {{spx.mtd|abs}} lower at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} lower, the Russell 2000 {{rut.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} lower at {{tsx.close|0}}. Eight of 11 sectors are lower for the month: energy {{xle.mtd|abs}} (XLE), materials {{xlb.mtd|abs}} (XLB) and financials {{xlf.mtd|abs}} (XLF) lead the decline, while technology {{xlk.mtd}} (XLK), communications {{xlc.mtd}} (XLC) and real estate {{xlre.mtd}} (XLRE) are the three still up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 2.83% below it; seven of December's 13 trading days were up and six down, with 12/17's {{spx.day|abs}} gain the best and 12/10's 2.91% slide the worst. The equal-weight S&amp;P 500 is {{rsp.mtd}} against {{spy.mtd}} for SPY, so the average stock has lost its December edge. The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}, with 2s10s at 18bp against 19bp on 11/30. The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}}; gold is up {{gold.mtd|abs}} at {{gold.close}} on the February contract, Brent {{brent.mtd|abs}} lower, WTI {{wti.mtd|abs}} lower and bitcoin {{btc.mtd|abs}} lower.</p>",
       "c4": "<ul class='play'><li><b>Eight of 11 sectors are lower.</b> Energy {{xle.mtd|abs}}, materials {{xlb.mtd|abs}} and financials {{xlf.mtd|abs}} lead the decline; technology {{xlk.mtd}}, communications {{xlc.mtd}} and real estate {{xlre.mtd}} are the three still up.</li><li><b>The 10-year is up {{tnx.mtd|abs}} to {{tnx.close}} and the 2-year up {{ust2.mtd|abs}} to {{ust2.close}}.</b> 2s10s is 18bp, 1bp flatter than 11/30, while the dollar is {{dxy.mtd|abs}} higher.</li><li><b>Gold has turned positive for December.</b> It is up {{gold.mtd|abs}} at {{gold.close}} while Brent, WTI and bitcoin are all lower for the month.</li><li><b>The S&amp;P's December high was 7,405.98 on 12/3.</b> The index is 2.83% below it and {{spx.mtd|abs}} lower for the month.</li></ul>",
       "kpi": "auto",
       "tbl": "auto",
@@ -495,7 +507,7 @@
             "Eight of 11 S&amp;P sectors are lower for December: energy {{xle.mtd|abs}} (XLE), materials {{xlb.mtd|abs}} (XLB) and financials {{xlf.mtd|abs}} (XLF) lead the decline, while technology {{xlk.mtd}} (XLK), communications {{xlc.mtd}} (XLC) and real estate {{xlre.mtd}} (XLRE) are still up.",
             "The S&amp;P 500 peaked for the month at 7,405.98 on 12/3 and is 2.83% below that close.",
             "The average stock is no longer ahead: RSP {{rsp.mtd}} against SPY {{spy.mtd}}.",
-            "December has had six up days and six down against the prior close; the best is 12/17's {{spx.day|abs}} gain, the worst 12/10's 2.91% slide."
+            "December has had seven up days and six down against the prior close; the best is 12/17's {{spx.day|abs}} gain, the worst 12/10's 2.91% slide."
           ],
           "d": "December is a broad drawdown that has narrowed: eight of 11 sectors are lower with energy and materials leading, but the chip rebound has put technology, communications and real estate above their 11/30 bases.",
           "news": [
@@ -587,7 +599,7 @@
             "The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}} while the S&amp;P is {{spx.mtd|abs}} lower.",
             "Inside December sits the 12/9 hike; the same meeting's projections pencilled two more increases for 2027, and the dollar is where that hawkishness shows."
           ],
-          "d": "December is a slightly higher curve and a stronger dollar: the 10-year added 6bp and the 2-year 7bp, while the dollar is up 1.59%.",
+          "d": "December is a slightly higher curve and a stronger dollar: the 10-year added 6bp and the 2-year 7bp, while the dollar is up 1.55%.",
           "news": [
             {
               "time": "12/17 close",
@@ -597,7 +609,7 @@
             },
             {
               "time": "12/17 close",
-              "fact": "The dollar index closed at 106.05, up 1.59% for December.",
+              "fact": "The dollar index closed at 106.05, up 1.55% for December.",
               "src": "Yahoo Finance",
               "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
             },

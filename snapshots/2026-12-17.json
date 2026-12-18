@@ -42,8 +42,8 @@
  ],
  "P": {
   "today": {
-   "h": "Chip Stocks Lead a Second Risk-On Day as Anthropic's Nvidia Financing and Lutnick's Testimony Ease Fears",
-   "d": "Chip stocks rallied a second day after Anthropic lined up about $17 billion for Nvidia chips and Lutnick's Senate testimony produced no smoking gun, lifting the S&P 500 3.19% to 7,196.60 even as the 10-year rose to 4.99% and oil jumped on Gulf tanker attacks.",
+   "h": "Chip Stocks Lead a Second Risk-On Day on Anthropic's $17 Billion Nvidia Financing",
+   "d": "Chip stocks rallied a second day after Anthropic lined up about $17 billion for Nvidia chips, while Lutnick's Senate testimony produced no smoking gun; the S&P 500 rose 3.19% to 7,196.60 even as the 10-year rose to 4.99% and oil jumped on Gulf tanker attacks.",
    "tone": "risk-on",
    "badges": [
     "S&P 7,196.60 +3.19%",
@@ -52,8 +52,8 @@
     "10Y 4.99% +9bp",
     "WTI $81.51 +4.05%"
    ],
-   "c1": "<p><b>Risk-on:</b> the AI trade came back. Chip stocks rallied a second day as Anthropic lined up financing for Nvidia chips and Lutnick's Senate testimony brought no smoking gun. The S&amp;P 500 rose 3.2%, the Nasdaq 4.1% and the TSX 0.8%. Nvidia jumped 12% and Broadcom 8%, with Alphabet, Microsoft, Amazon, Meta, Tesla and JPMorgan all higher. The equal-weight S&amp;P lagged, so megacaps did the work. For other desks: the 10-year rose to 4.99% and oil jumped 4.0% on Gulf tanker attacks, a headwind of rising inflation risk. After the close, Micron beat and slid 5% on a slower growth guide.</p>",
-   "speak": "<p>Futures are down 0.3% as Micron's record quarter failed to lift chip stocks. At 10:00 the test is University of Michigan sentiment, seen at 55.8; a one-year inflation reading above 3.5% would revive the January hike trade. The line is the S&amp;P's 7,200: a close above it keeps the rebound alive.</p>",
+   "c1": "<p><b>Risk-on:</b> the AI trade came back. Chip stocks rallied a second day as Anthropic lined up financing for Nvidia chips; Lutnick's hearing ended without a smoking gun. The S&amp;P 500 rose 3.2%, the Nasdaq 4.1% and the TSX 0.8%. Nvidia jumped 12% and Broadcom 8%, with Alphabet, Microsoft, Amazon, Meta, Tesla and JPMorgan all higher. The equal-weight S&amp;P lagged, so megacaps did the work. For other desks: oil's 4.0% jump on Gulf tanker attacks is a fresh inflation headwind, and the 10-year rose to 4.99%. After the close, Micron beat and slid 5% on a slower growth guide.</p>",
+   "speak": "<p>Futures are down 0.3% as Micron's record quarter failed to lift chip stocks. At 10:00 the test is Michigan sentiment at 55.8; a one-year inflation reading above 3.5% would revive the January hike trade. The line is the S&amp;P's 7,200: a close above it keeps the rebound alive.</p>",
    "overseas": false,
    "earnings": [
     {
@@ -117,12 +117,12 @@
      "event": "US University of Michigan sentiment, final (Dec)",
      "cons": "55.8 (prelim 55.7); 1-yr inflation expectations 3.5%",
      "prior": "55.7 prelim; 3.5% 1-yr",
-     "why": "The inflation expectations are the Fed-relevant piece: an upward revision revives the January hike trade, 85% priced.",
-     "src": "University of Michigan / Clometrix",
-     "u": "https://www.clometrix.com/news/release-previews/michigan-sentiment-final-preview-558-consensus-awaits-december-print"
+     "why": "The inflation expectations are the Fed-relevant piece: an upward revision revives the January hike trade, 85% priced; consensus 55.8 per Clometrix.",
+     "src": "University of Michigan Surveys of Consumers / Clometrix (consensus)",
+     "u": "https://data.sca.isr.umich.edu/fetchdoc.php?docid=79628"
     }
    ],
-   "c4": "<ul class='play'><li><b>Michigan inflation expectations, 10:00 ET.</b> Final sentiment is seen at 55.8 after the 55.7 preliminary; the Fed-relevant number is the 1-year expectation at 3.5% — an upward revision revives the January hike trade and keeps the 10-year near 5%.</li><li><b>The chip bid after Micron.</b> Micron fell 5% premarket despite a record quarter and a $68 billion guide, citing export licensing, data-centre financing and weak consumer demand; a slide in the PHLX semiconductor index through 10,000 would put the S&amp;P's 7,000 back on the table.</li><li><b>Quad witching and the S&amp;P's 7,200.</b> Futures and options expire today with the index at 7,196.60, just under 7,200; a close above it puts the 12/9 high near 7,258 back in play, while a drop through 7,000 reopens the November low near 6,910.</li></ul>",
+   "c4": "<ul class='play'><li><b>Michigan inflation expectations, 10:00 ET.</b> Final sentiment is seen at 55.8 after the 55.7 preliminary; the Fed-relevant number is the 1-year expectation at 3.5% — an upward revision revives the January hike trade and keeps the 10-year near 5%.</li><li><b>The chip bid after Micron.</b> Micron fell 5% premarket despite a record quarter and a $68 billion guide, citing export licensing, data-centre financing and weak consumer demand; a slide in the PHLX semiconductor index through 10,000 would put the S&amp;P's 7,000 back on the table.</li><li><b>Quad witching and the S&amp;P's 7,200.</b> Futures and options expire today with the index at 7,196.60, just under 7,200; a close above it puts the 12/9 close near 7,258 back in play, while a drop through 7,000 reopens the November low near 6,910.</li></ul>",
    "kpi": [
     [
      "S&P",
@@ -235,7 +235,7 @@
    ],
    "chains": [
     {
-     "t": "① Chips Led a Second Day as Anthropic's Nvidia Financing and Lutnick's Testimony Cleared the Air",
+     "t": "① Chips Led a Second Day on Anthropic's $17 Billion Nvidia Financing",
      "main": 1,
      "steps": [
       "The S&amp;P 500 rose 3.19% to 7,196.60, the Nasdaq Composite +4.14% to 24,420.18 — the biggest gain for both since 11/23 — with the Russell 2000 +2.34% and the TSX +0.84% to 34,530.",
@@ -353,6 +353,12 @@
        "fact": "The Russell 2000 closed at 2,667.86, up 2.34% from 2,606.77.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5ERUT/history"
+      },
+      {
+       "time": "12/09 close",
+       "fact": "The S&P 500 closed at 7,258.07 on 12/9 and at 6,910.39 on 11/20, its lowest close in November; it closed at 7,196.60 on 12/17.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history"
       }
      ]
     },
@@ -363,7 +369,7 @@
       "Initial jobless claims fell 14,000 to 181,000 against 195,000 expected — matching the lowest reading of 2026 and a level last seen in 1969 — and the four-week average dropped to 187,000, though cyberattacks on state filing systems likely depressed the count.",
       "November import prices rose 0.8% against a 0.4% fall expected, and are up 9.7% from a year earlier with imported capital goods up 1.8%; the Philadelphia Fed index fell to 2.3 against 12.0 expected and housing starts dropped 7.1%.",
       "The dollar index fell 0.53% to 106.05 despite higher yields, after the Bank of England held Bank Rate at 4% in a 5-4 vote and the ECB raised its deposit rate 25bp to 2.75%.",
-      "Gold rose 2.63% to $3,734.60 on the softer dollar and short-covering, CME FedWatch put a January hike at 85%, and credit stayed calm: HY OAS 389bp as of 12/16."
+      "Gold rose 2.63% to $3,734.60 on the softer dollar and short-covering, traders put the odds of a January hike at 85%, and credit stayed calm: HY OAS 389bp as of 12/16."
      ],
      "d": "Yields rose across the curve on tight claims and hot import prices, while a softer dollar and short-covering lifted gold; the move did not touch credit.",
      "news": [
@@ -426,8 +432,8 @@
     {
      "t": "③ Oil Jumped 4% on the Biggest Day of Gulf Tanker Attacks of the War",
      "steps": [
-      "Brent settled at $89.66, up 4.04%, and WTI at $81.51, up 4.05% — a second straight 4% gain after this week's four-month lows.",
-      "Iran hit at least eight oil tankers in 24 hours, the most in a single day since the war began in February, with drone strikes near Fujairah and Basra; the Revolutionary Guards declared a new phase of management over the Strait of Hormuz.",
+      "Brent settled at $89.66, up 4.04%, and WTI at $81.51, up 4.05% — another 4% gain after Wednesday's 3% bounce from this week's four-month lows.",
+      "Iran hit at least eight oil tankers in 24 hours, the most in a single day since the war began in February, and UKMTO has now logged 22 attacks since early December after Wednesday's drone strikes near Fujairah and Basra.",
       "Wednesday's EIA report showed crude stocks fell 2.1 million barrels to 422.5 million, against an expected build, snapping a five-week build streak, and short-covering added to the rally.",
       "The IEA's projected 2.5 million bpd surplus in 2027 and bypass flows near 80-90% of pre-war levels cap the move; energy gained 2.62% and Brent is still 0.86% lower for December."
      ],
@@ -574,9 +580,15 @@
       },
       {
        "time": "12/17 close",
-       "fact": "Micron Technology closed at $859.81, up 7.24% from $801.79; Nike closed at $34.01, up 1.25% from $33.59.",
+       "fact": "Micron Technology closed at $859.81, up 7.24% from $801.79.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/MU/history"
+      },
+      {
+       "time": "12/17 close",
+       "fact": "Nike closed at $34.01, up 1.25% from $33.59.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/NKE/history"
       }
      ]
     }
@@ -586,7 +598,7 @@
    "h": "December's Drawdown Is Still Broad, but Chips and Communications Have Turned Positive",
    "d": "The S&P 500 is 2.02% lower for December at 7,196.60, the Nasdaq 0.24% lower and the TSX 1.20% lower; eight of 11 sectors are down, with energy, materials and financials leading, while technology, communications and real estate are up.",
    "badges": [],
-   "c1": "<p>December is still a drawdown, but the chip rebound has turned three sectors positive for the month. The S&amp;P 500 is 2.02% lower at 7,196.60, the Nasdaq 0.24% lower, the Russell 2000 3.03% lower and the TSX 1.20% lower at 34,530. Eight of 11 sectors are lower for the month: energy 5.67% (XLE), materials 6.50% (XLB) and financials 4.61% (XLF) lead the decline, while technology +2.24% (XLK), communications +1.70% (XLC) and real estate +1.19% (XLRE) are the three still up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 2.83% below it; six of December's 12 trading days were up and six down, with 12/17's 3.19% gain the best and 12/10's 2.91% slide the worst. The equal-weight S&amp;P 500 is -2.36% against -1.88% for SPY, so the average stock has lost its December edge. The 10-year is up 6bp at 4.99%, the 2-year up 7bp at 4.81% and the 30-year up 7bp at 5.38%, with 2s10s at 18bp against 19bp on 11/30. The dollar index is up 1.55% at 106.05; gold is up 1.88% at $3,734.60 on the February contract, Brent 0.86% lower, WTI 1.08% lower and bitcoin 23.98% lower.</p>",
+   "c1": "<p>December is still a drawdown, but three sectors are now positive for the month. The S&amp;P 500 is 2.02% lower at 7,196.60, the Nasdaq 0.24% lower, the Russell 2000 3.03% lower and the TSX 1.20% lower at 34,530. Eight of 11 sectors are lower for the month: energy 5.67% (XLE), materials 6.50% (XLB) and financials 4.61% (XLF) lead the decline, while technology +2.24% (XLK), communications +1.70% (XLC) and real estate +1.19% (XLRE) are the three still up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 2.83% below it; seven of December's 13 trading days were up and six down, with 12/17's 3.19% gain the best and 12/10's 2.91% slide the worst. The equal-weight S&amp;P 500 is -2.36% against -1.88% for SPY, so the average stock has lost its December edge. The 10-year is up 6bp at 4.99%, the 2-year up 7bp at 4.81% and the 30-year up 7bp at 5.38%, with 2s10s at 18bp against 19bp on 11/30. The dollar index is up 1.55% at 106.05; gold is up 1.88% at $3,734.60 on the February contract, Brent 0.86% lower, WTI 1.08% lower and bitcoin 23.98% lower.</p>",
    "c4": "<ul class='play'><li><b>Eight of 11 sectors are lower.</b> Energy 5.67%, materials 6.50% and financials 4.61% lead the decline; technology +2.24%, communications +1.70% and real estate +1.19% are the three still up.</li><li><b>The 10-year is up 6bp to 4.99% and the 2-year up 7bp to 4.81%.</b> 2s10s is 18bp, 1bp flatter than 11/30, while the dollar is 1.55% higher.</li><li><b>Gold has turned positive for December.</b> It is up 1.88% at $3,734.60 while Brent, WTI and bitcoin are all lower for the month.</li><li><b>The S&amp;P's December high was 7,405.98 on 12/3.</b> The index is 2.83% below it and 2.02% lower for the month.</li></ul>",
    "kpi": [
     [
@@ -693,7 +705,7 @@
       "Eight of 11 S&amp;P sectors are lower for December: energy 5.67% (XLE), materials 6.50% (XLB) and financials 4.61% (XLF) lead the decline, while technology +2.24% (XLK), communications +1.70% (XLC) and real estate +1.19% (XLRE) are still up.",
       "The S&amp;P 500 peaked for the month at 7,405.98 on 12/3 and is 2.83% below that close.",
       "The average stock is no longer ahead: RSP -2.36% against SPY -1.88%.",
-      "December has had six up days and six down against the prior close; the best is 12/17's 3.19% gain, the worst 12/10's 2.91% slide."
+      "December has had seven up days and six down against the prior close; the best is 12/17's 3.19% gain, the worst 12/10's 2.91% slide."
      ],
      "d": "December is a broad drawdown that has narrowed: eight of 11 sectors are lower with energy and materials leading, but the chip rebound has put technology, communications and real estate above their 11/30 bases.",
      "news": [
@@ -785,7 +797,7 @@
       "The dollar index is up 1.55% at 106.05 while the S&amp;P is 2.02% lower.",
       "Inside December sits the 12/9 hike; the same meeting's projections pencilled two more increases for 2027, and the dollar is where that hawkishness shows."
      ],
-     "d": "December is a slightly higher curve and a stronger dollar: the 10-year added 6bp and the 2-year 7bp, while the dollar is up 1.59%.",
+     "d": "December is a slightly higher curve and a stronger dollar: the 10-year added 6bp and the 2-year 7bp, while the dollar is up 1.55%.",
      "news": [
       {
        "time": "12/17 close",
@@ -795,7 +807,7 @@
       },
       {
        "time": "12/17 close",
-       "fact": "The dollar index closed at 106.05, up 1.59% for December.",
+       "fact": "The dollar index closed at 106.05, up 1.55% for December.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history"
       },
@@ -2290,7 +2302,7 @@
  },
  "v": 2,
  "mode": "daily",
- "updatedAt": "2026-12-18T09:47:30.089Z",
+ "updatedAt": "2026-12-18T11:04:53.737Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-17",
@@ -2998,8 +3010,8 @@
    }
   ],
   "premarket": {
-   "asOf": "2026-12-18T09:31:36.025Z",
-   "asOfET": "2026-12-18 04:31",
+   "asOf": "2026-12-18T11:00:57.783Z",
+   "asOfET": "2026-12-18 06:00",
    "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
    "futures": [
     {
@@ -3007,36 +3019,36 @@
      "name": "S&P 500 fut",
      "sym": "ES=F",
      "group": "na",
-     "last": 7240,
+     "last": 7242,
      "ref": 7260.75,
      "refDate": "2026-12-17",
-     "chg": -20.75,
-     "pct": -0.29,
-     "time": "12/18, 04:21"
+     "chg": -18.75,
+     "pct": -0.26,
+     "time": "12/18, 05:50"
     },
     {
      "id": "nq",
      "name": "Nasdaq 100 fut",
      "sym": "NQ=F",
      "group": "na",
-     "last": 27522,
+     "last": 27523,
      "ref": 27668,
      "refDate": "2026-12-17",
-     "chg": -146,
-     "pct": -0.53,
-     "time": "12/18, 04:21"
+     "chg": -145,
+     "pct": -0.52,
+     "time": "12/18, 05:50"
     },
     {
      "id": "rty",
      "name": "Russell 2000 fut",
      "sym": "RTY=F",
      "group": "na",
-     "last": 2686.4,
+     "last": 2686.2,
      "ref": 2689.2,
      "refDate": "2026-12-17",
-     "chg": -2.8,
-     "pct": -0.1,
-     "time": "12/18, 04:21"
+     "chg": -3,
+     "pct": -0.11,
+     "time": "12/18, 05:50"
     },
     {
      "id": "zn",
@@ -3044,84 +3056,84 @@
      "sym": "ZN=F",
      "group": "cross",
      "note": "price; up = yields down",
-     "last": 106.25,
+     "last": 106.234,
      "ref": 106.25,
      "refDate": "2026-12-17",
-     "chg": 0,
-     "pct": 0,
-     "time": "12/18, 04:21"
+     "chg": -0.016,
+     "pct": -0.02,
+     "time": "12/18, 05:50"
     },
     {
      "id": "cl",
      "name": "WTI",
      "sym": "CL=F",
      "group": "cross",
-     "last": 79.9,
+     "last": 80.13,
      "ref": 80.91,
      "refDate": "2026-12-17",
-     "chg": -1.01,
-     "pct": -1.25,
-     "time": "12/18, 04:21"
+     "chg": -0.78,
+     "pct": -0.96,
+     "time": "12/18, 05:50"
     },
     {
      "id": "gc",
      "name": "Gold",
      "sym": "GC=F",
      "group": "cross",
-     "last": 3667.5,
+     "last": 3666.6,
      "ref": 3734.6,
      "refDate": "2026-12-17",
-     "chg": -67.1,
-     "pct": -1.8,
-     "time": "12/18, 04:21"
+     "chg": -68,
+     "pct": -1.82,
+     "time": "12/18, 05:50"
     },
     {
      "id": "usdcad",
      "name": "USD/CAD",
      "sym": "CAD=X",
      "group": "cross",
-     "last": 1.4436,
+     "last": 1.4442,
      "ref": 1.4481,
      "refDate": "2026-12-17",
-     "chg": -0.0045,
-     "pct": -0.31,
-     "time": "12/18, 04:31"
+     "chg": -0.0039,
+     "pct": -0.27,
+     "time": "12/18, 06:00"
     },
     {
      "id": "dxy",
      "name": "DXY",
      "sym": "DX-Y.NYB",
      "group": "cross",
-     "last": 106.112,
+     "last": 106.095,
      "ref": 106.05,
      "refDate": "2026-12-17",
-     "chg": 0.062,
-     "pct": 0.06,
-     "time": "12/18, 04:21"
+     "chg": 0.045,
+     "pct": 0.04,
+     "time": "12/18, 05:50"
     },
     {
      "id": "bz",
      "name": "Brent",
      "sym": "BZ=F",
      "group": "other",
-     "last": 86.66,
+     "last": 87.01,
      "ref": 87.71,
      "refDate": "2026-12-17",
-     "chg": -1.05,
-     "pct": -1.2,
-     "time": "12/18, 04:21"
+     "chg": -0.7,
+     "pct": -0.8,
+     "time": "12/18, 05:50"
     },
     {
      "id": "btc",
      "name": "Bitcoin",
      "sym": "BTC-USD",
      "group": "other",
-     "last": 44684.07,
+     "last": 44589.44,
      "ref": 44772.5352,
      "refDate": "2026-12-17",
-     "chg": -88.4652,
-     "pct": -0.2,
-     "time": "12/18, 04:31"
+     "chg": -183.0952,
+     "pct": -0.41,
+     "time": "12/18, 06:00"
     }
    ],
    "overnight": [
@@ -3174,33 +3186,33 @@
      "name": "Euro Stoxx 50",
      "region": "Europe",
      "date": "2026-12-18",
-     "last": 6069.2,
+     "last": 6081.48,
      "prev": 6051.2798,
-     "pct": 0.3,
+     "pct": 0.5,
      "state": "trading",
-     "time": "12/18, 04:16"
+     "time": "12/18, 05:45"
     },
     {
      "id": "dax",
      "name": "DAX",
      "region": "Europe",
      "date": "2026-12-18",
-     "last": 25263.27,
+     "last": 25312.69,
      "prev": 25175.5098,
-     "pct": 0.35,
+     "pct": 0.54,
      "state": "trading",
-     "time": "12/18, 04:16"
+     "time": "12/18, 05:45"
     },
     {
      "id": "ftse",
      "name": "FTSE 100",
      "region": "Europe",
      "date": "2026-12-18",
-     "last": 10616.99,
+     "last": 10626.86,
      "prev": 10596.2998,
-     "pct": 0.2,
+     "pct": 0.29,
      "state": "trading",
-     "time": "12/18, 04:16"
+     "time": "12/18, 05:45"
     }
    ],
    "fed": {
@@ -3211,8 +3223,8 @@
      {
       "month": "2026-12",
       "sym": "ZQZ26.CBT",
-      "price": 95.935,
-      "implied": 4.065,
+      "price": 95.933,
+      "implied": 4.067,
       "dayBp": 0,
       "vsEffrBp": -7
      },
@@ -3227,10 +3239,10 @@
      {
       "month": "2027-02",
       "sym": "ZQG27.CBT",
-      "price": 95.65,
-      "implied": 4.35,
-      "dayBp": 0,
-      "vsEffrBp": 21
+      "price": 95.645,
+      "implied": 4.355,
+      "dayBp": 1,
+      "vsEffrBp": 22
      },
      {
       "month": "2027-03",
@@ -3243,24 +3255,24 @@
      {
       "month": "2027-04",
       "sym": "ZQJ27.CBT",
-      "price": 95.47,
-      "implied": 4.53,
+      "price": 95.465,
+      "implied": 4.535,
       "dayBp": 0,
-      "vsEffrBp": 39
+      "vsEffrBp": 40
      },
      {
       "month": "2027-05",
       "sym": "ZQK27.CBT",
-      "price": 95.405,
-      "implied": 4.595,
-      "dayBp": -1,
-      "vsEffrBp": 46
+      "price": 95.395,
+      "implied": 4.605,
+      "dayBp": 0,
+      "vsEffrBp": 47
      },
      {
       "month": "2027-06",
       "sym": "ZQM27.CBT",
-      "price": 95.345,
-      "implied": 4.655,
+      "price": 95.34,
+      "implied": 4.66,
       "dayBp": 0,
       "vsEffrBp": 52
      }
