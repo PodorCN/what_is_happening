@@ -4601,6 +4601,116 @@
    "resolved": true,
    "fixedAt": "2026-12-18T11:05:41.645Z",
    "fixNote": "fixer 06:00 按 reviewer PASS 后的 minor 清单修完 F1-F11（改 drafts/2026-12-17.json，重跑 fill/print/lint/build-shell/verify，lint 0 error 0 warning、print 1 页）：F1 mtd c1 与 mtd ① s4 计数改 seven of December's 13 trading days / seven up days and six down；F2 mtd ② d 与 n2 的 DXY 1.59%→1.55%；F3 c1 第二句把 Lutnick 听证改分号独立句 'Lutnick's hearing ended without a smoking gun'，today h 与 today ① t 去掉 Testimony/Ease Fears 归因（h 改 on Anthropic's $17 Billion Nvidia Financing）；F4 today ③ s1 改 'another 4% gain after Wednesday's 3% bounce'；F5 today ③ s2 删 RG 旧句、把 Fujairah/Basra 无人机标为 Wednesday's 并补 UKMTO 22 起；F6 c4 第 3 条 high→close 并在 today ① news 补 12/9 与 11/20 收盘 Yahoo history fact；F7 today ⑤ n7 拆 MU/NKE 两条 fact 各挂自家 history；F8 calendar[3] 改挂 UMich 官方 release 日程页（docid=79628）、why 注明 consensus 55.8 per Clometrix；F9 mtd c1 改 'three sectors are now positive for the month'；F10 c1 跨资产句改 'oil's 4.0% jump … is a fresh inflation headwind, and the 10-year rose to 4.99%'、speak 第二句 24→21 词（总 48 词）；F11 today ② s5 CME FedWatch 改 'traders put the odds of a January hike at 85%'（所挂 fact 只说 traders）。改后 c1 98 词、speak 48 词。"
+  },
+  {
+   "date": "2026-12-18",
+   "reviewedAt": "2026-12-21T05:50:00-05:00",
+   "verdict": "PASS",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "PASS",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "ytd chains[2].steps[3]「Gold is about 30% below its 28 January record of $5,307」：12/18 二月金收 3,677.90，3,677.90/5,307−1 = −30.70%，应按当日价写 about 31%；about 30% 是 12/17（3,734.60，−29.63%）的旧值未重算。",
+       "evidence": "data/2026-12-18.json closes.gold.today 3677.90；draft P.ytd.chains[2].steps[3]；snapshots/2026-12-17.json 同句为 about 30%（当时正确）；12/16 F2 为同类问题刚把 30% 改 31%。",
+       "rule": "距纪录高点的比例句每天按当日收盘现算：3,677.90/5,307−1=−30.7% → about 31%（四舍五入到整数），不得沿用昨日数字。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "mtd c1「the chip rebound has turned three sectors positive」沿用 12/17 的转折句：technology/communications 是 12/17 转正（加原已正的地产共三个），12/18 没有任何板块新越基线；昨日定稿已改成「three sectors are now positive for the month」。同档 d「the chip rebound has lifted communications, technology and real estate above their 11/30 bases」把 real estate 也算成 chip rebound 拉上来的——12/16 的 mtd c1 明写 only real estate still above its 11/30 base。",
+       "evidence": "snapshots/2026-12-16.json P.mtd.c1；snapshots/2026-12-17.json P.mtd.c1；data xlk/xlc/xlre mtd +3.97/+4.33/+1.40；draft P.mtd.c1、P.mtd.chains[0].d。",
+       "rule": "「turned / now positive」句式先对昨日快照+今日板块 mtd：今天没有新转正就写「three sectors are now positive」；d 的因果名单只列真正被 chip rebound 拉上来的板块，real estate 不说被 chip rebound lifted。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "日历",
+       "symptom": "calendar[1]「House votes on the Senate's amended chip-export package (suspension of the rules, two-thirds needed)」与来源不符：票的是 S.6088 Export Controls Modernization Act of 2026（Cotton 提案）；参院 12/20 以 unanimous consent 通过的是无修正文本（并进 House bills），majorityleader.gov 只写「Export Controls Modernization Act」在 Suspension of the Rules 名单里，且时间是「first and last votes expected: 4:00 p.m.」（预期，不是固定 16:00 表决）。calendar[0]「Nasdaq-100 annual reconstitution takes effect at the open」所挂 Yahoo/24/7 文只写「joins the Nasdaq-100 before the open on Monday, Dec. 21… Nasdaq confirmed it on Dec. 3 under its Fast Entry rule」，不含 annual reconstitution 字样。",
+       "evidence": "https://www.majorityleader.gov/schedule/（12/21 抓取：Monday… First and last votes expected: 4:00 p.m.；Legislation Considered Under Suspension of the Rules: Export Controls Modernization Act）；chipdispatch/policyquant 12/20（Senate passed S.6088 without amendment）；draft calendar[0].u 的 Yahoo 文只有 Fast Entry。",
+       "rule": "日历 event 用来源里的法案名（S.6088 Export Controls Modernization Act）与时间措辞（last votes expected 4:00 p.m.），不写无出处的 amended / annual reconstitution；写 Fast Entry 或另挂 Nasdaq 12/11 reconstitution 公告。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today chains[1].steps[5]「Canada's retail sales fell 1.0% in October against 1.5% expected」：同链 Statistics Canada fact 只给实际值（−1.0%、core −0.7%、volume −1.3%、11 月 advance −0.2%），没有 1.5% 共识，全稿亦无该数字的 fact。",
+       "evidence": "draft P.today.chains[1].news[15]（Statistics Canada）；grep draft 的 1.5% expected 只此一处。",
+       "rule": "共识措辞（against X% expected）只在同条 fact 写了该共识时用；补来源或删「against 1.5% expected」。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "qtd chains[0].steps[5]「the 12/23 PCE report and the 12/30 FOMC minutes are the remaining scheduled tests」：12/30 分钟有本链 Federal Reserve fact，12/23 PCE 没有对应 fact/URL（BEA 日程：Personal Income and Outlays, November 2026，12/23 8:30 AM）。",
+       "evidence": "draft P.qtd.chains[0].news 最后一条为 Fed 12/30 日历；BEA news schedule 有 12/23 Personal Income and Outlays。",
+       "rule": "step 里每个日程日都要有一条同链 news fact 背书；给 PCE 补 BEA schedule fact/URL 或删掉 PCE 半句。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "mtd chains[2].steps[3]「a short-covering bid rather than a dollar story」：本链 4 条 news 只有价格事实，全稿无 fact 支持 short covering；该说法已连续多日出现。",
+       "evidence": "draft P.mtd.chains[2].steps[3]；P.mtd.chains[2].news 4 条无 positioning/short-covering 字样（grep 全稿仅此一步出现 covering）。",
+       "rule": "仓位/技术性原因（short-covering、positioning）要有本档 fact 或删；没有来源就只写数据关系（gold up while the dollar up）。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today chains[0].steps[1]「a hawkish Fed, hot producer prices and Nvidia's halt of China chip shipments drove the S&P 500 down 1.15% on Monday and 1.30% on Tuesday」把 12/15 才公布的 PPI（core +0.4% vs +0.2%）与 Nvidia 停供（12/15 Reuters）写成周一两天的共同原因；周一 1.15% 的盘面是 AI/出口管制担忧 + Fed 鹰派转向（WSJ 12/14 live：tech stocks… the Fed's hawkish shift），不是 PPI/停供。",
+       "evidence": "BLS/CNBC PPI fact time 12/15；Reuters Nvidia fact time 12/15；Reuters via Globe 12/14 fact 只说 tech/AI-linked shares；WSJ 12/14 把周一下跌归因 tech + Fed hawkish shift。",
+       "rule": "周报合并叙述也按事件日期拆：hawkish Fed 与 AI/出口担忧 → Monday；PPI 与 Nvidia halt → Tuesday，或写「over Monday and Tuesday」不逐日归因。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today c4 第 3 条「a close below 7,200 would erase Thursday's breakout」：7,200 是周四收盘（7,196.60）上方的关口，真正收上 7,200 的是周五（7,301.33，+1.46%）；周四的 +3.19% 冲的是 6,910/7,000。要写的应是 Friday's breakout（12/17 speak: a close above 7,200 keeps the rebound alive）。",
+       "evidence": "data spxSeries 12/17 7196.60、12/18 7301.33；snapshots/2026-12-17.json speak；draft P.today.c4 第 3 条。",
+       "rule": "点位突破句先对序列确认哪天收过该点位：7,200 是周五的 breakout，不写 Thursday's。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "风格",
+       "symptom": "today c1 末句「For other desks: the 10-year yield rose 10bp while stocks rallied, and Brent jumped on Gulf tanker attacks.」仍是报数+事件，没有给其它资产类别的含义（WRITING §4.2：yields did/didn't confirm risk-on；oil 对通胀/长端意味着什么）。",
+       "evidence": "draft P.today.c1 末句；WRITING.md §4.2；12/17 F10 同类。",
+       "rule": "跨资产句给翻译：如「yields rose 10bp yet stocks rallied — rates didn't brake the rebound; Brent's tanker-attack jump keeps inflation risk alive for the long end」。"
+      },
+      {
+       "id": "F10",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "weekly 领头股句「Nvidia rose 11%… Broadcom, Tesla and Alphabet up 5% or more」漏了这波 chip rebound 的最大两只：AMD 周涨 22.0%（420.28→512.84）、Oracle 周涨约 24%（12/15 财报后 +9.9%，全周 best week since April）；两者都不在 scripts/lib/universe.mjs 的 mega 名单，lint 看不到，但读者会以为 Nvidia/Broadcom 是最大赢家。",
+       "evidence": "draft P.today.c1、P.today.chains[0].steps[5]；marketscreener/capitalsnitch AMD 5-day +22.02%；openingbelldaily Oracle +24% week；universe.mjs 无 AMD/ORCL。",
+       "rule": "周报写领头股前用外部或 --extra 核一遍同板块最大涨幅（至少 AMD、ORCL 这类 AI 大盘股）；点出实际最大者，或在 universe 加 AMD/ORCL 供 fetch。"
+      },
+      {
+       "id": "F11",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today chains[1].steps[3]「CoreWeave gained 7.56% and Palantir 4.86%」唯一出处是 CEO Economy（ceoeconomy.com 的 12/18 close 稿），非一线财经媒体/通讯社；同一 fact 里 Anthropic 12.78% 另有 Yahoo/24/7 可核，CRWV/PLTR 只有此站。",
+       "evidence": "draft P.today.chains[1].news[7] src CEO Economy；全稿无第二条 CRWV/PLTR fact。",
+       "rule": "次要个股涨幅用一手行情页（Yahoo Finance quote history）或通讯社单名稿；否则删掉这两只（非 beat 必需）。"
+      },
+      {
+       "id": "F12",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today h「…Began With an AI Financing Scare」与 d「the financing and policy side of AI」：主链及全稿 facts 里周初下跌的三条驱动是 hawkish Fed、hot PPI、Nvidia China halt（均为政策/通胀），没有任何 early-week AI financing scare 的 fact（Nscale 暂停/10-Q 融资风险是上周的事，today 35 条 news 无一提及）；d 自己列的三项也没有 financing。",
+       "evidence": "draft P.today.h、P.today.d、P.today.chains[0].steps[1-2]；grep financing 全稿除 THESIS/Anthropic/Micron 外无 early-week financing fact。",
+       "rule": "h/d 的归因词要和 steps 的 drivers 一致：要么补一条 12/14-15 AI financing 担忧的 news fact，要么标题/d 改成 hawkish Fed、PPI、Nvidia halt 的说法。"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
