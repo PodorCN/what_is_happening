@@ -42,7 +42,7 @@
  ],
  "P": {
   "today": {
-   "h": "A Chip-Led Rebound Rescued a Week That Began With an AI Financing Scare",
+   "h": "A Chip-Led Rebound Rescued a Week That Began With a Hawkish Fed and an Nvidia Shock",
    "d": "A hawkish Fed, hot producer prices and Nvidia's China halt drove the early slide; Beijing's export signal and Anthropic's $17 billion chip financing then turned it into a {{spx.wtd}} week for the S&P 500.",
    "tone": "risk-on",
    "badges": [
@@ -52,8 +52,8 @@
     "10Y {{tnx.close}} {{tnx.wtd}}",
     "WTI {{wti.close}} {{wti.wtd}}"
    ],
-   "c1": "<p><b>Risk-on:</b> a chip-led three-day rally rescued a rough week. The S&amp;P 500 rose {{spx.wtd|abs|1}}, the Nasdaq {{ixic.wtd|abs|1}} and the TSX just {{tsx.wtd|abs|1}} on its lighter AI weight. Early on, a hawkish Fed, hot producer prices and Nvidia's China halt drove the slide. Then Beijing signalled more chip sales and Anthropic lined up $17 billion for Nvidia chips. Nvidia rose {{nvda.wtd|abs|0}} for the week, with Broadcom, Tesla and Alphabet up 5% or more. The equal-weight S&amp;P lagged the megacaps by {{rel.rsp.spy.wtd|abs}}. For other desks: the 10-year yield rose {{tnx.wtd|abs}} while stocks rallied, and Brent jumped on Gulf tanker attacks.</p>",
-   "speak": "<p>Futures are up {{pm.es|abs|1}}, led by chips after a third straight rally. At 4:00 ET the House votes on the Senate's chip-export package; failing to pass it is the surprise that lifts chips further. The line is 7,200, near Thursday's close: a close below would undo the breakout.</p>",
+   "c1": "<p><b>Risk-on:</b> a chip-led three-day rally rescued a rough week. The S&amp;P 500 rose {{spx.wtd|abs|1}}, the Nasdaq {{ixic.wtd|abs|1}} and the TSX barely moved on its lighter AI weight. Early on, a hawkish Fed, hot producer prices and Nvidia's China halt drove the slide. Then Beijing signalled more chip sales and Anthropic lined up $17 billion for Nvidia chips. AMD rose 22% and Oracle 24%, with Nvidia up {{nvda.wtd|abs|0}} and Broadcom, Tesla and Alphabet also higher. The equal-weight S&amp;P lagged the megacaps by {{rel.rsp.spy.wtd|abs}}. For other desks: the 10-year yield rose {{tnx.wtd|abs}} yet stocks rallied — rates didn't brake the rebound. Brent's tanker-attack jump keeps inflation risk alive.</p>",
+   "speak": "<p>Futures are up {{pm.es|abs|1}}, led by chips after a third straight rally. At 4:00 ET, the House is expected to vote on the Export Controls Modernization Act; failure would extend the chip rally. The line is 7,200, Friday's breakout level: a close below would undo it.</p>",
    "overseas": false,
    "earnings": [
     {
@@ -87,7 +87,7 @@
    "calendar": [
     {
      "time": "9:30",
-     "event": "Nasdaq-100 annual reconstitution takes effect at the open: Anthropic (ANT) joins the index",
+     "event": "Anthropic (ANT) joins the Nasdaq-100 at the open under the Fast Entry rule",
      "cons": "—",
      "prior": "—",
      "why": "Index funds needed about $19 billion of Anthropic, mostly bought into Friday's close; a sell-the-news open is the first test of the AI bid. A close below the $148.57 average target would say the index premium is gone.",
@@ -96,7 +96,7 @@
     },
     {
      "time": "16:00",
-     "event": "House votes on the Senate's amended chip-export package (suspension of the rules, two-thirds needed)",
+     "event": "House votes on S.6088, the Export Controls Modernization Act (suspension, two-thirds needed); first and last votes expected 4:00 p.m. ET",
      "cons": "—",
      "prior": "—",
      "why": "Passage sends tighter controls on AI chip exports to China to the President; a failure would be the surprise that extends the export-relief trade in Nvidia and the semis.",
@@ -104,26 +104,26 @@
      "u": "https://www.majorityleader.gov/schedule/"
     }
    ],
-   "c4": "<ul class='play'><li><b>The House vote, 4:00 p.m. ET.</b> The Senate's chip-export package needs two-thirds under suspension; passage sends tighter China curbs to the President, while a failure is the surprise that extends the export-relief bounce in Nvidia and the semis.</li><li><b>Anthropic's Nasdaq-100 debut.</b> Index funds needed about $19 billion, most of it bought at Friday's close; a close below its $148.57 average target would say the index premium is gone and hit the AI complex.</li><li><b>The S&amp;P's 7,200.</b> It closed at {{spx.close}} after a {{spx.wtd|abs}} week; a close below 7,200 would erase Thursday's breakout and put 7,000 back in play.</li></ul>",
+   "c4": "<ul class='play'><li><b>The House vote on S.6088, 4:00 p.m. ET.</b> The Export Controls Modernization Act needs two-thirds under suspension; passage sends tighter China curbs to the President, while a failure is the surprise that extends the export-relief bounce in Nvidia and the semis.</li><li><b>Anthropic's Nasdaq-100 debut.</b> Index funds needed about $19 billion, most of it bought at Friday's close; a close below its $148.57 average target would say the index premium is gone and hit the AI complex.</li><li><b>The S&amp;P's 7,200.</b> It closed at {{spx.close}} after a {{spx.wtd|abs}} week; a close below 7,200 would erase Friday's breakout and put 7,000 back in play.</li></ul>",
    "kpi": "auto",
    "tbl": "auto",
    "labels": "auto",
    "data": "auto",
    "chains": [
     {
-     "t": "① A Chip-Led Rebound Rescued a Week That Began With an AI Financing Scare",
+     "t": "① A Chip-Led Rebound Rescued a Week That Began With a Hawkish Fed and an Nvidia Shock",
      "main": 1,
      "steps": [
       "The S&amp;P 500 rose {{spx.wtd|abs}} for the week to {{spx.close}}, the Nasdaq {{ixic.wtd|abs}} to {{ixic.close}} and the Russell 2000 {{rut.wtd|abs}}; the TSX rose only {{tsx.wtd|abs}} to {{tsx.close|0}} and the VIX fell {{vix.wtd|abs}} to {{vix.close}}.",
-      "The slide came first: a hawkish Fed, hot producer prices and Nvidia's halt of China chip shipments drove the S&amp;P 500 down 1.15% on Monday and 1.30% on Tuesday to 6,893.46, its lowest close since April.",
+      "The slide came first: a hawkish Fed and selling in AI-linked shares drove Monday's 1.15% drop; hot producer prices and Nvidia's halt of China chip shipments added 1.30% on Tuesday, to 6,893.46, its lowest close since April.",
       "November core producer prices rose 0.4% against 0.2% expected; New York Fed President John Williams said further tightening will likely be appropriate next year, and traders put 82.7% odds on a January hike.",
       "Nvidia told Chinese customers it was suspending shipments of several AI chips that comply with US export controls; then Beijing's readout said Trump was willing to export more chips to China, and Trump told Reuters he would welcome sales of less advanced chips.",
       "Anthropic is in talks with Apollo, Blackstone and Goldman Sachs to raise about $17 billion to buy Nvidia chips — the first deal from Nvidia's $500 billion partnership.",
-      "Nvidia rose {{nvda.wtd|abs}} to {{nvda.close}}, Broadcom {{avgo.wtd|abs}} to {{avgo.close}}, Tesla {{tsla.wtd|abs}} to {{tsla.close}} and Alphabet {{googl.wtd|abs}} to {{googl.close}}; the PHLX semiconductor index rose {{sox.wtd|abs}} to {{sox.close}}, while the equal-weight S&amp;P rose {{rsp.wtd|abs}} against {{spy.wtd|abs}} for the cap-weighted index.",
+      "AMD rose 22.02% to $512.84 and Oracle 23.96% to $120.46, Nvidia rose {{nvda.wtd|abs}} to {{nvda.close}}, Broadcom {{avgo.wtd|abs}} to {{avgo.close}}, Tesla {{tsla.wtd|abs}} to {{tsla.close}} and Alphabet {{googl.wtd|abs}} to {{googl.close}}; the PHLX semiconductor index rose {{sox.wtd|abs}} to {{sox.close}}, while the equal-weight S&amp;P rose {{rsp.wtd|abs}} against {{spy.wtd|abs}} for the cap-weighted index.",
       "For other desks: the 10-year Treasury par yield rose {{tnx.wtd|abs}} to {{tnx.close}}, the 2-year {{ust2.wtd|abs}} to {{ust2.close}} and the 30-year {{ust30.wtd|abs}} to {{ust30.close}}; Brent rose {{brent.wtd|abs}} to {{brent.close}} on the week's Gulf tanker attacks, and gold fell {{gold.wtd|abs}} to {{gold.close}}.",
       "Friday added {{spx.day|abs}} to the S&amp;P 500 with all 11 sectors higher and roughly $7.6 trillion of options expiring, while Micron fell 6.22% after its demand warnings."
      ],
-     "d": "The week's early losses came from the financing and policy side of AI — a hawkish Fed, hot producer prices, Nvidia's China halt — and the rebound came from the other side of policy and money: Beijing's export signal, Anthropic's $17 billion and a record options expiry. The equal-weight S&P lagged all week, so megacaps did the work.",
+     "d": "The week's early losses came from a hawkish Fed, hot producer prices and Nvidia's China halt; the rebound came from the other side: Beijing's export signal, Anthropic's $17 billion and a record options expiry. The equal-weight S&P lagged all week, so megacaps did the work.",
      "news": [
       {
        "time": "12/18 close",
@@ -283,6 +283,18 @@
       },
       {
        "time": "12/18 close",
+       "fact": "AMD closed at $512.84 on 12/18, up 22.02% from $420.28 on 12/11.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/AMD/history"
+      },
+      {
+       "time": "12/18 close",
+       "fact": "Oracle closed at $120.46 on 12/18, up 23.96% from $97.18 on 12/11.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ORCL/history"
+      },
+      {
+       "time": "12/18 close",
        "fact": "The PHLX Semiconductor Index closed at 10,194.41 on 12/18, up 11.20% from 9,167.84 on 12/11.",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/%5ESOX/history"
@@ -343,9 +355,9 @@
       "Friday added {{spx.day|abs}} to the S&amp;P 500, {{ixic.day|abs}} to the Nasdaq and {{rut.day|abs}} to the Russell 2000; all 11 sectors rose, led by communications {{xlc.day|abs}} and energy {{xle.day|abs}}.",
       "The S&amp;P 500's three-day gain was 5.9% and the Nasdaq's 7.7%, the biggest for each since late April 2025.",
       "Micron fell {{mu.day|abs}} to {{mu.close}} after its fiscal Q2 guide implied about 7% sequential growth and flagged export licensing and financing; the PHLX semiconductor index still rose {{sox.day|abs}} to {{sox.close}}.",
-      "Anthropic rose 12.78% to $155.07 before joining the Nasdaq-100 on 12/21; CoreWeave gained 7.56% and Palantir 4.86%.",
+      "Anthropic rose 12.78% to $155.07 before joining the Nasdaq-100 on 12/21.",
       "The equal-weight S&amp;P rose {{rsp.day|abs}} against {{spy.day|abs}} for SPY and the VIX fell {{vix.day|abs}} to {{vix.close}}; the 10-year closed at {{tnx.close}}, down {{tnx.day|abs}}, while the dollar rose {{dxy.day|abs}} and gold fell {{gold.day|abs}}.",
-      "Consumer sentiment rose to a 10-month high of 56.4 in the final December reading, and Canada's retail sales fell 1.0% in October against 1.5% expected."
+      "Consumer sentiment rose to a 10-month high of 56.4 in the final December reading, and Canada's retail sales fell 1.0% in October."
      ],
      "d": "Friday was broad — all 11 sectors up, the equal-weight S&P in line with SPY, the VIX down 15% — yet chips paused on Micron and the biggest lifts came from megacap AI names and consumer data.",
      "news": [
@@ -393,9 +405,9 @@
       },
       {
        "time": "12/18",
-       "fact": "Anthropic (ANT) closed at $155.07 on 12/18, up 12.78%; CoreWeave rose 7.56% to $55.51 and Palantir Technologies gained 4.86% to $204.26.",
-       "src": "CEO Economy",
-       "u": "https://ceoeconomy.com/article/nyse-market-close-2026-12-18"
+       "fact": "Anthropic (ANT) closed at $155.07 on 12/18, up 12.78% from $137.50.",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ANT/history"
       },
       {
        "time": "12/18 close",
@@ -628,7 +640,7 @@
    "h": "December's Drawdown Has Narrowed: Three Sectors Are Positive Again",
    "d": "The S&P 500 is {{spx.mtd|abs}} lower for December at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} higher, the TSX {{tsx.mtd|abs}} lower; eight of 11 sectors are lower, led by materials, energy and financials, while communications, technology and real estate are up.",
    "badges": [],
-   "c1": "<p>December is still a drawdown, but the chip rebound has turned three sectors positive. The S&amp;P 500 is {{spx.mtd|abs}} lower at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} higher at {{ixic.close}}, the Russell 2000 {{rut.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} lower at {{tsx.close|0}}. Eight of 11 sectors are lower for the month: materials {{xlb.mtd|abs}} (XLB), energy {{xle.mtd|abs}} (XLE) and financials {{xlf.mtd|abs}} (XLF) lead the decline, while communications {{xlc.mtd}} (XLC), technology {{xlk.mtd}} (XLK) and real estate {{xlre.mtd}} (XLRE) are the three up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 1.41% below it; eight of December's 14 sessions were up and six down, the best 12/17 and the worst 12/10. The equal-weight S&amp;P 500 is {{rsp.mtd}} against {{spy.mtd}} for SPY, so the average stock has lost its December edge. The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}, with 2s10s at 17bp against 19bp on 11/30. The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}}; gold is up {{gold.mtd|abs}} at {{gold.close}} on the February contract, Brent {{brent.mtd|abs}} lower, WTI {{wti.mtd|abs}} lower and bitcoin {{btc.mtd|abs}} lower.</p>",
+   "c1": "<p>December is still a drawdown, but three sectors are now positive for the month. The S&amp;P 500 is {{spx.mtd|abs}} lower at {{spx.close}}, the Nasdaq {{ixic.mtd|abs}} higher at {{ixic.close}}, the Russell 2000 {{rut.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} lower at {{tsx.close|0}}. Eight of 11 sectors are lower for the month: materials {{xlb.mtd|abs}} (XLB), energy {{xle.mtd|abs}} (XLE) and financials {{xlf.mtd|abs}} (XLF) lead the decline, while communications {{xlc.mtd}} (XLC), technology {{xlk.mtd}} (XLK) and real estate {{xlre.mtd}} (XLRE) are the three up. The month's best close was 7,405.98 on 12/3 and the S&amp;P is 1.41% below it; eight of December's 14 sessions were up and six down, the best 12/17 and the worst 12/10. The equal-weight S&amp;P 500 is {{rsp.mtd}} against {{spy.mtd}} for SPY, so the average stock has lost its December edge. The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}, with 2s10s at 17bp against 19bp on 11/30. The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}}; gold is up {{gold.mtd|abs}} at {{gold.close}} on the February contract, Brent {{brent.mtd|abs}} lower, WTI {{wti.mtd|abs}} lower and bitcoin {{btc.mtd|abs}} lower.</p>",
    "c4": "<ul class='play'><li><b>Eight of 11 sectors are lower.</b> Materials {{xlb.mtd|abs}}, energy {{xle.mtd|abs}} and financials {{xlf.mtd|abs}} lead the decline; communications {{xlc.mtd}}, technology {{xlk.mtd}} and real estate {{xlre.mtd}} are the three still up.</li><li><b>The 10-year is up {{tnx.mtd|abs}} to {{tnx.close}} and the 2-year up {{ust2.mtd|abs}} to {{ust2.close}}.</b> 2s10s is 17bp, 2bp flatter than 11/30, while the dollar is {{dxy.mtd|abs}} higher.</li><li><b>The S&amp;P's December high was 7,405.98 on 12/3.</b> The index is 1.41% below it and {{spx.mtd|abs}} lower for the month; gold, up {{gold.mtd|abs}}, is the only one of crude, gold and bitcoin higher.</li></ul>",
    "kpi": "auto",
    "tbl": "auto",
@@ -645,7 +657,7 @@
       "The equal-weight S&amp;P 500 (RSP) is {{rsp.mtd}} against {{spy.mtd}} for SPY: the average stock is behind the cap-weighted index for the month.",
       "December has had eight up sessions and six down in 14; the best was 12/17 and the worst 12/10."
      ],
-     "d": "December is still a broad drawdown — eight of 11 sectors are lower and materials, energy and financials lead — but the chip rebound has lifted communications, technology and real estate above their 11/30 bases.",
+     "d": "December is still a broad drawdown — eight of 11 sectors are lower and materials, energy and financials lead — but communications, technology and real estate are now above their 11/30 bases.",
      "news": [
       {
        "time": "12/18 close",
@@ -769,7 +781,7 @@
       "Gold is up {{gold.mtd|abs}} at {{gold.close}} on the February contract after slipping {{gold.day|abs}} on 12/18.",
       "Brent is {{brent.mtd|abs}} lower at {{brent.close}} against its 11/30 base of {{brent.mtdbase}}; WTI is {{wti.mtd|abs}} lower at {{wti.close}}.",
       "Bitcoin is {{btc.mtd|abs}} lower at {{btc.close}}.",
-      "The dollar is up {{dxy.mtd|abs}}: gold rose despite it this month, a short-covering bid rather than a dollar story."
+      "The dollar is up {{dxy.mtd|abs}}: gold rose despite it this month."
      ],
      "d": "Gold has turned positive for December at {{gold.close}} while both crudes and bitcoin are still lower, with the dollar up {{dxy.mtd|abs}}.",
      "news": [
@@ -938,6 +950,12 @@
        "fact": "The Federal Reserve's December calendar lists the FOMC minutes for its December 8-9 meeting for release on 12/30 at 2:00 p.m. ET.",
        "src": "Federal Reserve",
        "u": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+      },
+      {
+       "time": "12/23",
+       "fact": "The BEA's news schedule lists Personal Income and Outlays for November 2026 on December 23 at 8:30 a.m. ET.",
+       "src": "Bureau of Economic Analysis",
+       "u": "https://www.bea.gov/news/schedule"
       }
      ]
     },
@@ -1141,7 +1159,7 @@
       "Gold is {{gold.ytd|abs}} lower at {{gold.close}} on the February contract, and bitcoin {{btc.ytd|abs}} lower at {{btc.close}}.",
       "Brent is up {{brent.ytd|abs}} at {{brent.close}} on a roll-adjusted base, and WTI up {{wti.ytd|abs}} at {{wti.close}}.",
       "The dollar index is up {{dxy.ytd|abs}} at {{dxy.close}}.",
-      "Gold is about 30% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
+      "Gold is about 31% below its 28 January record of $5,307 an ounce in the spot market, and bitcoin more than 60% below its October 2025 record."
      ],
      "d": "Gold is {{gold.ytd|abs}} lower and bitcoin {{btc.ytd|abs}} lower while the dollar rose {{dxy.ytd|abs}}: the hedges failed, and both crude benchmarks are still far above their 2025 closes.",
      "news": [

@@ -323,6 +323,18 @@
 | 2026-12-17 | 逻辑 | F9 mtd c1「the chip rebound has turned three sectors positive」：昨日只有 real estate 已正，今天新转正是 tech 和 comms | 「turned N sectors positive」先对昨日快照数：改 three sectors are now positive for the month |
 | 2026-12-17 | 风格 | F10 today c1 跨资产句「a headwind of rising inflation risk」没说是谁的 headwind；speak 第二句 24 词 > 22 | 跨资产句写「方向 + 对谁意味着什么」；speak 第二句压到 ≤22 词（24→21，总 48 词） |
 | 2026-12-17 | 引用 | F11 today ② s5「CME FedWatch put a January hike at 85%」所挂 fact 只说 traders put the odds … 85%，未点名 FedWatch | 点名工具/机构前要在同条 fact 找到该名字；否则写 traders put the odds of a January hike at 85% |
+| 2026-12-18 | 数字 | F1 ytd ③ s4「Gold is about 30% below its 28 January record of $5,307」：12/18 二月金收 3,677.90，3,677.90/5,307−1=−30.7%，about 30% 是 12/17 旧值未重算 | 距纪录高点的比例句每天按当日收盘现算（3,677.90/5,307−1=−30.7% → about 31%），不得沿用昨日数字 |
+| 2026-12-18 | 逻辑 | F2 mtd c1「the chip rebound has turned three sectors positive」沿用 12/17；12/18 没有板块新转正；mtd ① d 把 real estate 写成 chip rebound 拉上来（12/16 它本就在基线上方） | 「turned / now positive」先对昨日快照+今日板块 mtd：没有新转正就写 three sectors are now positive for the month；d 的因果名单只列真正被 chip rebound 拉上来的板块 |
+| 2026-12-18 | 日历 | F3 calendar[1]「Senate's amended chip-export package」与来源不符（S.6088 无修通过，first and last votes expected 4:00 p.m.）；calendar[0]「annual reconstitution」所挂 Yahoo 文只写 Fast Entry | 日历 event 用来源里的法案名（S.6088 Export Controls Modernization Act）与时间措辞（expected 4:00 p.m.），不写无出处的 amended / annual reconstitution；Fast Entry 就写 Fast Entry |
+| 2026-12-18 | 引用 | F4 today ② s5「Canada's retail sales fell 1.0% in October against 1.5% expected」：同链 StatCan fact 只有实际值，全稿无 1.5% 共识 fact | 共识措辞（against X% expected）只在同条 fact 写了该共识时用；没有来源就删 |
+| 2026-12-18 | 引用 | F5 qtd ① s5「the 12/23 PCE report」无同链 fact（12/30 分钟有 Fed fact） | step 里每个日程日都要有一条同链 news fact 背书：给 12/23 PCE 补 BEA news schedule fact/URL（Personal Income and Outlays, November 2026, 8:30 a.m. ET）或删半句 |
+| 2026-12-18 | 引用 | F6 mtd ③ s4「a short-covering bid rather than a dollar story」无来源，已连续多日 | 仓位/技术性原因（short-covering、positioning）要有本档 fact 或删；没有来源就只写数据关系（gold rose while the dollar rose） |
+| 2026-12-18 | 逻辑 | F7 today ① s2 把 12/15 才出的 PPI 与 Nvidia halt 写成周一 1.15% 与周二 1.30% 的共同原因 | 周报合并叙述也按事件日期拆：hawkish Fed 与 AI/出口担忧 → Monday；PPI 与 Nvidia halt → Tuesday，或写 over Monday and Tuesday 不逐日归因 |
+| 2026-12-18 | 逻辑 | F8 today c4 第 3 条「a close below 7,200 would erase Thursday's breakout」：周四收 7,196.60，周五 7,301.33 才收上 7,200 | 点位突破句先对序列确认哪天收过该点位：7,200 是周五的 breakout，speak 同步写 Friday's breakout level |
+| 2026-12-18 | 风格 | F9 today c1 末句「the 10-year yield rose 10bp while stocks rallied, and Brent jumped on Gulf tanker attacks」只报数+事件，没给其它资产的含义 | 跨资产句给翻译：yields rose 10bp yet stocks rallied — rates didn't brake the rebound; Brent's tanker-attack jump keeps inflation risk alive |
+| 2026-12-18 | 逻辑 | F10 weekly 领头股句只写 Nvidia/Broadcom/Tesla/Alphabet，漏了同波最大两只 AMD 周涨 22.02%（420.28→512.84）与 Oracle 23.96%（97.18→120.46），两者不在 universe | 周报写领头股前用外部或 --extra 核一遍同板块最大涨幅（至少 AMD、ORCL 这类 AI 大盘股），点名实际最大者并挂 Yahoo history fact；c1 补名字前先数 8 个数上限（本次删 TSX 数字与 up 5% or more） |
+| 2026-12-18 | 引用 | F11 today ② s3「CoreWeave gained 7.56% and Palantir 4.86%」唯一出处 CEO Economy（非一线） | 次要个股涨幅用一手行情页（Yahoo history）或通讯社单名稿；否则删掉这两只；改挂 Yahoo ANT history 单名 fact |
+| 2026-12-18 | 逻辑 | F12 today h/① t「AI Financing Scare」与 ① d「the financing and policy side of AI」无本档 fact；周初 drivers 是 hawkish Fed、hot PPI、Nvidia halt | h/d 的归因词要和 steps 的 drivers 一致：要么补一条 AI financing 担忧 fact，要么标题/d 改成 hawkish Fed、PPI、Nvidia halt 的说法 |
 
 ## 链结构（主链 / 辅链）
 

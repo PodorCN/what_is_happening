@@ -4708,9 +4708,16 @@
        "rule": "h/d 的归因词要和 steps 的 drivers 一致：要么补一条 12/14-15 AI financing 担忧的 news fact，要么标题/d 改成 hawkish Fed、PPI、Nvidia halt 的说法。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false
+   "resolved": true,
+   "fixedAt": "2026-12-21T11:16:00.000Z",
+   "fixNote": "fixer 06:00 按 reviewer PASS 后的 minor 清单修完 F1-F12（改 drafts/2026-12-18.json，重跑 fill/print/lint/build-shell/verify，lint 0 error 0 warning、print 1 页，premarket 06:01 ET 刷新）：F1 ytd ③ s4 about 30%→about 31%（3,677.90/5,307−1=−30.7%）；F2 mtd c1 改 three sectors are now positive for the month，mtd ① d 改 communications, technology and real estate are now above their 11/30 bases（删 chip rebound 因果）；F3 calendar[0] 改 Anthropic joins the Nasdaq-100 under the Fast Entry rule，calendar[1] 改 House votes on S.6088, the Export Controls Modernization Act (suspension, two-thirds needed); first and last votes expected 4:00 p.m. ET；c4 第 1 条与 speak 同步点名 S.6088/Export Controls Modernization Act 并写 expected；F4 today ② s5 删 against 1.5% expected；F5 qtd ① news 补 BEA schedule fact（Personal Income and Outlays, November 2026, 12/23 8:30 a.m. ET）；F6 mtd ③ s4 删 short-covering 归因；F7 today ① s2 改 a hawkish Fed and selling in AI-linked shares drove Monday's 1.15% drop; hot producer prices and Nvidia's halt … added 1.30% on Tuesday；F8 c4 第 3 条 Thursday's→Friday's breakout，speak 第 3 句改 Friday's breakout level；F9 c1 末句改 yields rose 10bp yet stocks rallied — rates didn't brake the rebound. Brent's tanker-attack jump keeps inflation risk alive.；F10 c1 与 ① s6 点名 AMD 22%（420.28→512.84）/Oracle 24%（97.18→120.46）并补两条 Yahoo history fact；c1 为守 8 个数上限把 TSX 数字改 barely moved、删 up 5% or more（保留 Broadcom/Tesla/Alphabet 点名）；F11 today ② s3 删 CoreWeave/Palantir，news fact 改 Yahoo ANT history 单名；F12 today h/① t 改 …Began With a Hawkish Fed and an Nvidia Shock，① d 删 financing and policy side of AI。改后 c1 105 词 8 个数、speak 47 词 3 句 2 个数。"
   }
  ]
 }
