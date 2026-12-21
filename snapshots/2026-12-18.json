@@ -52,7 +52,7 @@
     "10Y 4.98% +10bp",
     "WTI $81.25 +5.25%"
    ],
-   "c1": "<p><b>Risk-on:</b> a chip-led three-day rally rescued a rough week. The S&amp;P 500 rose 3.3%, the Nasdaq 5.5% and the TSX just 0.2% on its lighter AI weight. Early on, a hawkish Fed, hot producer prices and Nvidia's China halt drove the slide. Then Beijing signalled more chip sales and Anthropic lined up $17 billion for Nvidia chips. Nvidia rose 11% for the week, with Broadcom, Tesla and Alphabet up 5% or more. The equal-weight S&amp;P lagged the megacaps by 1.6pp. For other desks: the 10-year yield rose 10bp while stocks rallied, and Brent jumped on Gulf tanker attacks.</p>",
+   "c1": "<p><b>Risk-on:</b> a chip-led three-day rally rescued a rough week. The S&amp;P 500 rose 3.3%, the Nasdaq 5.5% and the TSX just 0.2% on its lighter AI weight. Early on, a hawkish Fed, hot producer prices and Nvidia's China halt drove the slide. Then Beijing signalled more chip sales and Anthropic lined up $17 billion for Nvidia chips. Nvidia rose 11% for the week, with Broadcom, Tesla and Alphabet up 5% or more. The equal-weight S&amp;P lagged the megacaps by 1.65pp. For other desks: the 10-year yield rose 10bp while stocks rallied, and Brent jumped on Gulf tanker attacks.</p>",
    "speak": "<p>Futures are up 0.4%, led by chips after a third straight rally. At 4:00 ET the House votes on the Senate's chip-export package; failing to pass it is the surprise that lifts chips further. The line is 7,200, near Thursday's close: a close below would undo the breakout.</p>",
    "overseas": false,
    "earnings": [
@@ -2444,7 +2444,7 @@
  },
  "v": 2,
  "mode": "weekly",
- "updatedAt": "2026-12-21T09:48:39.849Z",
+ "updatedAt": "2026-12-21T09:49:54.785Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-18",
