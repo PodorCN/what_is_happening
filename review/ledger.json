@@ -4718,6 +4718,92 @@
    "resolved": true,
    "fixedAt": "2026-12-21T11:16:00.000Z",
    "fixNote": "fixer 06:00 按 reviewer PASS 后的 minor 清单修完 F1-F12（改 drafts/2026-12-18.json，重跑 fill/print/lint/build-shell/verify，lint 0 error 0 warning、print 1 页，premarket 06:01 ET 刷新）：F1 ytd ③ s4 about 30%→about 31%（3,677.90/5,307−1=−30.7%）；F2 mtd c1 改 three sectors are now positive for the month，mtd ① d 改 communications, technology and real estate are now above their 11/30 bases（删 chip rebound 因果）；F3 calendar[0] 改 Anthropic joins the Nasdaq-100 under the Fast Entry rule，calendar[1] 改 House votes on S.6088, the Export Controls Modernization Act (suspension, two-thirds needed); first and last votes expected 4:00 p.m. ET；c4 第 1 条与 speak 同步点名 S.6088/Export Controls Modernization Act 并写 expected；F4 today ② s5 删 against 1.5% expected；F5 qtd ① news 补 BEA schedule fact（Personal Income and Outlays, November 2026, 12/23 8:30 a.m. ET）；F6 mtd ③ s4 删 short-covering 归因；F7 today ① s2 改 a hawkish Fed and selling in AI-linked shares drove Monday's 1.15% drop; hot producer prices and Nvidia's halt … added 1.30% on Tuesday；F8 c4 第 3 条 Thursday's→Friday's breakout，speak 第 3 句改 Friday's breakout level；F9 c1 末句改 yields rose 10bp yet stocks rallied — rates didn't brake the rebound. Brent's tanker-attack jump keeps inflation risk alive.；F10 c1 与 ① s6 点名 AMD 22%（420.28→512.84）/Oracle 24%（97.18→120.46）并补两条 Yahoo history fact；c1 为守 8 个数上限把 TSX 数字改 barely moved、删 up 5% or more（保留 Broadcom/Tesla/Alphabet 点名）；F11 today ② s3 删 CoreWeave/Palantir，news fact 改 Yahoo ANT history 单名；F12 today h/① t 改 …Began With a Hawkish Fed and an Nvidia Shock，① d 删 financing and policy side of AI。改后 c1 105 词 8 个数、speak 47 词 3 句 2 个数。"
+  },
+  {
+   "date": "2026-12-21",
+   "reviewedAt": "2026-12-22T05:46:00-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "渲染",
+       "symptom": "交付未完成：writer 工具调用额度用尽，未跑 build-shell / verify，也未 commit/push。HEAD 仍是 29d3883（12/18 fix），origin/main 未前进；index.html 内嵌的还是 2026-12-18 weekly 快照（briefFor 2026-12-21），线上仍展示 12/18。工作区 6 个当天文件全是 untracked（drafts/2026-12-21.json、data/2026-12-21.json、data/2026-12-21.premarket.json、snapshots/2026-12-21.json、print/2026-12-21.html、print/2026-12-21.pdf），snapshots/index.json 仅工作区修改且被整文件重排成多行（原为单行，diff 61 行）。",
+       "evidence": "git status --short → ' M snapshots/index.json' + 6 个 '??'；git log --oneline -1 → 29d3883；index.html payload 的 date 仍是 2026-12-18；writer 输出自述「未做：build-shell / verify / git add / commit / push」",
+       "rule": "fixer 补齐收尾：改完 drafts 后 fill → print → lint → build-shell → verify，再 git add drafts/2026-12-21.json data/2026-12-21.json data/2026-12-21.premarket.json snapshots/2026-12-21.json snapshots/index.json index.html print/2026-12-21.html print/2026-12-21.pdf review/ → commit → push；push 后 git log --oneline -2 与 git status --short 双确认；snapshots/index.json 用 JSON.stringify(arr) 写回单行格式"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "today ① news[7]（Bloomberg via Yahoo）写 'Alphabet Inc led an advance in the Magnificent Seven stocks, rising 4.5% as Google's new Gemini Helium received positive reviews'。4.5% 是盘中数（该稿 12/21 08:47 UTC 发布，正文自述 as of 11am ET），与今日收盘 +2.72%（290.16 对 282.49）及同链 Reuters fact 的 2.7% 冲突（同文的 chip ETF -3%、Meta +2.5%、Nvidia +1% 也都不是收盘值）。",
+       "evidence": "data computed googl.day 2.72；draft today ① news[5] Reuters 'Alphabet and Meta up 2.7% and 1.4%'；Bloomberg 原文含 'on track for' / 'would mark' 等盘中措辞",
+       "rule": "盘中数不能写成收盘 fact：该条改成 'Alphabet rose 2.7% to $290.16 as Google's new Gemini Helium received positive reviews'（收盘口径），或删掉 4.5% 只留好评这个定性事实"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ steps[2] 写 'Shopify rose 4.39% to C$249.51, MDA Space gained 4.99% and BlackBerry 4.73%'：MDA Space 4.99% 与 BlackBerry 4.73% 在 today ⑤ 的 9 条 news 里没有 fact（Shopify 有 Yahoo 条）。",
+       "evidence": "today ⑤ news grep 无 MDA / BlackBerry / 4.99 / 4.73；Investing.com 'Canada stocks higher at close of trade' 与 RTT 稿：MDA Space +4.99% 至 48.41、BlackBerry +4.73% 至 19.27",
+       "rule": "step 里每个个股数字都要有同档 news fact：补一条 12/21 Investing.com 收盘 fact（MDA +4.99% 至 48.41、BB +4.73% 至 19.27；u=https://www.investing.com/news/stock-market-news/canada-stocks-higher-at-close-of-trade-sptsx-composite-up-051-5098948），或删掉这两个名字"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "speak 首句 'after Seoul's Kospi fell 2.2% on the chip-export bill'：Kospi −2.21%（5,173.41）在 AUTO.premarket.overnight 里有数，但因果 'on the chip-export bill' 在 today 全档 news 里无出处（无 Kospi / SK Hynix / Samsung 的 fact）。",
+       "evidence": "grep draft 'Kospi' 只在 speak；AP 12/22《Asian shares mostly fall after US approves chip exports controls on China》：'South Korea's Kospi dropped 2.2% to 5,173.41 as shares in memory chipmaker SK Hynix plunged 5.2% and Samsung Electronics slumped 3.6%'；Reuters 12/22 同口径",
+       "rule": "speak / c1 里引用的因果事实也要挂 URL：把 AP 12/22 亚洲盘 fact 加进 today ② news（time 12/22，Kospi −2.2% 至 5,173.41、SK Hynix −5.2%），u=https://www.click2houston.com/business/2026/12/22/asian-shares-mostly-fall-after-us-approves-chip-exports-controls-on-china/ ；或删掉 'on the chip-export bill'"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "qtd c1 写 'Brent is +1.40% on a roll-adjusted base — the only one of the four in the green — while WTI is 6.70% lower, gold 13.78% lower and the dollar index 4.64% higher.'：同句里的 dollar index 就是涨的（+4.64%），'the only one of the four' 不成立；同档 ③ d 的 the four 指 Brent/WTI/gold/bitcoin（btc -46.16%），但 c1 同句没写 bitcoin、末尾却把 dollar 放进来了。",
+       "evidence": "draft P.qtd.c1 与 P.qtd.chains[2].d；data computed dxy.qtd 4.64、btc.qtd -46.16",
+       "rule": "全称计数句先数和同句列出的对象：改成 'Brent is +1.40% on a roll-adjusted base and the only one of Brent, WTI, gold and bitcoin in the green; the dollar index is 4.64% higher.'（或删掉 'the only one of the four'）"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today c1 第 1 句说这波轮到 'megacap software and internet names rather than chips'，第 4 句又把 Broadcom（芯片公司）的 +2% 当领涨点名；念出来听众会觉得前后矛盾（虽然 SOX 当日 -0.67%）。",
+       "evidence": "draft P.today.c1 句 1 与句 4；today ① steps[2] 亦写 Broadcom +2.24%",
+       "rule": "对比句不要点名自己的反例：改成 'this time on megacap software and internet names — plus Broadcom's OpenAI financing news — even as the chip index slipped'（或把 'rather than chips' 改为 'while the chip index lagged'）"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "speak 首句 'Futures are down about 0.2%' 只读了 ES（−0.24%）；同一时刻 NQ −0.93%、RTY −0.13%（premarket asOfET 04:31），芯片法案打的是科技，Nasdaq 100 期货跌近 1% 才是今天开盘该说的事。",
+       "evidence": "data/2026-12-21.premarket.json futures: es −0.24%、nq −0.93%、rty −0.13%",
+       "rule": "期货分化超过 0.5pp 时把大的一边念出来（仍守 40–55 词、4 个数）：'Futures are lower after Seoul's Kospi fell on the chip-export bill: S&P down 0.2%, Nasdaq 100 down 0.9%. At 10:00, consumer confidence is seen at 101.8; a miss would test the holiday retail bid. The line is the S&P's December high near 7,406: a close above puts the October record back in play.'（53 词、4 个数、3 句）"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "calendar[0] Paychex 的共识（EPS $1.28、营收 $1.62B，前季 $1.34 / $1.63B）数值正确，但 u 挂的 GlobeNewswire 稿只宣布电话会日期，不含共识；src 写 'TheStreet Pro' 却没有链接。",
+       "evidence": "Investing.com 12/21 预览（EPS $1.28 / Rev $1.62B，前季 $1.34 / $1.63B）与 AlphaStreet 12/17 可核；draft calendar[0].u 的 GlobeNewswire 稿只讲 12/22 9:30 电话会",
+       "rule": "财报共识要能点开验证：u 换成/补上 Investing.com 预览 https://www.investing.com/news/stock-market-news/weekly-earnings-preview-paychex-guidance-in-focus-ahead-of-dec-22-report-93CH-5098823（或 AlphaStreet），src 写 'Paychex IR（日期）+ Investing.com（共识）'"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "speak 与 c4 第 3 条把收盘序列的最高收盘 7,405.98（12/3）叫 'December high'、把 7,818.93 叫 'October record'：data 只有收盘序列（spxSeries），没有盘中 high（12/17 F6 先例要求写 close）。另 c4 第 3 条 'a close above 7,406 would end the four-day run at a fresh December high' 的 end 应为 extend。",
+       "evidence": "data ext.spxSeries：12/3 收 7,405.98、10/6 收 7,818.93；draft P.today.c4 第 3 条与 P.today.speak；review/ledger.json 2026-12-17 F6",
+       "rule": "没有盘中数据就写 close：'December's highest close near 7,406'、'October's record close of 7,819'；'end the four-day run' 改 'extend the four-day run'"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
