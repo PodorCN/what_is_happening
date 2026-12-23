@@ -206,9 +206,9 @@ if (FX) {
   };
   for (const tier of ["today", ...WIN]) for (const [k, s] of authored(snap.P[tier] || {})) for (const p of FX.pairs) {
     const nm = p.name.replace("/", "\\/?");
-    for (const m of s.matchAll(new RegExp(`\\b${nm}\\b[^.;%]{0,40}?([+-−]?\\d+(?:\\.\\d+)?)%`, "gi"))) {
+    for (const m of s.matchAll(new RegExp(`\\b${nm}\\b[^.;%]{0,40}?([+−-]?\\d+(?:\\.\\d+)?)%`, "gi"))) {
       const v = parseFloat(m[1].replace("−", "-")), calc = pctOf(p, tier);
-      if (Math.abs(Math.abs(v) - Math.abs(calc)) > 0.06 || (Math.sign(v) && /^[+-−]/.test(m[1]) && Math.sign(v) !== Math.sign(calc)))
+      if (Math.abs(Math.abs(v) - Math.abs(calc)) > 0.06 || (Math.sign(v) && /^[+−-]/.test(m[1]) && Math.sign(v) !== Math.sign(calc)))
         W(`${tier}.${k}`, `"${m[0]}" 与 FX 序列现算 ${calc >= 0 ? "+" : ""}${calc.toFixed(2)}%（${tier === "today" ? "日环比" : "相对 " + FX.bases[tier]}）不符`);
     }
   }
@@ -586,7 +586,7 @@ if (snap.v >= 2) {
   if (dbl.length) W("双重正负号", `方向词后面又带了 +/−（如 "up +1.46%"）：${dbl.slice(0, 8).join(", ")}——token 加 |abs，例 up {{x.day|abs}}`);
   const SAYABLE = new Set(["TSX", "VIX", "AI", "US", "UK", "EU", "CPI", "PPI", "GDP", "PCE", "ISM", "PMI", "FOMC", "Fed", "BoC", "ECB", "BoJ", "BoE", "OPEC", "IEA", "ET", "CEO", "CFO", "EPS", "SEC", "DOJ", "ETF", "IPO", "WTI", "LNG", "EV", "IBM", "AMD", "GE", "HP", "GM", "UPS", "AT&T", "NYSE", "PHLX", "OK", "YTD"]);
   for (const [k, txt] of [["c1", T.c1], ["speak", T.speak]]) {
-    const t = plain(txt);
+    const t = plain(txt).replace(/\b(rating to|rated)\s+(?:AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|CCC[+-]?|CC|C|D)(?![A-Za-z])/g, "$1");
     const tick = [...new Set((t.match(/\b[A-Z]{2,5}\b/g) || []).filter(x => !SAYABLE.has(x)))];
     if (tick.length) W(`today.${k}`, `口播稿里有 ticker/缩写：${tick.join(", ")}——念出来听不懂，换成公司名或说法（RSP → the equal-weight S&P）`);
     // 只数"行情数字"：去掉 S&P 500、Russell 2000、10-year、8:30 这类名字/时间，年份不算

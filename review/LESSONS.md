@@ -344,6 +344,20 @@
 | 2026-12-21 | 引用 | F8 calendar[0] Paychex 共识 $1.28/$1.62B 正确，但所挂 GlobeNewswire 稿只讲电话会、不含共识；src「TheStreet Pro」无链 | 日历里的共识/前值要在所挂 URL 页面里能读到：u 换 Investing.com 预览（5098454 同时含共识与前季 $1.34/$1.63B），src 写「Paychex IR（日期）/ Investing.com（共识）」，删掉只在该 IR 稿里的 call 时间 |
 | 2026-12-21 | 逻辑 | F9 speak/c4 把收盘序列的 7,405.98（12/3）叫「December high」、7,818.93 叫「October record」；c4「would end the four-day run」应为 extend | 没有盘中数据就写 close：「December's highest close near 7,406」「October's record close of 7,819」；连涨句用 extend the run；mtd c4 的「December high」同改 |
 
+| 2026-12-22 | 渲染 | F1 writer 到达步数上限：snapshots/print 已生成但 build-shell/verify 未跑、未 commit/push；index.html 仍内嵌 12/21，6 个当天文件 untracked，11 条 lint WARN 无 ack | fixer 收尾：改完 drafts 后 fill → print（1 页）→ lint（0 ERROR）→ build-shell → verify（snap date=DATE）→ git add drafts/ data/ snapshots/ index.html print/ review/ → commit（body 写 lint-ack）→ push → git log --oneline -2 与 git status --short 双确认 |
+| 2026-12-22 | 引用 | F2 today ① news[6] time 写 12/22，fact 讲的是 Monday 的 331-0 表决（12/21） | news.time 标事件发生日而非文章 URL 日期：fact 里出现 Monday/昨天就把 time 改前一日，并核对 lint 21 |
+| 2026-12-22 | 引用 | F3 today ① step3 与 THESIS ai-financing 写「negative outlook」「export-control inquiries」「one notch」；同链 news[7] fact 只有「cut its credit rating to AA- … material weaknesses」引语，三项无背书 | step/THESIS 的每个修饰语都要能在同链 news.fact 找到原句：页面有（one notch、fourth highest、another downgrade within two years）就补进 fact，页面没有（negative outlook、export-control inquiries）就删 |
+| 2026-12-22 | 引用 | F4 today ② step0/d 写「since April 2020」，同链 news[1] 只有「since 2020」，比较级无出处 | 比较级必须能在同链 fact 找到：把来源原句（Kevin Gordon: the largest decline since the pandemic shutdown in April 2020）补进 news[1].fact，否则同句改成 since 2020 |
+| 2026-12-22 | 逻辑 | F5 today ⑤ step3「as the dollar slipped」与同档 HEAT/data 的 DXY 106.16 0.00% 矛盾（USD/CAD −0.40% 是加元走强） | 方向词必须对同档 data/HEAT：DXY 0.00% 就写 as the dollar index held steady，不得把 FX 另一腿的变动归给美元 |
+| 2026-12-22 | 引用 | F6 today ④ step3 写 bitcoin「after Anthropic published research notes on quantum-proofing the network」，news[17] 原意是量子计算对 bitcoin 加密「not an immediate threat」 | 重述 news 时必须保持原意与方向：按 fact 改写为「Anthropic research said quantum computing is not an immediate threat to bitcoin's encryption」 |
+| 2026-12-22 | 渲染 | F7 lint.mjs FX 符号正则 `[+-−]` 的 `-` 构成范围（含 0-9），任何数字都被判带符号，误报 USD/CAD fell 0.40%；usdcad 实算 −0.40% 正确 | 正则字符类把连字符放最后：`[+−-]`（或 `[+\-−]`）；修 lint 不改草稿数字；已修 `[lint]` |
+| 2026-12-22 | 文案 | F8 today ① step3 token `{{be10.day}}` 渲染成「up +1bp」双重正负号 | 方向词后用 `|abs`（`up {{be10.day|abs}}`），定稿后 grep「up \+|rose \+」 |
+| 2026-12-22 | 文案 | F9 today.c1「rating to AA-」被 lint 28c 当 ticker 报 WARN | 评级记号在「rating to / rated」后放行：lint.mjs 28c 先剥离评级记号再扫 ticker，不把 AA-/AAA 当 ticker `[lint]` |
+| 2026-12-22 | 逻辑 | F10 qtd ③ steps[3] 连续 3 份未改、ytd ③ d 连续 6 份未改；用 12/22 数据复核仍成立（Brent 三合约 117.64/95.66/93.90；gold −17.50%、BTC −45.17%、DXY +8.02%、Brent +63.22%、WTI +46.88%） | 连续未改 WARN 先用当日数据复算再决定：仍成立就 commit body 写 lint-ack（列数值），不成立才改写 |
+| 2026-12-22 | 引用 | F11 today ⑤ steps[1] 的「energy … rose 1.4%」是 Reuters 的 TSX 能源板块，不是 XLE；同链无 XLE close fact（XLE 只在 today ①） | 写 energy→XLE 的数字前同链挂一条 XLE close fact（The energy ETF (XLE) closed at $61.45, up 1.49%），或 lint-ack 注明是 TSX energy；本次补 fact |
+| 2026-12-22 | 取数 | F12 data.wti 基线变更（mtdBase 82.40→81.42、qtdBase 87.82→87.53）：12/22 Jan→Feb 换月，foot 已写 Feb 11/30 base 与 QTD 回补 88.42×83.41/83.98×81.67/81.94 | 换月造成的基线变更在 foot 写清新旧合约与回补算式，commit body 写 lint-ack（同合约 day +3.27%），不视为回退 |
+| 2026-12-22 | 逻辑 | F13 today ② d 写「credit spreads steady」，但 HEAT/AUTO 显示 HY OAS 357bp −8bp、IG 96bp −1bp（as of 12/21），是收窄 | credit 的分档词按最新 OAS bp 变动写：−8bp 写 tighter（注明 as of 12/21），steady 只用于 0/+1bp 级别 |
+
 ## 链结构（主链 / 辅链）
 
 | 日期 | 类别 | 症状 | 规则 |

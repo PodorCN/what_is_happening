@@ -4926,9 +4926,16 @@
        "rule": "改成 'credit spreads tighter' 或 'HY OAS 8bp tighter'（注明 as of 12/21）；若要说 12/22 无新数据，写 'the latest print (12/21) was 8bp tighter'。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false
+   "resolved": true,
+   "fixedAt": "2026-12-23T11:05:52.437574Z",
+   "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1-F13（改 drafts/2026-12-22.json；premarket 06:02 ET 刷新；fill → print → lint 0 error / 4 warning → build-shell → verify 通过，print 1 页）：F1 补齐 writer 未完成的收尾（6 个当天文件 + snapshots/index.json + index.html + review/ + print/ 入库并 push）；F2 today ① news[6].time 12/22→12/21；F3 today ① step3 按 news[7] fact 改写：删 negative outlook / export-control inquiries，改 the fourth highest level + another downgrade within two years，news[7].fact 补 one notch / fourth highest / another downgrade，THESIS ai-financing 同步删 export-control inquiries；F4 today ② news[1].fact 补 Kevin Gordon（Schwab）原句 the largest decline since the pandemic shutdown in April 2020，step0/d 的 since April 2020 有出处；F5 today ⑤ step3 the dollar slipped → the dollar index held steady；F6 today ④ step3 quantum-proofing → Anthropic research said quantum computing is not an immediate threat to bitcoin's encryption；F7 lint.mjs FX 字符类 [+-−] → [+−-]（两处），修 regex range 误报，未改草稿 0.40%；F8 today ①（油链）step3 {{be10.day}} → {{be10.day|abs}}；F9 lint.mjs 28c 对 rating to / rated 后的评级记号放行（AA- 不再报 ticker）；F10 qtd ③ steps[3] 与 ytd ③ d 用 12/22 数据复算仍成立（见 commit lint-ack）；F11 today ⑤ news 补 XLE close fact（$61.45 +1.49%）；F12 data.wti 换月基线变更由 foot 说明（见 commit lint-ack）；F13 today ② d credit spreads steady → tighter。提交 fix(2026-12-22): F1-F13 REVISE 修复；premarket 06:02 ET；print 1 页 并 push。"
   }
  ]
 }
