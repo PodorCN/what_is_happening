@@ -4811,6 +4811,124 @@
    "resolved": true,
    "fixedAt": "2026-12-22T11:06:19.899Z",
    "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1-F9（改 drafts/2026-12-21.json；premarket 06:01 ET 刷新；fill → print → lint 0 error 0 warning → build-shell → verify 通过，print 1 页；snapshots/index.json 写回单行；提交并 push）：F1 补齐 writer 未完成的收尾（index.html 内嵌 12/21 快照，当天 6 个文件 + review/ 入库）；F2 today ① n7 Bloomberg fact 删掉盘中 4.5%，只留 led an advance in the Magnificent Seven … positive reviews（收盘 +2.72% 由同链 Yahoo/Reuters fact 背书）；F3 today ⑤ 补 Investing.com 收盘 fact（MDA Space +4.99% 至 C$48.41、BlackBerry +4.73% 至 C$19.27，TSX 涨幅前两名）；F4 today ② 补 AP 12/22 fact（Kospi −2.2% 至 5,173.41、SK Hynix −5.2%、Samsung −3.6%）；F5 qtd c1 改 the only one of Brent, WTI, gold and bitcoin in the green; … and the dollar index 4.64% higher；F6 today c1 句 1 rather than chips 改 while the chip index lagged；F7 speak 首句改 Futures are lower …: S&P down 0.3%, Nasdaq 100 down 1.1%（06:01 期货 ES −0.34%/NQ −1.11%；为守 4 个数删 Kospi 数字，Kospi 仍在 AUTO 与 ② news）；F8 calendar[0] 改挂 Investing.com 12/21 预览 5098454（正文含共识 $1.28/$1.62B 与前季 $1.34/$1.63B；reviewer 建议的 5098823 只查到共识），src Paychex IR (12/8) / Investing.com (consensus)，删掉只在该 IR 稿里的 call 9:30 ET；F9 speak/c4 改 December's highest close near 7,406、October's record close of 7,819，c4 end→extend，mtd c4 的 December high 同改 December's highest close。改后 c1 101 词 7 句 8 个数、speak 52 词 3 句 4 个数。"
+  },
+  {
+   "date": "2026-12-22",
+   "reviewedAt": "2026-12-23T05:46:00-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "渲染",
+       "symptom": "交付未完成：writer 在收尾阶段到达步数上限。snapshots/2026-12-22.json（v2）与 print 已生成，但 build-shell / verify 未跑，也未 commit/push。HEAD 仍是 206d072（12/21 fix），origin/main 未前进；git status 有 6 个 untracked 当天文件（drafts/2026-12-22.json、snapshots/2026-12-22.json、data/2026-12-22.json、data/2026-12-22.premarket.json、print/2026-12-22.html、print/2026-12-22.pdf）和 1 个 modified（snapshots/index.json，已正确追加 2026-12-22）。index.html（04:46）仍是旧版，内嵌 2026-12-21 快照，线上仍展示昨天；也没有 commit → 11 条 lint WARN 没有 lint-ack 可查。",
+       "evidence": "git log --oneline -1 → 206d072；git status --short → 6 个 ?? + ' M snapshots/index.json'；node scripts/verify.mjs → 'snap date: 2026-12-21'；index.html mtime 04:46 < snapshots/2026-12-22.json 04:49；node scripts/lint.mjs 2026-12-22 → 0 error / 11 warning；writer 输出自述「未做 build-shell/verify/commit/push」。",
+       "rule": "fixer 收尾：先按下列 findings 改 drafts/2026-12-22.json，再 fill → print → lint（0 ERROR）→ build-shell → verify（确认 snap date = 2026-12-22）→ git add 上述 6 个当天文件 + snapshots/index.json + index.html + review/ + print/ → commit（body 写 lint-ack）→ push；push 后 git log --oneline -2 与 git status --short 双确认，git status 不能剩 untracked 的当天文件。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① news[6] 的 time 写 12/22，fact 讲的却是「The House voted 331-0 on Monday」的 12/21 表决（同链 step2 也写 Monday）；time 应标事件发生日而不是文章 URL 日期（lint WARN）。",
+       "evidence": "draft P.today.chains[0].news[6].fact；同链 news[5] AP 12/22 稿也是回顾 Monday；lint rule 21。",
+       "rule": "把 today ① news[6].time 改成 12/21。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① step3 与 THESIS ai-financing 的 evidence 写了「with a negative outlook」「export-control inquiries」「one notch」；同链唯一相关新闻 news[7]（Bloomberg via swissinfo）的 fact 只支撑「cut its credit rating to AA- … material weaknesses in internal controls …」引语，未提 outlook、inquiries 或前一档评级。",
+       "evidence": "draft today.chains[0].steps[3] 与 THESIS[0].evidence；today ① news[7].fact 全文无 'outlook' / 'inquir' / 'notch'（grep draft 仅这两处出现）。",
+       "rule": "若 Bloomberg 原文确有这些措辞，把 'negative outlook'、'export-control inquiries'、'one notch' 补进 news[7].fact；否则 step3 只留 internal-control weaknesses，删掉这两项，THESIS 同步。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ② step0 与 d 写「the largest monthly drop since April 2020」/「the largest fall since April 2020」，但同链 news 只有 Yahoo 的「largest monthly drop since 2020」（news[1]）与 Reuters（无 since）；没有 'April' 字样，比较级无出处（lint 报两条）。",
+       "evidence": "today ② news[1].fact 'the largest monthly drop since 2020'；draft step0/d 写 April 2020。",
+       "rule": "把含 'April 2020' 的原句补成同链一条 fact（注明来源）；或把 step0/d 的 'since April 2020' 改成 'since 2020'（与 news[1] 一致）。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today ⑤ step3 写「The loonie firmed as the dollar slipped: USD/CAD fell 0.40% to 1.4364」——同档 today ④ step2 和 HEAT 写 DXY 106.16、0.00%（没动），'the dollar slipped' 没有数据支撑；USD/CAD −0.40% 是加元自己走强。",
+       "evidence": "data computed dxy.dayPct=0、usdcad.dayPct=-0.4；HEAT today 'DXY 106.16 0.00'；today ④ step2 'the dollar index at 106.16'。",
+       "rule": "改成 'as the dollar index held steady'，或删掉 'as the dollar slipped' 只留 USD/CAD fell 0.40%。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ④ step3 写 bitcoin「after Anthropic published research notes on quantum-proofing the network」；同链 news[17] 的原意是 Anthropic 研究显示量子计算对 bitcoin 加密不是即时威胁（does not pose an immediate threat），不是 'quantum-proofing'。",
+       "evidence": "today ④ news[17].fact：'after Anthropic published research showing that quantum computing does not pose an immediate threat to the encryption protecting the Bitcoin network'。",
+       "rule": "改成与 fact 同义：'after Anthropic research said quantum computing is not an immediate threat to bitcoin's encryption'。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "渲染",
+       "symptom": "lint.mjs 的 FX 符号测试有 bug：正则字符类 `[+-−]` 中的 `-` 在中间成了范围（U+002B 到 U+2212，含 0-9），所以 /^[+-−]/ 对任何数字都算『带符号』；today ⑤ step3 的 'USD/CAD fell 0.40%' 被误报（FX 序列现算 −0.40%，绝对值一致、方向和 fell 也一致）。",
+       "evidence": "node -e \"console.log(/^[+-−]/.test('0.40'))\" → true；scripts/lint.mjs:209；snapshot usdcad 1.44217→1.4364 = −0.4001%（data computed.dayPct -0.4）。",
+       "rule": "修 lint：字符类写成 `[+−-]`（连字符放最后）或 `[+\\-−]`；不要因此改草稿的 0.40%。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "文案",
+       "symptom": "today ① step3「the 10-year breakeven was {{be10.close}}, up {{be10.day}}」渲染成 'was 2.16%, up +1bp'——方向词后带加号（双重正负号 lint WARN）；同段其它 token 都加了 |abs。",
+       "evidence": "snapshots/2026-12-22.json today.chains[1].steps[3] 实际文本：'was 2.16%, up +1bp'。",
+       "rule": "token 改 {{be10.day|abs}}（输出 'up 1bp'）。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "文案",
+       "symptom": "today.c1 写 'S&P Global cut its credit rating to AA-'，lint 28c 把 AA 当 ticker 报 WARN。AA- 是评级不是 ticker，但 c1 是口播稿，也要让 lint 过得干净。",
+       "evidence": "lint 28c 的 SAYABLE 表不含 AA；draft P.today.c1 第 3 句。",
+       "rule": "二选一：在 lint 28c 对评级记号放行（前文为 'rating to' / 'rated' 时跳过）；或 c1 改成 'cut its credit rating one notch'（丢了 AA- 级别）。不要当 ticker 处理。"
+      },
+      {
+       "id": "F10",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "两条『连续未改』lint WARN：qtd ③ steps[3]「Three Brent contracts span the quarter…」连续 3 份未改；ytd ③ d「Gold is 17.50% lower…」连续 6 份未改。用今天数据复核：Brent 三合约 $117.64（10/30）/ $95.66（11/30）/ $93.90（12/22）、gold −17.50%、bitcoin −45.17%、DXY +8.02%、Brent +63.22%、WTI +46.88% 均仍成立。",
+       "evidence": "snapshots/2026-12-22.json P.qtd.chains[2].steps[3]、P.ytd.chains[2].d；HEAT ytd；data computed。",
+       "rule": "仍成立 → commit body 写 lint-ack（qtd.chains.2.steps.3、ytd.chains.2.d：已用 12/22 数据复算，数值不变）；或改写补上 as-of 日期/最新数字作为时间锚。"
+      },
+      {
+       "id": "F11",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ steps[1] 的 'energy … rose 1.4%' 来自 Reuters（news[0]，TSX 能源板块），不是 XLE；lint 的 energy→XLE 检查要求同链有 XLE close fact，本链没有（今日 XLE +1.49% 至 $61.45 只在 today ① 里）。",
+       "evidence": "today ⑤ news[0].fact 'energy, which added 1.4%'；同链 news 无 XLE；today ① step3 有 XLE +1.49%。",
+       "rule": "在 today ⑤ news 补一条 XLE close fact（'The energy ETF (XLE) closed at $61.45 on 12/22, up 1.49% from $60.55'），或在 commit body lint-ack 说明 1.4% 是 Reuters 的 TSX 能源、非 XLE。"
+      },
+      {
+       "id": "F12",
+       "severity": "minor",
+       "category": "取数",
+       "symptom": "data.wti 两条基线变更 WARN：mtdBase 82.40 → 81.42、qtdBase 87.82 → 87.53（对比 12-21）。原因是 WTI 12/22 换月 Jan→Feb；foot 已写「rolls to the February contract on 12/22 — its month base is the February 11/30 settle of $81.42 and its QTD base is roll-adjusted to $87.53 (88.42 × 83.41/83.98 × 81.67/81.94)」。",
+       "evidence": "data/2026-12-21.json wti mtdBase 82.40 / qtdBase 87.82；data/2026-12-22.json 81.42 / 87.53；draft foot；12/21 WTI 81.94（Jan）→ 12/22 84.34（Feb，vs Feb 81.67 的 +3.27%）。",
+       "rule": "接受换月口径 → commit body 写 lint-ack: data.wti — 12/22 Jan→Feb 换月，foot 已写 Feb 11/30 base $81.42 与 QTD 回补 $87.53，同一合约 day +3.27%。"
+      },
+      {
+       "id": "F13",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today ② d 写「credit spreads steady」，但同档 HEAT/macro 显示 HY OAS 3.57%（12/21）−8bp、IG OAS 0.96% −1bp（对 12/18 收窄），不是 steady。",
+       "evidence": "AUTO.macro.hyoas day −8 / igoas day −1；HEAT today 'HY OAS 357bp (12/21) -8bp'、'IG OAS 96bp (12/21) -1bp'。",
+       "rule": "改成 'credit spreads tighter' 或 'HY OAS 8bp tighter'（注明 as of 12/21）；若要说 12/22 无新数据，写 'the latest print (12/21) was 8bp tighter'。"
+      }
+     ]
+    }
+   ],
+   "resolved": false
   }
  ]
 }
