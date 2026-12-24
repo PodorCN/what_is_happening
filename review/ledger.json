@@ -4936,6 +4936,69 @@
    "resolved": true,
    "fixedAt": "2026-12-23T11:05:52.437574Z",
    "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1-F13（改 drafts/2026-12-22.json；premarket 06:02 ET 刷新；fill → print → lint 0 error / 4 warning → build-shell → verify 通过，print 1 页）：F1 补齐 writer 未完成的收尾（6 个当天文件 + snapshots/index.json + index.html + review/ + print/ 入库并 push）；F2 today ① news[6].time 12/22→12/21；F3 today ① step3 按 news[7] fact 改写：删 negative outlook / export-control inquiries，改 the fourth highest level + another downgrade within two years，news[7].fact 补 one notch / fourth highest / another downgrade，THESIS ai-financing 同步删 export-control inquiries；F4 today ② news[1].fact 补 Kevin Gordon（Schwab）原句 the largest decline since the pandemic shutdown in April 2020，step0/d 的 since April 2020 有出处；F5 today ⑤ step3 the dollar slipped → the dollar index held steady；F6 today ④ step3 quantum-proofing → Anthropic research said quantum computing is not an immediate threat to bitcoin's encryption；F7 lint.mjs FX 字符类 [+-−] → [+−-]（两处），修 regex range 误报，未改草稿 0.40%；F8 today ①（油链）step3 {{be10.day}} → {{be10.day|abs}}；F9 lint.mjs 28c 对 rating to / rated 后的评级记号放行（AA- 不再报 ticker）；F10 qtd ③ steps[3] 与 ytd ③ d 用 12/22 数据复算仍成立（见 commit lint-ack）；F11 today ⑤ news 补 XLE close fact（$61.45 +1.49%）；F12 data.wti 换月基线变更由 foot 说明（见 commit lint-ack）；F13 today ② d credit spreads steady → tighter。提交 fix(2026-12-22): F1-F13 REVISE 修复；premarket 06:02 ET；print 1 页 并 push。"
+  },
+  {
+   "date": "2026-12-23",
+   "reviewedAt": "2026-12-24T05:45:00-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "渲染",
+       "symptom": "交付未完成：writer 工具调用额度用尽，只差 git add/commit/push。snapshots/2026-12-23.json（v2）、drafts/2026-12-23.json、data/2026-12-23.json、data/2026-12-23.premarket.json、print/2026-12-23.html、print/2026-12-23.pdf 均已生成，build-shell 已跑、verify 通过（snap date 2026-12-23），lint 0 error / 0 warning；但 HEAD 仍是 4a56b77（12/22 fix），origin/main 未前进，git status 有 2 个 modified（index.html、snapshots/index.json）和 6 个 untracked 当天文件，线上仍是 12/22。",
+       "evidence": "git log --oneline -1 → 4a56b77；git rev-parse HEAD origin/main → 同为 4a56b777ca894bc2e2eed06651c9bdccb385c007；git status --short → ' M index.html / M snapshots/index.json / ?? data/2026-12-23.json / ?? data/2026-12-23.premarket.json / ?? drafts/2026-12-23.json / ?? print/2026-12-23.html / ?? print/2026-12-23.pdf / ?? snapshots/2026-12-23.json'；node scripts/verify.mjs → snap date: 2026-12-23 | periods today,mtd,qtd,ytd（通过）。",
+       "rule": "fixer 先按 F2–F6 修 drafts/2026-12-23.json（若有改），再 fill → print（1 页）→ lint（0 ERROR）→ build-shell → verify（snap date 2026-12-23）→ git add drafts/2026-12-23.json data/2026-12-23.json data/2026-12-23.premarket.json snapshots/2026-12-23.json snapshots/index.json index.html print/2026-12-23.html print/2026-12-23.pdf review/ → commit（fix(2026-12-23): …）→ push；push 后 git log --oneline -1 与 git status --short 双确认，工作区不能剩 untracked 的当天文件。"
+      },
+      {
+       "id": "F2",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ step0「financials and metal miners led」与 d「miners and banks」缺少事实出处：同链 news[0].fact（Reuters via MarketScreener）只写 TSX 收 322.60 点 / +0.9% 至 35,274.84、highest close since 12/9、BoC consensus、energy 是唯一下跌的 major sector（−0.3%），没有 'led by financials and metal mining shares'。",
+       "evidence": "draft P.today.chains[4].steps[0] 与 P.today.chains[4].d；P.today.chains[4].news[0].fact 全文无 'led by'；来源页（marketscreener）首句有 'led by financials and metal mining shares'，应写进 fact。",
+       "rule": "在 news[0].fact 补 'led by financials and metal mining shares'；否则删 step0 的该从句并把 d 的 'miners and banks' 改成有 fact 支持的表述。"
+      },
+      {
+       "id": "F3",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ⑤ 标题「…and a BoC Pause Signal」与 d「the BoC minutes read as a pause signal」没有 fact：同链 news[0].fact 只写 policymakers reached a clear consensus this month to raise rates…（加息共识），没有 pause / sidelines / hold；全链 11 条 news 亦无。",
+       "evidence": "P.today.chains[4].t 与 .d；来源页原文标题 'BoC minutes signal move to the sidelines'、正文有 'investors see a roughly 70% chance the BoC will leave its benchmark interest rate on hold at 2.75% in January'（含 Desjardins 'appear ready to return to the sidelines'），但未进 news[0].fact。",
+       "rule": "把 pause/sidelines 的原句补入 news[0].fact（如 minutes supported expectations the central bank would pause its rate hikes，或投资者 70% 概率 1 月按住 2.75%）；否则把标题和 d 的 pause 说法改掉。"
+      },
+      {
+       "id": "F4",
+       "severity": "minor",
+       "category": "逻辑",
+       "symptom": "today ④ step2 写「Factors were mixed: momentum +0.99% ($67.23), value +0.50% ($183.23) and quality +0.78% ($54.14) rose, while the small-cap ETF (IWM) rose 0.45%」——列出的四个全部上涨，'mixed' 与所列数字矛盾。",
+       "evidence": "draft P.today.chains[3].steps[2]；data/2026-12-23.json ext.equity mtum.day=0.99、vlue.day=0.5、qual.day=0.78、iwm.day=0.45（全为正）。",
+       "rule": "把 'Factors were mixed:' 改成 'Factor ETFs rose:' / 'Factors firmed:' 等与四个正数一致的措辞。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "speak 第2句「stocks close at 1:00 ET」与 c4 第1条「Stocks close at 1:00 ET and bonds at 2:00」的提前收市时点在本快照没有任何带 URL 的 news/calendar 出处（无 NYSE/SIFMA fact）；11/25 曾用 NYSE holiday calendar 的 fact 支撑 1:00 early close。",
+       "evidence": "draft P.today.speak 与 P.today.c4；grep 全 draft 仅 c4/speak 出现 1:00 与 2:00；snapshots/2026-11-25.json today ⑤ news 有 NYSE 条 'early close at 1:00 p.m. ET on November 27, 2026'（u=https://www.nyse.com/markets/hours-calendars）。",
+       "rule": "在今日某链 news 补 NYSE holiday calendar fact（12/24 early close 1:00 p.m. ET）与债券 2:00 p.m. ET 的官方出处（SIFMA）；不能核就删 'bonds at 2:00'。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ① step1「retracing about nine-tenths of Tuesday's 4.6% loss」的 4.6% 是 12/22 Nvidia 跌幅，今日 ① 的 20 条 news 没有任何 '4.6' fact（今日只有 12/23 的 +4.36%）；属跨日数字无出处（同 12/10 F5 先例）。",
+       "evidence": "draft P.today.chains[0].steps[1]；snapshot P.today.chains[0].news 无 '4.6'（20 条全文搜 0）；snapshots/2026-12-22.json ① step3 才写 'Nvidia fell 4.60% to $134.93'；data/2026-12-22.json computed nvda.dayPct 可复算。",
+       "rule": "在 today ① news 补一条 12/22 Nvidia −4.60% 至 $134.93 的 Yahoo history fact；或把 4.6% 删去写成 \"Tuesday's slide\"（nine-tenths 保留时需同日可核）。"
+      }
+     ]
+    }
+   ],
+   "resolved": false,
+   "note": "备查（已核，不记 finding）：calendar=[] 正确——DOL 初请与 EIA 天然气储量均提前到 12/23 公布（DOL publication schedule 12/23 例外；EIA WNGSR 12/23 12:00），12/24 联邦机构关闭、无 tier1/2 数据；core PCE m/m 0.2% 与 Reuters fact 一致；10Y 12 月最高收盘 5.08% on 12/3 已与 U.S. Treasury CSV 核对；lint 0 ERROR/0 WARN；print 1 页；verify 通过。"
   }
  ]
 }
