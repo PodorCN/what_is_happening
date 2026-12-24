@@ -358,6 +358,12 @@
 | 2026-12-22 | 取数 | F12 data.wti 基线变更（mtdBase 82.40→81.42、qtdBase 87.82→87.53）：12/22 Jan→Feb 换月，foot 已写 Feb 11/30 base 与 QTD 回补 88.42×83.41/83.98×81.67/81.94 | 换月造成的基线变更在 foot 写清新旧合约与回补算式，commit body 写 lint-ack（同合约 day +3.27%），不视为回退 |
 | 2026-12-22 | 逻辑 | F13 today ② d 写「credit spreads steady」，但 HEAT/AUTO 显示 HY OAS 357bp −8bp、IG 96bp −1bp（as of 12/21），是收窄 | credit 的分档词按最新 OAS bp 变动写：−8bp 写 tighter（注明 as of 12/21），steady 只用于 0/+1bp 级别 |
 
+| 2026-12-23 | 渲染 | F1 writer 用尽工具额度：snapshots/data/drafts/print/premarket 已生成、lint 0/0、verify 通过，但未 commit/push；HEAD 仍 4a56b77，index.html 与 snapshots/index.json 只在工作区 | fixer 收尾：按 F2–F6 改 drafts → fill → print（1 页）→ lint（0 ERROR）→ build-shell → verify → git add drafts/ data/ snapshots/ index.html print/ review/ → commit → push → git log --oneline -1 与 git status --short 双确认 |
+| 2026-12-23 | 引用 | F2 today ⑤ step0「financials and metal miners led」与 d「miners and banks」在同链 news[0].fact 无出处（fact 只写 TSX 收盘、highest since 12/9、BoC 共识、energy 唯一下跌） | 把来源首句「led by financials and metal mining shares」补进 news[0].fact；step/d 的领涨板块必须能在同链 fact 里找到 |
+| 2026-12-23 | 引用 | F3 today ⑤ 标题「BoC Pause Signal」与 d「read as a pause signal」无 fact（news[0].fact 只有加息共识，全链 11 条无 pause/sidelines/hold） | 把来源的 pause 句补进 fact（minutes supported expectations the bank would pause；70% chance on hold at 2.75% in January；Desjardins「appear ready to return to the sidelines」），否则改标题与 d |
+| 2026-12-23 | 逻辑 | F4 today ④ step2「Factors were mixed:」后列出的 momentum +0.99%、value +0.50%、quality +0.78%、IWM +0.45% 全部为正 | 分档词必须与所列数字同向：四个全正写 Factor ETFs rose:，mixed 只用于有正有负的清单 |
+| 2026-12-23 | 引用 | F5 speak「stocks close at 1:00 ET」与 c4「bonds at 2:00」在本快照无 URL 出处 | 提前收市时点挂官方日历：NYSE holiday calendar（12/24 early close 1:00 p.m. ET）与 SIFMA（2:00 p.m. ET）各补一条 news；核不到就删 bonds at 2:00 |
+| 2026-12-23 | 引用 | F6 today ① step1「retracing about nine-tenths of Tuesday's 4.6% loss」的 4.6% 是 12/22 Nvidia 跌幅，今日 ① news 无 4.6 fact | 跨日引用的前一日涨跌幅要在当日文件重挂一条来源 fact（12/22 Yahoo history：Nvidia closed at $134.93, down 4.60% from $141.44）或删掉该数字只写 Tuesday's slide |
 ## 链结构（主链 / 辅链）
 
 | 日期 | 类别 | 症状 | 规则 |

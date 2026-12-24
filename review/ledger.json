@@ -4995,10 +4995,17 @@
        "rule": "在 today ① news 补一条 12/22 Nvidia −4.60% 至 $134.93 的 Yahoo history fact；或把 4.6% 删去写成 \"Tuesday's slide\"（nine-tenths 保留时需同日可核）。"
       }
      ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
     }
    ],
-   "resolved": false,
-   "note": "备查（已核，不记 finding）：calendar=[] 正确——DOL 初请与 EIA 天然气储量均提前到 12/23 公布（DOL publication schedule 12/23 例外；EIA WNGSR 12/23 12:00），12/24 联邦机构关闭、无 tier1/2 数据；core PCE m/m 0.2% 与 Reuters fact 一致；10Y 12 月最高收盘 5.08% on 12/3 已与 U.S. Treasury CSV 核对；lint 0 ERROR/0 WARN；print 1 页；verify 通过。"
+   "resolved": true,
+   "note": "备查（已核，不记 finding）：calendar=[] 正确——DOL 初请与 EIA 天然气储量均提前到 12/23 公布（DOL publication schedule 12/23 例外；EIA WNGSR 12/23 12:00），12/24 联邦机构关闭、无 tier1/2 数据；core PCE m/m 0.2% 与 Reuters fact 一致；10Y 12 月最高收盘 5.08% on 12/3 已与 U.S. Treasury CSV 核对；lint 0 ERROR/0 WARN；print 1 页；verify 通过。",
+   "fixedAt": "2026-12-24T11:03:31.700Z",
+   "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1-F6（改 drafts/2026-12-23.json；premarket 06:02 ET 刷新，Futures 仍 up 0.2% 与 speak 一致；fill → print → lint 0 error / 0 warning → build-shell → verify 通过，print 1 页）：F1 补齐 writer 未完成的收尾（drafts/data/premarket/snapshots/index.html/print/review 入库并 push）；F2+F3 today ⑤ news[0].fact 补来源首句 led by financials and metal mining shares、minutes supported expectations the bank would pause its rate hikes、70% chance on hold at 2.75% in January 与 Desjardins appear ready to return to the sidelines；F4 today ④ step2 Factors were mixed → Factor ETFs rose（四个全正，改写并列句）；F5 today ④ news 补 NYSE holiday calendar（12/24 early close 1:00 p.m. ET）与 SIFMA（2:00 p.m. ET）两条；F6 today ① news 补 12/22 Nvidia Yahoo history fact（closed $134.93, down 4.60% from $141.44）。"
   }
  ]
 }
