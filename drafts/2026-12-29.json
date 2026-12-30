@@ -1,0 +1,1114 @@
+{
+ "date": "2026-12-29",
+ "briefFor": "2026-12-30",
+ "label": "2026-12-29 Morning Brief",
+ "foot": "Closes as of {{spx.asof}}; yields from the U.S. Treasury par curve; futures settlements per Reuters/AP; sector and single-name returns from Yahoo closes (price returns); WTI rolls to the February contract on 12/22 — its month base is the February 11/30 settle of $81.42 and its QTD base is roll-adjusted to $87.53 (88.42 × 83.41/83.98 × 81.67/81.94); OAS, real yields and EFFR from FRED, which can lag a day (OAS and IG as of {{hyoas.asof}}, TIPS as of {{real10.asof}}, breakeven as of {{be10.asof}}). Yahoo has re-stated its 11/30 bars (DXY 104.39, BTC 59,535.66); the published bases 104.436 and 58,898.77 are retained. FX quotes are ~NY close on London-date bars, so DXY and the USD pairs can point different ways on the same day. Pre-market futures as of the time shown in Today's Outlook. For information only, not investment advice.",
+ "THESIS": [
+  {
+   "id": "ai-financing",
+   "thesis": "AI capex has outrun the financing that supports it, so every credit scare in the buildout is an equity event",
+   "since": "2026-10",
+   "status": "unchanged",
+   "evidence": "Alphabet fell {{googl.day|abs}} and the PHLX semiconductor index {{sox.day|abs}} on the Gemini code theft while HY OAS held at {{hyoas.close}} — the AI hit stayed an equity event."
+  },
+  {
+   "id": "fed-2027",
+   "thesis": "The 2027 dots, not the December hike, are the cap on the equity multiple",
+   "since": "2026-09",
+   "status": "strengthened",
+   "evidence": "The 10-year closed at {{tnx.close}} after a weak 7-year auction and the S&P fell {{spx.day|abs}} for a second day with January hike odds near 90% — the 2027 path is still the cap."
+  },
+  {
+   "id": "oil-premium",
+   "thesis": "Brent's war premium, not OPEC supply, is what has held crude up since March",
+   "since": "2026-11",
+   "status": "weakened",
+   "evidence": "Brent fell {{brent.day|abs}} to {{brent.close}} and WTI {{wti.day|abs}} to {{wti.close}} despite fresh tanker attacks near Hormuz; the risk premium did not hold."
+  },
+  {
+   "id": "toronto-ai-weight",
+   "thesis": "Toronto outperforms when AI leads the selling, because its index carries less AI",
+   "since": "2026-10",
+   "status": "strengthened",
+   "evidence": "The TSX rose {{tsx.day|abs}} while the S&P 500 fell {{spx.day|abs}} as chips led the selling — energy and banks carried Toronto."
+  },
+  {
+   "id": "credit-tell",
+   "thesis": "As long as HY OAS stays below 4%, an AI-led equity selloff stays an equity event rather than a credit event",
+   "since": "2026-11",
+   "status": "unchanged",
+   "evidence": "HY OAS {{hyoas.close}} as of {{hyoas.asof}}, still under 4%, with HYG {{hyg.day}} and LQD {{lqd.day}} — credit did not flinch."
+  }
+ ],
+ "P": {
+  "today": {
+   "h": "AI Fears and a Ten-Year Above 5% Sent the S&P to a Second Straight Loss",
+   "d": "Alphabet fell {{googl.day|abs|1}} after Google said a hacker stole Gemini code, chip stocks slid and the 10-year closed at {{tnx.close}} ahead of today's Fed minutes; energy carried the TSX higher.",
+   "tone": "risk-off",
+   "badges": [
+    "S&P {{spx.close}} {{spx.day}}",
+    "Nasdaq {{ixic.close}} {{ixic.day}}",
+    "TSX {{tsx.close|0}} {{tsx.day}}",
+    "10Y {{tnx.close}} {{tnx.day}}",
+    "WTI {{wti.close}} {{wti.day}}"
+   ],
+   "c1": "<p><b>Risk-off:</b> the AI trade cracked again on a cyber scare, and the ten-year's push above 5% did the rest. The S&amp;P 500 fell {{spx.day|abs|1}} and the Nasdaq {{ixic.day|abs|1}}; energy rose {{xle.day|abs|1}} and carried the TSX up {{tsx.day|abs|1}}. Alphabet fell {{googl.day|abs|0}} after Google said a hacker stole Gemini code, and the PHLX semiconductor index fell {{sox.day|abs|1}}. Regulators are circling too: five AI chiefs will testify to a House panel next month. The average stock did better than the megacaps, so the selling stayed in big tech. For other desks: the 10-year closed at {{tnx.close}} and credit stayed calm, so this was a rate-and-AI story, not a growth scare.</p>",
+   "kpi": "auto",
+   "tbl": "auto",
+   "labels": "auto",
+   "data": "auto",
+   "earnings": [],
+   "speak": "Futures are up about {{pm.es|abs|1}}, chips rebounding and crude sliding. The test is the Fed minutes at 2:00: January is priced near 85%, and any hint of a pause is the surprise. The line is 7,400, the S&amp;P's 200-day: a close above it would take Tuesday's death-cross signal off the table.",
+   "overseas": false,
+   "calendar": [
+    {
+     "time": "09:45",
+     "event": "Chicago PMI (Dec)",
+     "cons": "56.2",
+     "prior": "57.4",
+     "why": "A sub-56 print would undercut the growth optimism behind the 2027 hike path; a beat keeps the long-end selloff going.",
+     "src": "Barchart",
+     "u": "https://www.barchart.com/story/news/9476823/sp-500-futures-tick-higher-with-fomc-minutes-in-focus"
+    },
+    {
+     "time": "10:30",
+     "event": "EIA weekly petroleum status (wk to 12/26)",
+     "cons": "−2.1M bbl",
+     "prior": "+0.83M bbl",
+     "why": "The API already reported an 8.5 million-barrel build; a confirming EIA build would cap any war-premium bounce in crude.",
+     "src": "Trading Economics",
+     "u": "https://tradingeconomics.com/united-states/api-crude-oil-stock-change/news/613359"
+    },
+    {
+     "time": "14:00",
+     "event": "FOMC minutes (Dec 8-9 meeting)",
+     "cons": "—",
+     "prior": "—",
+     "why": "December's dots split nine-to-eight on two or three more 2027 hikes; any explicit January signal pushes the 2-year up and presses long-duration tech.",
+     "src": "Federal Reserve",
+     "u": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+   ],
+   "c4": "<ul class='play'><li><b>Fed minutes, 2:00 ET.</b> December's dots split nine-to-eight on two or three more 2027 hikes and January is priced near 85%; a hint that a pause is on the table would send the 2-year below 4.85% and lift the long-duration trade.</li><li><b>The Gemini breach.</b> Alphabet fell {{googl.day|abs|1}} after Google said a hacker stole code from two Gemini models; the House hearing with five AI chiefs on Feb. 9 is the next date, and a wider crackdown keeps chips de-rated.</li><li><b>The line at 7,400.</b> The S&amp;P closed at {{spx.close}}, just below its 200-day average near 7,400; a close above it would settle the death-cross signal, while a failure keeps the 12/15 low of 6,893 in play.</li></ul>",
+   "chains": [
+    {
+     "t": "① AI Fears and a Ten-Year Above 5% Pulled the S&P to a Second Loss",
+     "main": 1,
+     "steps": [
+      "The S&amp;P 500 fell {{spx.day|abs}} to {{spx.close}}, the Nasdaq {{ixic.day|abs}} to {{ixic.close}} and the Russell 2000 {{rut.day|abs}} to {{rut.close}}; the VIX rose {{vix.day|abs}} to {{vix.close}}.",
+      "Alphabet fell {{googl.day|abs}} to {{googl.close}} after Google said a hacker stole copies of code from two Gemini AI models over Christmas; the PHLX semiconductor index fell {{sox.day|abs}} to {{sox.close}}, Micron lost {{mu.day|abs}} to {{mu.close}} and Arm dropped {{arm.day|abs}} to {{arm.close}}.",
+      "Investors questioned whether the vast AI spending is justified as regulation looks set to tighten, and five tech CEOs — OpenAI, Anthropic, Alphabet, Meta and SpaceX — will testify before a House committee on Feb. 9.",
+      "The 10-year par yield was {{tnx.close}} ({{tnx.day}}), the 2-year {{ust2.close}} ({{ust2.day}}) and the 30-year {{ust30.close}} ({{ust30.day}}); money markets priced around a 90% chance of a January hike ahead of today's minutes.",
+      "Selling in tech dragged the S&amp;P 500's 50-day moving average below its 200-day, a death cross; about 58% of S&amp;P 500 stocks closed lower.",
+      "The equal-weight S&amp;P 500 ETF fell {{rsp.day|abs}} against {{spy.day|abs}} for SPY — the average stock did better than the megacaps — while energy {{xle.day}} was the best sector and utilities {{xlu.day}} held flat."
+     ],
+     "d": "AI fears and a ten-year at {{tnx.close}} pulled the S&amp;P 500 down {{spx.day|abs}} for a second day: Alphabet fell {{googl.day|abs}} on the Gemini code theft and the semiconductor index {{sox.day|abs}}, while energy and the TSX held up.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,393.40 on 12/29, down 0.34% from 7,418.97 on 12/28."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history",
+       "fact": "The Nasdaq Composite closed at 24,936.33 on 12/29, down 0.61% from 25,090.63."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history",
+       "fact": "The Russell 2000 closed at 2,686.33 on 12/29, down 0.22% from 2,692.19."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EVIX/history",
+       "fact": "The Cboe Volatility Index closed at 15.55 on 12/29, up 0.78% from 15.43."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/GOOGL/history",
+       "fact": "Alphabet closed at $285.55 on 12/29, down 1.59% from $290.16."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ESOX/history",
+       "fact": "The PHLX Semiconductor Index closed at 9,634.80 on 12/29, down 1.94% from 9,825.07."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/MU/history",
+       "fact": "Micron closed at $712.35 on 12/29, down 4.54% from $746.26."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ARM/history",
+       "fact": "Arm Holdings closed at $179.79 on 12/29, down 3.92% from $187.12."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Stocks dropped on concern about a more aggressive US approach to reining in artificial intelligence model developers amid cybersecurity risks. In a thin trading session, the S&P 500 sent a bearish death cross technical signal that happens when a short-term moving average crosses below a long-term one. Alphabet Inc. led losses in megacaps as a hacker breached Google’s system, stealing copies of its Gemini models’ AI code. Chipmakers sank."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Five chief executive officers of tech and AI firms, including OpenAI, Anthropic PBC, Alphabet, Meta Platforms Inc. and SpaceX, will testify before a US House committee hearing on Feb. 9 about the safety of their technology."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Treasury 10-year yields held firmly above 5% ahead of the release of minutes of the latest Fed policy meeting. Money markets priced in around a 90% chance the Fed boosts interest rates in January."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Selling in tech shares dragged the S&P 500’s 50-day moving average below its 200-day one, forming the so-called death cross."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Those worries emerged at a time when investors are questioning whether the vast spending on AI will be justified as regulation looks set to tighten and the Federal Reserve is expected to keep raising borrowing costs."
+      },
+      {
+       "time": "12/29",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/28/stock-market-today-live-updates.html",
+       "fact": "Alphabet shares fell more than 1% after Google said an attacker stole copies of code from two of its Gemini AI models over Christmas."
+      },
+      {
+       "time": "12/29",
+       "src": "AP",
+       "u": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-a258be904578b15928e8122c9aebd531",
+       "fact": "Roughly 58% of the stocks in the S&P 500 index closed in the red."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RSP/history",
+       "fact": "The equal-weight S&P 500 ETF (RSP) closed at $217.38 on 12/29, down 0.16% from $217.72."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SPY/history",
+       "fact": "SPY closed at $736.27 on 12/29, down 0.31% from $738.58."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history",
+       "fact": "The energy ETF (XLE) closed at $63.11 on 12/29, up 1.30% from $62.30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history",
+       "fact": "The utilities ETF (XLU) closed at $43.59 on 12/29, down 0.09% from $43.63."
+      },
+      {
+       "time": "12/29",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12292026-12426897",
+       "fact": "Chip stocks were among the big decliners today. The iShares Semiconductor ETF declined nearly 2%, as memory chip giant Micron both tumbled roughly 4%, while AI bellwether Nvidia, Advanced Micro Devices and Marvell Technologies all dropped more than 1%."
+      },
+      {
+       "time": "12/29",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12292026-12426897",
+       "fact": "Shares of Anthropic, the AI lab that completed the largest IPO ever last month, fell 2.5%, while Alphabet slid 1.6% to lead Dow decliners, and Meta Platforms ticked lower, while Amazon finished near unchanged."
+      }
+     ]
+    },
+    {
+     "t": "② The Long End Led: A Weak 7-Year Auction and a 5% Ten-Year",
+     "steps": [
+      "The 10-year par yield rose {{tnx.day|abs}} to {{tnx.close}}, the 30-year added {{ust30.day|abs}} to {{ust30.close}} and the 5-year added {{ust5.day|abs}} to {{ust5.close}}; the 2-year held at {{ust2.close}}.",
+      "The Treasury sold $44 billion of 7-year notes at a high yield of 4.985%, a 1.4bp tail to the 4.971% when-issued level, with a bid-to-cover of 2.30 against 2.43 in November and indirect bidders taking 50.5% against 58.2%.",
+      "Money markets priced around a 90% chance of a 25bp January hike into today's minutes; the Fed's December decision was a unanimous 12-0 vote to raise the target range to 4.00%–4.25%.",
+      "The dollar index rose {{dxy.day|abs}} to {{dxy.close}}, its highest since early 2025, and gold fell {{gold.day|abs}} to {{gold.close}}, nearing its lowest since August; 2s10s is 22bp and 2s30s 61bp.",
+      "Credit stayed calm: HY OAS {{hyoas.close}} as of {{hyoas.asof}}, IG OAS {{igoas.close}} and the 10-year real yield {{real10.close}} — nothing in spreads confirms an AI credit event."
+     ],
+     "d": "The long end led: a weak 7-year auction left the 10-year at {{tnx.close}}, 2s10s at 22bp, the dollar at its highest since early 2025 and gold near its lowest since August.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+       "fact": "The 10-year Treasury par yield is 5.07% on 12/29, 3bp higher than 5.04% on 12/28; the 2-year is 4.85%, unchanged from 4.85%, and the 30-year is 5.46%, 2bp higher than 5.44%. The 5-year is 4.89%, 2bp higher than 4.87%."
+      },
+      {
+       "time": "12/29",
+       "src": "Morningstar (Dow Jones)",
+       "u": "https://www.morningstar.com/news/dow-jones/202612293384/us-7-year-treasury-auction-draws-weaker-than-expected-demand",
+       "fact": "The Treasury sold $44 billion of 7-year notes at a high yield of 4.985%, compared with a when-issued yield of 4.971% at the time of the auction. The previous auction had a high yield of 4.708%. The bid-to-cover ratio was 2.30 compared with 2.43 at the previous auction. Indirect bidders took 50.5% of the auction, compared with 58.2% at the previous auction."
+      },
+      {
+       "time": "12/29",
+       "src": "Bloomberg via SWI swissinfo",
+       "u": "https://www.swissinfo.ch/eng/treasuries-fall%2C-stocks-waver-as-crude-oil-rises%3A-markets-wrap/92608019",
+       "fact": "Money markets priced in around a 90% chance the Fed boosts interest rates in January."
+      },
+      {
+       "time": "12/09",
+       "src": "Federal Reserve",
+       "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+       "fact": "The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
+       "fact": "The dollar index closed at 106.81 on 12/29, up 0.39% from 106.40."
+      },
+      {
+       "time": "12/29",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12292026-12426897",
+       "fact": "The dollar index hit its highest level since early 2025, at 106.79. The price of gold is nearing its lowest level since August last year as the U.S. dollar continues to strengthen; gold was down 1.4% recently at $3,555 an ounce."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/GC=F/history",
+       "fact": "Gold futures (February) settled at $3,564.20 on 12/29, down 1.08% from $3,603.10."
+      },
+      {
+       "time": "12/29",
+       "src": "FRED",
+       "u": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
+       "fact": "The ICE BofA US high-yield OAS was 3.51% on 12/29, down 1bp from 3.52%; the investment-grade OAS was 0.96%. The 10-year TIPS real yield was 2.87% on 12/28."
+      }
+     ]
+    },
+    {
+     "t": "③ Toronto Rose as Energy and Banks Offset a Fall in Miners",
+     "steps": [
+      "The S&amp;P/TSX Composite rose {{tsx.day|abs}} to {{tsx.close}} in its first session after the Boxing Day holiday; energy and financials led, while materials fell with gold.",
+      "Energy led as tanker attacks in and near the Strait of Hormuz kept a bid in crude early, though WTI settled {{wti.day|abs}} lower at {{wti.close}} and Brent {{brent.day|abs}} lower at {{brent.close}}.",
+      "Materials fell as gold dropped, with a firm dollar and elevated yields weighing on miners.",
+      "Banks were firm: RBC rose {{ry.day|abs}} to {{ry.close}} and TD {{td.day|abs}} to {{td.close}}; Enbridge added {{enb.day|abs}} and Canadian Natural {{cnq.day|abs}}.",
+      "The TSX is {{tsx.ytd}} for the year against {{spx.ytd}} for the S&amp;P 500, and {{tsx.qtd}} in Q4 against {{spx.qtd|abs}} for the S&amp;P."
+     ],
+     "d": "Toronto rose {{tsx.day|abs}} to {{tsx.close}} as energy climbed 1.9% and banks 0.5%, outweighing a 1.8% drop in materials as gold slid.",
+     "news": [
+      {
+       "time": "12/29",
+       "src": "Reuters via MarketScreener",
+       "u": "https://www.marketscreener.com/news/tsx-closes-higher-as-energy-gains-ce7959d8dd8ef727",
+       "fact": "Canada's main stock index closed higher on Tuesday as gains in energy stocks were offset by mining and materials shares. The S&P/TSX Composite Index closed up 0.21% at 35,533.16 points. The energy sector advanced 1.9%. Financials, which account for more than a third of the index, rose 0.5%. The materials sector, which includes miners, fell 1.8% as gold prices dropped 1.5%, pressured by a firm US dollar and elevated bond yields."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history",
+       "fact": "The S&P/TSX Composite closed at 35,533.20 on 12/29, up 0.21% from 35,460.30 on 12/24."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RY/history",
+       "fact": "RBC closed at C$264.31 on 12/29, up 0.73% from C$262.39."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/TD/history",
+       "fact": "TD closed at C$158.29 on 12/29, up 0.53% from C$157.45."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ENB/history",
+       "fact": "Enbridge closed at C$71.55 on 12/29, up 1.33% from C$70.61."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CNQ/history",
+       "fact": "Canadian Natural Resources closed at C$67.25 on 12/29, up 1.85% from C$66.03."
+      },
+      {
+       "time": "12/29",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "Brent crude futures settled 78 cents, or 0.87%, lower to $89.37 a barrel, while US West Texas Intermediate futures dropped 96 cents, or 1.20%, to $78.93. Both contracts were up more than 1% earlier in the session on news of the Hormuz attacks."
+      }
+     ]
+    },
+    {
+     "t": "④ Energy and Health Held While Eight Sectors Fell",
+     "steps": [
+      "Eight of 11 S&amp;P sectors fell: real estate {{xlre.day}} ({{xlre.close}}), communications {{xlc.day}} ({{xlc.close}}) and technology {{xlk.day}} ({{xlk.close}}) led the decline, while energy {{xle.day}} ({{xle.close}}), materials {{xlb.day}} ({{xlb.close}}) and health {{xlv.day}} ({{xlv.close}}) rose.",
+      "The equal-weight S&amp;P 500 ETF fell {{rsp.day|abs}} against {{spy.day|abs}} for SPY, so the average stock did better than the megacaps.",
+      "Movers: Moderna jumped {{mrna.day|abs}} after Monday's slide and paced the S&amp;P 500; cybersecurity rose with Fortinet up 2.6% and Palo Alto Networks higher; IonQ gained nearly 10% on its S&amp;P MidCap 400 inclusion.",
+      "Factor ETFs: momentum {{mtum.day}} ({{mtum.close}}), value {{vlue.day}} ({{vlue.close}}), quality {{qual.day}} ({{qual.close}}), min volatility {{usmv.day}} ({{usmv.close}}) and the small-cap ETF (IWM) {{iwm.day}} ({{iwm.close}}).",
+      "Anthropic fell {{ant.day|abs}} to {{ant.close}}; Meta {{meta.day|abs}}, Microsoft {{msft.day|abs}} and Apple {{aapl.day|abs}} were little changed."
+     ],
+     "d": "Eight of 11 sectors fell, led by real estate, communications and technology, while energy, materials and health rose; the average stock still beat the megacaps, Moderna jumped 7% and cybersecurity rallied.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLRE/history",
+       "fact": "The real estate ETF (XLRE) closed at $44.87 on 12/29, down 0.69% from $45.18."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history",
+       "fact": "The communications ETF (XLC) closed at $116.02 on 12/29, down 0.84% from $117.00."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history",
+       "fact": "The technology ETF (XLK) closed at $166.30 on 12/29, down 0.62% from $167.34."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history",
+       "fact": "The energy ETF (XLE) closed at $63.11 on 12/29, up 1.30% from $62.30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history",
+       "fact": "The materials ETF (XLB) closed at $49.98 on 12/29, up 0.22% from $49.87."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLV/history",
+       "fact": "The health ETF (XLV) closed at $181.71 on 12/29, up 0.20% from $181.35."
+      },
+      {
+       "time": "12/29",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12292026-12426897",
+       "fact": "Among noteworthy gainers on Tuesday, shares of biotech company Moderna climbed nearly 7%. Cybersecurity stocks were also higher today, with Fortinet up 2.6%, and Palo Alto Networks higher."
+      },
+      {
+       "time": "12/29",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12292026-12426897",
+       "fact": "Quantum computing stocks are surging Tuesday following news that IonQ will be added to the S&P 400 mid-cap index. IonQ shares were up nearly 10% in recent trading."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/MTUM/history",
+       "fact": "The momentum ETF (MTUM) closed at $67.47 on 12/29, down 0.03% from $67.49."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/VLUE/history",
+       "fact": "The value ETF (VLUE) closed at $181.37 on 12/29, down 0.99% from $183.18."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/QUAL/history",
+       "fact": "The quality ETF (QUAL) closed at $54.43 on 12/29, down 0.29% from $54.59."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/USMV/history",
+       "fact": "The min-volatility ETF (USMV) closed at $103.36 on 12/29, up 0.11% from $103.25."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/IWM/history",
+       "fact": "The small-cap ETF (IWM) closed at $266.58 on 12/29, down 0.24% from $267.21."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/ANT/history",
+       "fact": "Anthropic closed at $150.34 on 12/29, down 2.48% from $154.16."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/META/history",
+       "fact": "Meta closed at $722.07 on 12/29, down 0.97% from $729.11."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/MSFT/history",
+       "fact": "Microsoft closed at $461.84 on 12/29, down 0.41% from $463.73."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/AAPL/history",
+       "fact": "Apple closed at $343.40 on 12/29, down 0.10% from $343.76."
+      }
+     ]
+    },
+    {
+     "t": "⑤ Today's Setup: Chips Rebound and Crude Slides Before the Fed Minutes",
+     "steps": [
+      "Before the open, chips rebounded from Tuesday's rout: Broadcom +1.5%, AMD and Intel +1.2% each and Nvidia +0.6% in premarket trading, with the iShares Semiconductor ETF up more than 1%.",
+      "Cybersecurity extended its gains after London's RS Group disclosed an incident: Okta +4%, CrowdStrike and Palo Alto +3% premarket; Alphabet reversed to +0.2%.",
+      "Crude slid: WTI down more than 2% near $77 after the API reported an 8.5 million-barrel build in US crude stocks against a 2.1 million-barrel draw expected; the EIA reports at 10:30 ET.",
+      "At 8:20 ET, S&amp;P 500 E-minis were up 0.17% and Nasdaq 100 E-minis 0.57%; the 10-year was 5.09% and the dollar index 106.94, highest since early 2025, while gold was down 0.8% at $3,535.",
+      "The main event is the FOMC minutes at 2:00 p.m. ET: the Fed's Dec 9 statement raised the target range to 4.00%–4.25% on a 12-0 vote, and the median dot implies 4.6% at end-2027, with nine officials seeing two more hikes and eight three.",
+      "Markets price an 85% chance of a January hike (CME FedWatch) and 64% of a second in March; an explicit hint of a January move in the minutes would firm those odds."
+     ],
+     "d": "The setup: chips rebound, crude slides on an API build, and the 2 p.m. Fed minutes — with January priced near 85% — are the last scheduled test of 2026.",
+     "news": [
+      {
+       "time": "12/30",
+       "src": "Reuters",
+       "u": "https://www.investing.com/news/economy-news/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap-5107219",
+       "fact": "Most semiconductor stocks were higher in premarket trading with Broadcom up 1.5%, and Advanced Micro Devices and Intel rising 1.2% each. Nvidia gained 0.6%. Markets are pricing in an 85% chance of a 25-basis-point hike in January, according to CME's FedWatch tool. At 08:20 a.m. ET, Dow E-minis were up 26 points, or 0.05%, and S&P 500 E-minis were up 12.75 points, or 0.17%. Nasdaq 100 E-minis were up 158.75 points, or 0.57%."
+      },
+      {
+       "time": "12/30",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12302026-12430367",
+       "fact": "AI stocks are rebounding this morning. The iShares Semiconductor ETF (SOXX) was up more than 1% in premarket trading. Shares of Anthropic (ANT) were up 2%. Shares of Palo Alto Networks (PANW), CrowdStrike (CRWD), Fortinet (FTNT) and Zscaler (ZS) were each up roughly 3%."
+      },
+      {
+       "time": "12/30",
+       "src": "Investopedia",
+       "u": "https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12302026-12430367",
+       "fact": "The yield on the 10-year Treasury note was at 5.09% recently, up from 5.07% at yesterday’s close. Gold futures were down 0.8% at $3,535 an ounce. The U.S. dollar index was recently at 106.94, its highest level since early 2025. WTI oil futures were recently down 2.3% at $77.10 per barrel, losing ground for the sixth consecutive session."
+      },
+      {
+       "time": "12/30",
+       "src": "Barchart",
+       "u": "https://www.barchart.com/story/news/9476823/sp-500-futures-tick-higher-with-fomc-minutes-in-focus",
+       "fact": "WTI crude slid over -2% on Wednesday as traders shrugged off a series of attacks on vessels in the Middle East and focused instead on an industry report pointing to a sizable build in U.S. crude inventories. Stockpiles increased by 8.5 million barrels last week, according to the American Petroleum Institute. Okta Inc. (OKTA) was up over +4% and CrowdStrike Holdings (CRWD) rising more than +3%. Economists forecast the December Chicago PMI figure at 56.2, compared with 57.4 in the previous month."
+      },
+      {
+       "time": "12/29",
+       "src": "Trading Economics",
+       "u": "https://tradingeconomics.com/united-states/api-crude-oil-stock-change/news/613359",
+       "fact": "US crude oil inventories jumped by 8.5 million barrels in the week ending December 25th, compared with a 2.5-million-barrel rise in the prior week and forecasts of a 2.1-million-barrel draw."
+      },
+      {
+       "time": "12/30",
+       "src": "Motley Fool via Yahoo Finance",
+       "u": "https://finance.yahoo.com/markets/stocks/articles/wednesday-fed-minutes-could-set-012002951.html",
+       "fact": "The dot plot revealed that nine members expect two more rate hikes in 2027, and eight expect three more. One outlier expects two rate cuts, and Chairman Kevin Warsh didn’t submit a projection. Financial markets are pricing in an 85% chance of a rate hike in January and a 64% chance of a second rate hike at the second meeting of the year in March."
+      },
+      {
+       "time": "12/09",
+       "src": "Federal Reserve",
+       "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+       "fact": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. The vote was 12-0."
+      },
+      {
+       "time": "12/09",
+       "src": "Federal Reserve",
+       "u": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+       "fact": "The median projection for the federal funds rate is 4.6% at the end of 2027, 4.1% at the end of 2026 and 3.4% in the longer run."
+      }
+     ]
+    }
+   ]
+  },
+  "mtd": {
+   "h": "December Is Now Slightly Higher: The S&P Is Up 0.7% and Five Sectors Are Down",
+   "d": "The S&P 500 is {{spx.mtd}} for December at {{spx.close}}, the Nasdaq {{ixic.mtd}} higher, and the TSX up {{tsx.mtd|abs}}; five of 11 sectors are lower, led by materials, staples and financials, while communications, technology, real estate, energy, industrials and utilities are up.",
+   "badges": [],
+   "c1": "<p>December has turned slightly positive: the S&amp;P 500 is {{spx.mtd}} for the month at {{spx.close}}, the Nasdaq {{ixic.mtd}} at {{ixic.close}}, the Russell 2000 {{rut.mtd|abs}} lower and the TSX {{tsx.mtd|abs}} higher at {{tsx.close|0}}. Five of 11 sectors are lower: materials {{xlb.mtd}} (XLB), staples {{xlp.mtd}} (XLP) and financials {{xlf.mtd}} (XLF) lead the decline, while communications {{xlc.mtd}} (XLC), technology {{xlk.mtd}} (XLK), real estate {{xlre.mtd}} (XLRE), energy {{xle.mtd}} (XLE), industrials {{xli.mtd}} (XLI) and utilities {{xlu.mtd}} (XLU) are the six higher. The month's best close was 7,430.93 on 12/24 and the S&amp;P is 0.51% below it; its lowest was 6,893.46 on 12/15 and the index is 7.25% above it. December has had 11 up sessions and nine down in 20. The equal-weight S&amp;P 500 is {{rsp.mtd}} against {{spy.mtd}} for SPY, so the average stock is behind. The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}, with 2s10s at 22bp against 19bp on 11/30. The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}}; gold is {{gold.mtd|abs}} lower on the February contract, Brent {{brent.mtd|abs}} lower, WTI {{wti.mtd|abs}} lower on the February contract and bitcoin {{btc.mtd|abs}} lower.</p>",
+   "c4": "<ul class='play'><li><b>Five of 11 sectors are lower.</b> Materials {{xlb.mtd}}, staples {{xlp.mtd}} and financials {{xlf.mtd}} lead the decline; communications {{xlc.mtd}}, technology {{xlk.mtd}}, real estate {{xlre.mtd}}, energy {{xle.mtd}}, industrials {{xli.mtd}} and utilities {{xlu.mtd}} are the six still up.</li><li><b>The 10-year is up {{tnx.mtd|abs}} to {{tnx.close}} and the 2-year up {{ust2.mtd|abs}} to {{ust2.close}}.</b> 2s10s is 22bp, 3bp steeper than 11/30, while the dollar is {{dxy.mtd|abs}} higher.</li><li><b>December's highest close was 7,430.93 on 12/24.</b> The index is 0.51% below it and {{spx.mtd}} for the month; gold is {{gold.mtd|abs}} lower, bitcoin {{btc.mtd|abs}} lower, Brent {{brent.mtd|abs}} lower and WTI {{wti.mtd|abs}} lower.</li></ul>",
+   "kpi": "auto",
+   "tbl": "auto",
+   "labels": "auto",
+   "data": "auto",
+   "chains": [
+    {
+     "t": "① December Is Slightly Higher and Five Sectors Are Down",
+     "steps": [
+      "The S&amp;P 500 is {{spx.mtd}} for December at {{spx.close}}, the Nasdaq {{ixic.mtd}} higher at {{ixic.close}}, the Russell 2000 {{rut.mtd|abs}} lower, and the TSX {{tsx.mtd|abs}} higher at {{tsx.close|0}}.",
+      "Five of 11 S&amp;P sectors are lower for December: materials {{xlb.mtd}}, staples {{xlp.mtd}} and financials {{xlf.mtd}} lead the decline, while communications {{xlc.mtd}}, technology {{xlk.mtd}}, real estate {{xlre.mtd}}, energy {{xle.mtd}}, industrials {{xli.mtd}} and utilities {{xlu.mtd}} are the six higher.",
+      "The S&amp;P 500's best close of the month was 7,430.93 on 12/24 and its lowest 6,893.46 on 12/15; it closed at {{spx.close}} on 12/29, 0.51% below the high and 7.25% above the low.",
+      "The average stock lagged: the equal-weight S&amp;P 500 (RSP) is {{rsp.mtd}} against {{spy.mtd}} for SPY this month.",
+      "In 20 December sessions the S&amp;P has risen 11 times and fallen nine; the best day was 12/17 and the worst 12/10."
+     ],
+     "d": "December is slightly higher for the S&P — five of 11 sectors are lower and materials, staples and financials lead the decline, while six sectors, including technology and communications, stand above their 11/30 bases.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,393.40 on 12/29, up 0.66% from its 11/30 level of 7,344.73."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history",
+       "fact": "The Nasdaq Composite closed at 24,936.33 on 12/29, up 1.87% from 24,479.21 on 11/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history",
+       "fact": "The Russell 2000 closed at 2,686.33 on 12/29, down 2.36% from 2,751.26 on 11/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history",
+       "fact": "The S&P/TSX Composite closed at 35,533.20 on 12/29, up 1.67% from 34,950.80 on 11/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history",
+       "fact": "The materials ETF (XLB) closed at $49.98, down 3.59% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLP/history",
+       "fact": "The staples ETF (XLP) closed at $89.24, down 2.16% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history",
+       "fact": "The financials ETF (XLF) closed at $55.97, down 1.58% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history",
+       "fact": "The communications ETF (XLC) closed at $116.02, up 6.19% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history",
+       "fact": "The technology ETF (XLK) closed at $166.30, up 2.75% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLRE/history",
+       "fact": "The real estate ETF (XLRE) closed at $44.87, up 2.70% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history",
+       "fact": "The energy ETF (XLE) closed at $63.11, up 1.43% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLI/history",
+       "fact": "The industrials ETF (XLI) closed at $169.13, up 1.31% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history",
+       "fact": "The utilities ETF (XLU) closed at $43.59, up 0.07% for December."
+      },
+      {
+       "time": "12/24 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,430.93 on 12/24, its highest close in December."
+      },
+      {
+       "time": "12/15 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 6,893.46 on 12/15, its lowest close in December; it closed at 7,393.40 on 12/29, 7.25% above that level."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RSP/history",
+       "fact": "The equal-weight S&P 500 ETF (RSP) closed at $217.38, down 0.15% for December."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SPY/history",
+       "fact": "SPY closed at $736.27, up 0.46% for December."
+      },
+      {
+       "time": "12/10 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,046.57 on 12/10, down 2.91% from 7,258.07 the day before, its worst session of December; it rose 3.19% on 12/17, its best."
+      }
+     ]
+    },
+    {
+     "t": "② December's Curve Steepened and the Dollar Did the Work",
+     "steps": [
+      "The 10-year is up {{tnx.mtd|abs}} at {{tnx.close}}, the 2-year up {{ust2.mtd|abs}} at {{ust2.close}} and the 30-year up {{ust30.mtd|abs}} at {{ust30.close}}.",
+      "2s10s is 22bp against 19bp on 11/30, 3bp steeper; 2s30s is 61bp against 57bp.",
+      "The dollar index is up {{dxy.mtd|abs}} at {{dxy.close}} while the S&amp;P is {{spx.mtd}} for the month.",
+      "The month's move is the 12/9 meeting repriced: a quarter-point hike, two more increases pencilled for 2027, and a dollar that has stayed bid since."
+     ],
+     "d": "December is a slightly higher curve and a stronger dollar: the 10-year added 14bp, the 2-year 11bp and the 30-year 15bp, while the dollar is up 2.27%.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+       "fact": "The 10-year Treasury par yield is 5.07% on 12/29, 14bp higher than 4.93% on 11/30; the 2-year is 4.85%, 11bp higher than 4.74%, and the 30-year is 5.46%, 15bp higher than 5.31%."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
+       "fact": "The dollar index closed at 106.81 on 12/29, up 2.27% from 104.436 on 11/30."
+      },
+      {
+       "time": "12/09",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+       "fact": "The Fed raised rates a quarter point on 12/9 and projected two more quarter-point increases for 2027."
+      }
+     ]
+    },
+    {
+     "t": "③ Gold and Oil Both Slid for December, and Bitcoin Stayed Down",
+     "steps": [
+      "Gold is {{gold.mtd|abs}} lower at {{gold.close}} on the February contract after falling {{gold.day|abs}} on 12/29.",
+      "Brent is {{brent.mtd|abs}} lower at {{brent.close}} against its 11/30 base of {{brent.mtdbase}}; WTI is {{wti.mtd|abs}} lower at {{wti.close}} against its February base of {{wti.mtdbase}}.",
+      "Bitcoin is {{btc.mtd|abs}} lower at {{btc.close}}.",
+      "The dollar is up {{dxy.mtd|abs}}: gold slipped {{gold.mtd|abs}} and bitcoin {{btc.mtd|abs}} even as the dollar rose."
+     ],
+     "d": "Gold is {{gold.mtd|abs}} lower for December at {{gold.close}} while Brent is {{brent.mtd|abs}} lower against its 11/30 base, WTI is {{wti.mtd|abs}} lower, and bitcoin is down {{btc.mtd|abs}} with the dollar up {{dxy.mtd|abs}}.",
+     "news": [
+      {
+       "time": "12/29 settle",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/GC=F/history",
+       "fact": "Gold settled at $3,564.20 on 12/29, down 1.08% from $3,603.10; it is down 2.77% from its 11/30 base of $3,665.70."
+      },
+      {
+       "time": "12/29 settle",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "Brent's February contract settled at $89.37, down 1.18% from its 11/30 base of $90.44."
+      },
+      {
+       "time": "12/29 settle",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "WTI's February contract settled at $78.93, down 3.06% from its 11/30 base of $81.42."
+      },
+      {
+       "time": "12/29 16:00 ET",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history",
+       "fact": "Bitcoin traded at $48,033.08, down 18.45% from its 11/30 level of $58,898.77."
+      }
+     ]
+    }
+   ]
+  },
+  "qtd": {
+   "h": "Q4 Is Still a Tech Drawdown, and Ten Sectors Still Stand",
+   "d": "The S&P 500 is {{spx.qtd|abs}} below its 9/30 base at {{spx.close}}, the Nasdaq {{ixic.qtd|abs}} lower; ten of 11 sectors are higher and only technology is {{xlk.qtd|abs}} lower.",
+   "badges": [],
+   "c1": "<p>Q4 is still a technology drawdown, but the average stock is holding up. The S&amp;P 500 is {{spx.qtd|abs}} below its 9/30 base at {{spx.close}}, the Nasdaq {{ixic.qtd|abs}} below at {{ixic.close}} and the Russell 2000 {{rut.qtd|abs}} lower; the TSX is {{tsx.qtd}} higher at {{tsx.close|0}}. Ten of 11 sectors are higher, led by staples {{xlp.qtd}} (XLP), utilities {{xlu.qtd}} (XLU) and real estate {{xlre.qtd}} (XLRE); technology {{xlk.qtd|abs}} lower (XLK) is the only one below its 9/30 base. The quarter's lowest close was 6,893.46 on 12/15, and the S&amp;P closed at {{spx.close}}, 7.25% above it. The 10-year is {{tnx.qtd|abs}} lower at {{tnx.close}}, the 2-year {{ust2.qtd|abs}} lower at {{ust2.close}} and the 30-year {{ust30.qtd|abs}} lower at {{ust30.close}}; 2s10s has flattened from 41bp to 22bp. The equal-weight S&amp;P is {{rsp.qtd}} for the quarter against {{spy.qtd}} for SPY: the drawdown is in the megacaps, not the average stock. Brent is {{brent.qtd}} on a roll-adjusted base and the only one of Brent, WTI, gold and bitcoin in the green; WTI is {{wti.qtd|abs}} lower, gold {{gold.qtd|abs}} lower, bitcoin {{btc.qtd|abs}} lower and the dollar index {{dxy.qtd|abs}} higher.</p>",
+   "c4": "<ul class='play'><li><b>Ten sectors are above their 9/30 levels.</b> Staples {{xlp.qtd}}, utilities {{xlu.qtd}} and real estate {{xlre.qtd}} lead; technology {{xlk.qtd|abs}} lower, the laggard, is the only one below.</li><li><b>The quarter's low was 6,893.46 on 12/15.</b> The S&amp;P closed at {{spx.close}}, 7.25% above it, with two sessions left in the quarter and the FOMC minutes due on 12/30.</li><li><b>The 10-year is {{tnx.qtd|abs}} lower and 2s10s is 22bp, 19bp flatter than 9/30.</b> The 30-year is {{ust30.qtd|abs}} lower and the 2-year {{ust2.qtd|abs}} lower.</li><li><b>The average stock is up for the quarter.</b> RSP {{rsp.qtd}} against {{spy.qtd}} for SPY.</li></ul>",
+   "kpi": "auto",
+   "tbl": "auto",
+   "labels": "auto",
+   "data": "auto",
+   "chains": [
+    {
+     "t": "① Q4 Is a Tech Drawdown, and Ten Sectors Still Stand",
+     "steps": [
+      "The S&amp;P 500 is {{spx.qtd|abs}} below its 9/30 base at {{spx.close}}, the Nasdaq {{ixic.qtd|abs}} below at {{ixic.close}} and the Russell 2000 {{rut.qtd|abs}} lower; the TSX is {{tsx.qtd}} higher at {{tsx.close|0}}.",
+      "Technology is {{xlk.qtd|abs}} lower (XLK {{xlk.close}}), the only sector below its 9/30 base; ten of 11 sectors are higher.",
+      "Staples {{xlp.qtd}} (XLP {{xlp.close}}), utilities {{xlu.qtd}} (XLU {{xlu.close}}), real estate {{xlre.qtd}} (XLRE {{xlre.close}}), consumer discretionary {{xly.qtd}} (XLY {{xly.close}}), health {{xlv.qtd}} (XLV {{xlv.close}}), financials {{xlf.qtd}} (XLF {{xlf.close}}), communications {{xlc.qtd}} (XLC {{xlc.close}}), materials {{xlb.qtd}} (XLB {{xlb.close}}), energy {{xle.qtd}} (XLE {{xle.close}}) and industrials {{xli.qtd}} (XLI {{xli.close}}) are the ten that remain up.",
+      "The quarter's lowest close was 6,893.46 on 12/15; the S&amp;P closed at {{spx.close}}, 7.25% above it.",
+      "The equal-weight S&amp;P 500 is {{rsp.qtd}} for the quarter against {{spy.qtd}} for SPY — the average stock is up while the index is down.",
+      "The quarter has two sessions left; the 12/30 FOMC minutes are the last scheduled test."
+     ],
+     "d": "The quarter's damage is still technology's — the only sector below its 9/30 base — but ten sectors are up and the S&P has climbed 7.25% above its 12/15 low.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,393.40, down 3.37% from its 9/30 level of 7,651.54."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history",
+       "fact": "The Nasdaq Composite closed at 24,936.33, down 7.17% from 26,861.06 on 9/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history",
+       "fact": "The Russell 2000 closed at 2,686.33, down 3.95% from 2,796.86 on 9/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history",
+       "fact": "The S&P/TSX Composite closed at 35,533.20, up 0.84% from 35,235.90 on 9/30."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history",
+       "fact": "The technology ETF (XLK) closed at $166.30, down 15.04% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history",
+       "fact": "The energy ETF (XLE) closed at $63.11, up 2.62% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLI/history",
+       "fact": "The industrials ETF (XLI) closed at $169.13, up 1.29% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history",
+       "fact": "The utilities ETF (XLU) closed at $43.59, up 10.52% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLP/history",
+       "fact": "The staples ETF (XLP) closed at $89.24, up 10.72% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLY/history",
+       "fact": "The consumer discretionary ETF (XLY) closed at $118.42, up 8.80% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLRE/history",
+       "fact": "The real estate ETF (XLRE) closed at $44.87, up 9.68% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLV/history",
+       "fact": "The health ETF (XLV) closed at $181.71, up 7.89% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history",
+       "fact": "The communications ETF (XLC) closed at $116.02, up 4.55% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history",
+       "fact": "The financials ETF (XLF) closed at $55.97, up 4.81% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLB/history",
+       "fact": "The materials ETF (XLB) closed at $49.98, up 2.63% for the quarter."
+      },
+      {
+       "time": "12/15 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 6,893.46 on 12/15, its lowest close of the quarter; it closed at 7,393.40 on 12/29, 7.25% above that level."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/RSP/history",
+       "fact": "The equal-weight S&P 500 ETF (RSP) closed at $217.38, up 4.50% for the quarter."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/SPY/history",
+       "fact": "SPY closed at $736.27, down 3.46% for the quarter."
+      },
+      {
+       "time": "12/30",
+       "src": "Federal Reserve",
+       "u": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+       "fact": "The Federal Reserve’s December calendar lists the FOMC minutes for its December 8-9 meeting for release on 12/30 at 2:00 p.m. ET."
+      }
+     ]
+    },
+    {
+     "t": "② Q4's Bond Rally Left the Curve Flatter",
+     "steps": [
+      "The 10-year is {{tnx.qtd|abs}} lower at {{tnx.close}}, the 30-year {{ust30.qtd|abs}} lower at {{ust30.close}} and the 2-year {{ust2.qtd|abs}} lower at {{ust2.close}}.",
+      "2s10s has flattened from 41bp to 22bp and 2s30s from 76bp to 61bp.",
+      "The long end paid the most: 22bp at the 10-year and 18bp at the 30-year against 3bp at the 2-year.",
+      "No meeting is left in the quarter: the 12/30 minutes and the 2027 dot path are the only policy signals before January."
+     ],
+     "d": "The quarter's bond rally was a long-end move: the 10-year is down {{tnx.qtd|abs}} and the 2-year down {{ust2.qtd|abs}}, leaving 2s10s 19bp flatter.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+       "fact": "The 10-year Treasury par yield is 5.07% on 12/29, 22bp lower than 5.29% on 9/30; the 2-year is 4.85%, 3bp lower than 4.88%, and the 30-year is 5.46%, 18bp lower than 5.64%."
+      },
+      {
+       "time": "12/09",
+       "src": "Reuters",
+       "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+       "fact": "The Fed raised rates a quarter point on 12/9; its minutes are due on 12/30."
+      }
+     ]
+    },
+    {
+     "t": "③ Brent Is the Only One of the Four Up for Q4",
+     "steps": [
+      "Brent is {{brent.qtd}} on a roll-adjusted base at {{brent.close}}; WTI is {{wti.qtd|abs}} lower at {{wti.close}}.",
+      "Gold is {{gold.qtd|abs}} lower at {{gold.close}} on the February contract, and bitcoin {{btc.qtd|abs}} lower at {{btc.close}}.",
+      "The dollar index is {{dxy.qtd|abs}} higher at {{dxy.close}}.",
+      "The quarter's Brent base was rolled twice: December settled at $117.64 on 10/30, January at $95.66 on 11/30, and February, the front month now, at {{brent.close}} on 12/29."
+     ],
+     "d": "Brent is the only one of the four in the green for Q4: WTI 9.83% lower, gold 15.48% lower and bitcoin 42.51% lower, with the dollar 5.28% higher.",
+     "news": [
+      {
+       "time": "12/29 settle",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "Brent's February contract settled at $89.37, up 0.01% from the quarter's roll-adjusted 9/30 base of $89.36."
+      },
+      {
+       "time": "12/29 settle",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "WTI's February contract settled at $78.93, down 9.83% from the quarter's roll-adjusted base of $87.53."
+      },
+      {
+       "time": "12/29 settle",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/GC=F/history",
+       "fact": "The February COMEX gold contract settled at $3,564.20, down 15.48% from the quarter's roll-adjusted base of $4,217.01."
+      },
+      {
+       "time": "12/29 16:00 ET",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history",
+       "fact": "Bitcoin traded at $48,033.08, down 42.51% from its 9/30 level of $83,553.85."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
+       "fact": "The dollar index closed at 106.81, up 5.28% for the quarter."
+      },
+      {
+       "time": "10/30",
+       "src": "CNBC (Reuters)",
+       "u": "https://www.cnbc.com/2026/10/30/oil-rises-on-supply-concerns-as-houthis-attack-saudi-arabia.html",
+       "fact": "December Brent settled at $117.64 on 10/30 and the January contract at $113.43 that day."
+      },
+      {
+       "time": "11/30",
+       "src": "Reuters via CNA",
+       "u": "https://www.channelnewsasia.com/business/oil-falls-and-marks-first-monthly-loss-june-middle-east-exports-6591711",
+       "fact": "The January Brent contract expired at $95.66 on 11/30; the February contract settled at $90.44."
+      }
+     ]
+    }
+   ]
+  },
+  "ytd": {
+   "h": "Energy Still Leads, and Toronto Beat New York",
+   "d": "The S&P 500 is {{spx.ytd}} for the year, the TSX {{tsx.ytd}} and the Russell 2000 {{rut.ytd}}; energy {{xle.ytd}} leads and communications {{xlc.ytd}} is the worst sector.",
+   "badges": [],
+   "c1": "<p>2026 is still a positive year for the S&amp;P 500, the Nasdaq, the Russell 2000 and the TSX. The S&amp;P 500 is {{spx.ytd|abs}} higher at {{spx.close}} after peaking at +14.22% on 10/6, keeping about half of the year's best gain; the Nasdaq is {{ixic.ytd|abs}} higher, the Russell 2000 {{rut.ytd|abs}} higher and the TSX {{tsx.ytd|abs}} higher, the best of the four. Seven sectors are ahead of the index, led by energy {{xle.ytd}} (XLE), health {{xlv.ytd}} (XLV) and technology {{xlk.ytd}} (XLK); communications {{xlc.ytd}} (XLC) is the worst, and consumer discretionary {{xly.ytd}} (XLY), financials {{xlf.ytd}} (XLF) and utilities {{xlu.ytd}} (XLU) are also below the index. The 10-year is up {{tnx.ytd|abs}} at {{tnx.close}}, the 30-year up {{ust30.ytd|abs}} and the 2-year up {{ust2.ytd|abs}}; 2s10s has flattened from 71bp to 22bp. Gold is {{gold.ytd|abs}} lower at {{gold.close}} and bitcoin {{btc.ytd|abs}} lower, while Brent is up {{brent.ytd|abs}} and WTI up {{wti.ytd|abs}}; the dollar index is up {{dxy.ytd|abs}}.</p>",
+   "c4": "<ul class='play'><li><b>Energy is still the year's leader.</b> {{xle.ytd}} for the year, far ahead of the index, with health {{xlv.ytd}} and technology {{xlk.ytd}} next.</li><li><b>The Nasdaq is {{ixic.ytd}} for 2026 and 9.65% below its 10/6 record of 27,599.79.</b> The TSX at {{tsx.ytd}} is the best of the four.</li><li><b>The 2-year is up {{ust2.ytd|abs}}.</b> That is the year's tightening bill; the 10-year added {{tnx.ytd|abs}} and the 30-year {{ust30.ytd|abs}}.</li><li><b>Gold and bitcoin failed as hedges.</b> They are {{gold.ytd|abs}} and {{btc.ytd|abs}} lower while the index is up {{spx.ytd|abs}}.</li></ul>",
+   "kpi": "auto",
+   "tbl": "auto",
+   "labels": "auto",
+   "data": "auto",
+   "chains": [
+    {
+     "t": "① Energy Still Leads, and the Year Is Still Positive",
+     "steps": [
+      "The S&amp;P is {{spx.ytd|abs}} higher for the year; it peaked at +14.22% on 10/6 and has kept about half of that gain.",
+      "Seven sectors are ahead of the index, led by energy {{xle.ytd}} (XLE), health {{xlv.ytd}} (XLV) and technology {{xlk.ytd}} (XLK).",
+      "Communications {{xlc.ytd}} (XLC) is the biggest loser; consumer discretionary {{xly.ytd}} (XLY), financials {{xlf.ytd}} (XLF) and utilities {{xlu.ytd}} (XLU) are also below the line.",
+      "The Nasdaq is {{ixic.ytd}} for the year and 9.65% below its 10/6 record of 27,599.79; the Russell 2000 is {{rut.ytd|abs}} higher and the TSX {{tsx.ytd|abs}} higher, the best of the four."
+     ],
+     "d": "Energy, not AI, still leads the year: the S&P has kept about half of its best gain, and energy, health and technology are all well ahead of the index.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
+       "fact": "The S&P 500 closed at 7,393.40, up 8.00% from its 2025 close of 6,845.50, after peaking at 7,818.93 on 10/6."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EIXIC/history",
+       "fact": "The Nasdaq Composite closed at 24,936.33, up 7.29% this year and 9.65% below its 10/6 record of 27,599.79."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLE/history",
+       "fact": "The energy ETF (XLE) closed at $63.11, up 41.15% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLK/history",
+       "fact": "The technology ETF (XLK) closed at $166.30, up 15.51% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLV/history",
+       "fact": "The health ETF (XLV) closed at $181.71, up 17.38% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLC/history",
+       "fact": "The communications ETF (XLC) closed at $116.02, down 1.44% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLY/history",
+       "fact": "The consumer discretionary ETF (XLY) closed at $118.42, down 0.83% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLF/history",
+       "fact": "The financials ETF (XLF) closed at $55.97, up 2.19% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/XLU/history",
+       "fact": "The utilities ETF (XLU) closed at $43.59, up 2.11% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5EGSPTSE/history",
+       "fact": "The S&P/TSX Composite closed at 35,533.20, up 12.05% this year."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/%5ERUT/history",
+       "fact": "The Russell 2000 closed at 2,686.33, up 8.24% this year."
+      }
+     ]
+    },
+    {
+     "t": "② The Year's Bill Is at the Front End",
+     "steps": [
+      "The 10-year is up {{tnx.ytd|abs}} at {{tnx.close}}, the 30-year up {{ust30.ytd|abs}} at {{ust30.close}} and the 2-year up {{ust2.ytd|abs}} at {{ust2.close}}.",
+      "2s10s has flattened from 71bp to 22bp and 2s30s from 137bp to 61bp.",
+      "The 2-year's {{ust2.ytd|abs}} is the year's tightening bill; the long end added {{ust30.ytd|abs}} at the 30-year and {{tnx.ytd|abs}} at the 10-year.",
+      "The Fed has no more meetings in 2026: its next policy signal is the 12/30 minutes, and the 2027 dots point to two more quarter-point increases."
+     ],
+     "d": "The year's rate move is a front-end story: {{ust2.ytd|abs}} at the 2-year against {{tnx.ytd|abs}} at the 10-year, and a curve 49bp flatter.",
+     "news": [
+      {
+       "time": "12/29 close",
+       "src": "U.S. Treasury",
+       "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+       "fact": "The 10-year Treasury par yield is 5.07%, 89bp higher than its 4.18% base; the 2-year is 4.85%, 138bp higher than 3.47%, and the 30-year is 5.46%, 62bp higher than 4.84%."
+      },
+      {
+       "time": "12/09",
+       "src": "Fortune via Yahoo Finance",
+       "u": "https://finance.yahoo.com/economy/policy/articles/instant-view-fed-unanimously-raises-191427709.html",
+       "fact": "The 12/9 meeting was the Fed’s last of 2026, and its projections showed two more quarter-point hikes in 2027."
+      }
+     ]
+    },
+    {
+     "t": "③ Gold and Crypto Bled, Oil Held",
+     "steps": [
+      "Gold is {{gold.ytd|abs}} lower at {{gold.close}} on the February contract, and bitcoin {{btc.ytd|abs}} lower at {{btc.close}}.",
+      "Brent is up {{brent.ytd|abs}} at {{brent.close}} on a roll-adjusted base, and WTI up {{wti.ytd|abs}} at {{wti.close}}.",
+      "The dollar index is up {{dxy.ytd|abs}} at {{dxy.close}}.",
+      "From its 28 January spot record of $5,307 an ounce, gold has fallen about 33%; bitcoin is more than 60% below its October 2025 peak."
+     ],
+     "d": "The hedges failed: gold is {{gold.ytd|abs}} lower and bitcoin {{btc.ytd|abs}} lower while the dollar rose {{dxy.ytd|abs}}, even as both crude benchmarks sit far above their 2025 closes.",
+     "news": [
+      {
+       "time": "12/29 settle",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/GC=F/history",
+       "fact": "The February COMEX gold contract settled at $3,564.20, down 18.49% from its 2025 close of $4,372.53."
+      },
+      {
+       "time": "12/29 16:00 ET",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BTC-USD/history",
+       "fact": "Bitcoin traded at $48,033.08, down 45.11% from its 2025 close of $87,508.83."
+      },
+      {
+       "time": "12/29 settle",
+       "src": "CNBC",
+       "u": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+       "fact": "Brent's February contract settled at $89.37, up 55.35% from the 2025 roll-adjusted close of $57.53; WTI settled at $78.93, up 37.46% from $57.42."
+      },
+      {
+       "time": "12/29 close",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/DX-Y.NYB/history",
+       "fact": "The dollar index closed at 106.81, up 8.68% this year."
+      },
+      {
+       "time": "01/28",
+       "src": "World Gold Council",
+       "u": "https://gold.org/goldhub/research/gold-market-commentary-january-2026",
+       "fact": "Gold set a record high of $5,307 an ounce on 28 January 2026, and closed the month at $4,982."
+      },
+      {
+       "time": "10/05/2025",
+       "src": "Reuters",
+       "u": "https://www.reuters.com/world/asia-pacific/bitcoin-hits-all-time-high-above-125000-2025-10-05",
+       "fact": "Bitcoin hit a record high above $125,000 on 5 October 2025, trading at $125,245.57."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "HEAT": "auto"
+}
