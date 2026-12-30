@@ -58,7 +58,7 @@
    "labels": "auto",
    "data": "auto",
    "earnings": [],
-   "speak": "Futures are up about {{pm.es|abs|1}}, chips rebounding and crude sliding. The test is the Fed minutes at 2:00: January is priced near 85%, and any hint of a pause is the surprise. The line is 7,400, the S&amp;P's 200-day: a close above it would take Tuesday's death-cross signal off the table.",
+   "speak": "Futures are flat, the S&amp;P contract {{pm.es|abs|2}} lower, chips rebounding and crude sliding. The test is the Fed minutes at 2:00: January is priced near 85%, and any hint of a pause is the surprise. The line is 7,400, the S&amp;P's 200-day: a close above it would take Tuesday's death-cross signal off the table.",
    "overseas": false,
    "calendar": [
     {

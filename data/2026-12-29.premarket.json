@@ -2,8 +2,8 @@
   "closeDate": "2026-12-29",
   "briefFor": "2026-12-30",
   "mode": "daily",
-  "asOf": "2026-12-30T14:35:54.765Z",
-  "asOfET": "2026-12-30 09:35",
+  "asOf": "2026-12-30T14:47:10.721Z",
+  "asOfET": "2026-12-30 09:47",
   "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
   "futures": [
     {
@@ -11,36 +11,36 @@
       "name": "S&P 500 fut",
       "sym": "ES=F",
       "group": "na",
-      "last": 7463.25,
+      "last": 7451.75,
       "ref": 7455,
       "refDate": "2026-12-29",
-      "chg": 8.25,
-      "pct": 0.11,
-      "time": "12/30, 09:04"
+      "chg": -3.25,
+      "pct": -0.04,
+      "time": "12/30, 09:37"
     },
     {
       "id": "nq",
       "name": "Nasdaq 100 fut",
       "sym": "NQ=F",
       "group": "na",
-      "last": 28130.75,
+      "last": 28031,
       "ref": 28020.75,
       "refDate": "2026-12-29",
-      "chg": 110,
-      "pct": 0.39,
-      "time": "12/30, 09:25"
+      "chg": 10.25,
+      "pct": 0.04,
+      "time": "12/30, 09:37"
     },
     {
       "id": "rty",
       "name": "Russell 2000 fut",
       "sym": "RTY=F",
       "group": "na",
-      "last": 2706.2,
+      "last": 2700.9,
       "ref": 2704.9,
       "refDate": "2026-12-29",
-      "chg": 1.3,
-      "pct": 0.05,
-      "time": "12/30, 09:25"
+      "chg": -4,
+      "pct": -0.15,
+      "time": "12/30, 09:37"
     },
     {
       "id": "zn",
@@ -48,84 +48,84 @@
       "sym": "ZN=F",
       "group": "cross",
       "note": "price; up = yields down",
-      "last": 105.625,
+      "last": 105.78125,
       "ref": 105.7031,
       "refDate": "2026-12-29",
-      "chg": -0.0781,
-      "pct": -0.07,
-      "time": "12/30, 09:25"
+      "chg": 0.0781,
+      "pct": 0.07,
+      "time": "12/30, 09:37"
     },
     {
       "id": "cl",
       "name": "WTI",
       "sym": "CL=F",
       "group": "cross",
-      "last": 77.29,
+      "last": 76.78,
       "ref": 78.93,
       "refDate": "2026-12-29",
-      "chg": -1.64,
-      "pct": -2.08,
-      "time": "12/30, 09:25"
+      "chg": -2.15,
+      "pct": -2.72,
+      "time": "12/30, 09:37"
     },
     {
       "id": "gc",
       "name": "Gold",
       "sym": "GC=F",
       "group": "cross",
-      "last": 3554.8,
+      "last": 3555.6,
       "ref": 3564.2,
       "refDate": "2026-12-29",
-      "chg": -9.4,
-      "pct": -0.26,
-      "time": "12/30, 09:25"
+      "chg": -8.6,
+      "pct": -0.24,
+      "time": "12/30, 09:37"
     },
     {
       "id": "usdcad",
       "name": "USD/CAD",
       "sym": "CAD=X",
       "group": "cross",
-      "last": 1.4418,
+      "last": 1.442,
       "ref": 1.4349,
       "refDate": "2026-12-29",
-      "chg": 0.0069,
-      "pct": 0.48,
-      "time": "12/30, 09:35"
+      "chg": 0.0071,
+      "pct": 0.49,
+      "time": "12/30, 09:47"
     },
     {
       "id": "dxy",
       "name": "DXY",
       "sym": "DX-Y.NYB",
       "group": "cross",
-      "last": 106.902,
+      "last": 106.792,
       "ref": 106.81,
       "refDate": "2026-12-29",
-      "chg": 0.092,
-      "pct": 0.09,
-      "time": "12/30, 09:25"
+      "chg": -0.018,
+      "pct": -0.02,
+      "time": "12/30, 09:37"
     },
     {
       "id": "bz",
       "name": "Brent",
       "sym": "BZ=F",
       "group": "other",
-      "last": 85.33,
+      "last": 84.98,
       "ref": 87.18,
       "refDate": "2026-12-29",
-      "chg": -1.85,
-      "pct": -2.12,
-      "time": "12/30, 09:04"
+      "chg": -2.2,
+      "pct": -2.52,
+      "time": "12/30, 09:36"
     },
     {
       "id": "btc",
       "name": "Bitcoin",
       "sym": "BTC-USD",
       "group": "other",
-      "last": 48846.18,
+      "last": 48837.64,
       "ref": 48033.0781,
       "refDate": "2026-12-29",
-      "chg": 813.1019,
-      "pct": 1.69,
-      "time": "12/30, 09:35"
+      "chg": 804.5619,
+      "pct": 1.68,
+      "time": "12/30, 09:47"
     }
   ],
   "overnight": [
@@ -178,11 +178,11 @@
       "name": "Euro Stoxx 50",
       "region": "Europe",
       "date": "2026-12-30",
-      "last": 6316.69,
+      "last": 6317.31,
       "prev": 6296.8799,
-      "pct": 0.31,
+      "pct": 0.32,
       "state": "trading",
-      "time": "12/30, 09:20"
+      "time": "12/30, 09:32"
     },
     {
       "id": "dax",
@@ -193,18 +193,18 @@
       "prev": 26493.6406,
       "pct": 0.35,
       "state": "trading",
-      "time": "12/30, 09:20"
+      "time": "12/30, 09:32"
     },
     {
       "id": "ftse",
       "name": "FTSE 100",
       "region": "Europe",
       "date": "2026-12-30",
-      "last": 10958.7,
+      "last": 10966.02,
       "prev": 10945.5,
-      "pct": 0.12,
+      "pct": 0.19,
       "state": "trading",
-      "time": "12/30, 09:20"
+      "time": "12/30, 09:32"
     }
   ],
   "fed": {
@@ -223,8 +223,8 @@
       {
         "month": "2027-01",
         "sym": "ZQF27.CBT",
-        "price": 95.83,
-        "implied": 4.17,
+        "price": 95.835,
+        "implied": 4.165,
         "dayBp": 0,
         "vsEffrBp": 3
       },
@@ -247,26 +247,26 @@
       {
         "month": "2027-04",
         "sym": "ZQJ27.CBT",
-        "price": 95.455,
-        "implied": 4.545,
+        "price": 95.46,
+        "implied": 4.54,
         "dayBp": 0,
-        "vsEffrBp": 41
+        "vsEffrBp": 40
       },
       {
         "month": "2027-05",
         "sym": "ZQK27.CBT",
-        "price": 95.37,
-        "implied": 4.63,
-        "dayBp": 0,
-        "vsEffrBp": 49
+        "price": 95.38,
+        "implied": 4.62,
+        "dayBp": -1,
+        "vsEffrBp": 48
       },
       {
         "month": "2027-06",
         "sym": "ZQM27.CBT",
-        "price": 95.3,
-        "implied": 4.7,
-        "dayBp": 0,
-        "vsEffrBp": 56
+        "price": 95.31,
+        "implied": 4.69,
+        "dayBp": -1,
+        "vsEffrBp": 55
       }
     ]
   }
