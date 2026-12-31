@@ -70,16 +70,18 @@ export const FRED = [
 
 // 盘前（premarket.mjs）。group：na = 北美股指期货（Outlook 主表）；cross = 利率/汇率/商品（TSX 的盘前读数也靠它们）；
 // other = 默认折叠。Dow 不看（用户要求）。TSX 60 期货（SXF，蒙特利尔交易所）Yahoo 无数据。
+// root/exch = 月份合约代码的前缀与交易所后缀（如 BZ + H27 + .NYM = 2027 年 3 月 Brent），
+// premarket.mjs 用它找报价当下真正跟踪的月份合约的上一结算（换月次日 ref 不能拿连续序列里旧合约的 bar）。
 export const FUTURES = [
-  { id: "es", sym: "ES=F", name: "S&P 500 fut", group: "na" },
-  { id: "nq", sym: "NQ=F", name: "Nasdaq 100 fut", group: "na" },
-  { id: "rty", sym: "RTY=F", name: "Russell 2000 fut", group: "na" },
-  { id: "zn", sym: "ZN=F", name: "10Y note fut", group: "cross", note: "price; up = yields down" },
-  { id: "cl", sym: "CL=F", name: "WTI", group: "cross" },
-  { id: "gc", sym: "GC=F", name: "Gold", group: "cross" },
+  { id: "es", sym: "ES=F", root: "ES", exch: "CME", name: "S&P 500 fut", group: "na" },
+  { id: "nq", sym: "NQ=F", root: "NQ", exch: "CME", name: "Nasdaq 100 fut", group: "na" },
+  { id: "rty", sym: "RTY=F", root: "RTY", exch: "CME", name: "Russell 2000 fut", group: "na" },
+  { id: "zn", sym: "ZN=F", root: "ZN", exch: "CBT", name: "10Y note fut", group: "cross", note: "price; up = yields down" },
+  { id: "cl", sym: "CL=F", root: "CL", exch: "NYM", name: "WTI", group: "cross" },
+  { id: "gc", sym: "GC=F", root: "GC", exch: "CMX", name: "Gold", group: "cross" },
   { id: "usdcad", sym: "CAD=X", name: "USD/CAD", group: "cross" },
   { id: "dxy", sym: "DX-Y.NYB", name: "DXY", group: "cross" },
-  { id: "bz", sym: "BZ=F", name: "Brent", group: "other" },
+  { id: "bz", sym: "BZ=F", root: "BZ", exch: "NYM", name: "Brent", group: "other" },
   { id: "btc", sym: "BTC-USD", name: "Bitcoin", group: "other" },
 ];
 export const OVERNIGHT = [

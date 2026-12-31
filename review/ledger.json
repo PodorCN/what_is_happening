@@ -5006,6 +5006,124 @@
    "note": "备查（已核，不记 finding）：calendar=[] 正确——DOL 初请与 EIA 天然气储量均提前到 12/23 公布（DOL publication schedule 12/23 例外；EIA WNGSR 12/23 12:00），12/24 联邦机构关闭、无 tier1/2 数据；core PCE m/m 0.2% 与 Reuters fact 一致；10Y 12 月最高收盘 5.08% on 12/3 已与 U.S. Treasury CSV 核对；lint 0 ERROR/0 WARN；print 1 页；verify 通过。",
    "fixedAt": "2026-12-24T11:03:31.700Z",
    "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1-F6（改 drafts/2026-12-23.json；premarket 06:02 ET 刷新，Futures 仍 up 0.2% 与 speak 一致；fill → print → lint 0 error / 0 warning → build-shell → verify 通过，print 1 页）：F1 补齐 writer 未完成的收尾（drafts/data/premarket/snapshots/index.html/print/review 入库并 push）；F2+F3 today ⑤ news[0].fact 补来源首句 led by financials and metal mining shares、minutes supported expectations the bank would pause its rate hikes、70% chance on hold at 2.75% in January 与 Desjardins appear ready to return to the sidelines；F4 today ④ step2 Factors were mixed → Factor ETFs rose（四个全正，改写并列句）；F5 today ④ news 补 NYSE holiday calendar（12/24 early close 1:00 p.m. ET）与 SIFMA（2:00 p.m. ET）两条；F6 today ① news 补 12/22 Nvidia Yahoo history fact（closed $134.93, down 4.60% from $141.44）。"
+  },
+  {
+   "date": "2026-12-30",
+   "reviewedAt": "2026-12-31T05:45:00-05:00",
+   "verdict": "REVISE",
+   "rounds": [
+    {
+     "round": 1,
+     "verdict": "REVISE",
+     "findings": [
+      {
+       "id": "F1",
+       "severity": "major",
+       "category": "方向/符号",
+       "symptom": "today ③ steps[3] 写 `against {{spx.qtd|abs}} for the S&amp;P`，抹掉负号且子句无 lower/down，成品渲染为 \"and +0.24% in Q4 against 4.18% for the S&P\"，把标普 500 Q4 的 −4.18% 写成 +4.18%。",
+       "evidence": "drafts/2026-12-30.json L296（P.today.chains[2].steps[3]；渲染至 snapshots/2026-12-30.json）；data/2026-12-30.json computed.spx.qtdPct = −4.18。",
+       "rule": "将 {{spx.qtd|abs}} 改为 {{spx.qtd}}（输出 against -4.18% for the S&P）。"
+      },
+      {
+       "id": "F2",
+       "severity": "major",
+       "category": "取数",
+       "symptom": "换月合约混用：ICE 2027 年 2 月 Brent 12/30 到期结算 $87.03，新前月 3 月（BZH27.NYM）12/30 结算 $84.32；premarket 在 meta.fulldayChange 缺失时回退用旧二月结算 87.03 作 ref，得失真 +2.14%（同合约 88.89/84.32−1 = +5.42%），正文 'Brent 2.1% higher at $88.89'。",
+       "evidence": "data/2026-12-30.premarket.json futures[id=bz]；drafts P.today.chains[4].steps[1] 及 news[0]/[1]/[3]；Yahoo BZ=F 12/30=87.03 vs BZH27.NYM 12/30=84.32（BZ=F 与 BZH27 12/31 同报 88.90，BZG27 无 12/31 bar）；CNBC 2:30 ET '+4.3% at $87.88' 对应 3 月合约（87.88/84.32−1=+4.22%）。",
+       "rule": "06:00 刷新时 bz 用 3 月合约 12/30 结算 $84.32 作 ref；修 scripts/premarket.mjs：fulldayChange 缺失时用报价实际跟踪的月份合约（候选月份中与连续序列尾 bar 同日同价者）的 closeDate 收市价做 ref；chains[4].steps[1] 标 March Brent，steps[0]/news[0] 标 Feb 于 12/30 到期，news[1]/news[3] 标 March。"
+      },
+      {
+       "id": "F3",
+       "severity": "major",
+       "category": "遗漏事件",
+       "symptom": "漏掉 2026-12-31（周四）美国债市 2:00 p.m. ET 提前收市：SIFMA 官方 2026-12-11 公告推荐；草稿自引 stocktitan 也列 'Bonds (SIFMA recommendation) | Early close at 2 p.m.'，但 calendar/c4/chains[4] 只提周五元旦休市。",
+       "evidence": "P.today.calendar、c4、chains[4].steps[3]、news[7]；SIFMA 官方页 'SIFMA recommends an early close at 2:00 p.m. EST on Thursday, December 31, 2026'（2026-12-11）。",
+       "rule": "在 calendar 或 chains[4].steps[3]/c4/news[7].fact 补 14:00 ET SIFMA 美债/信用债提前收市及午后流动性变薄提示，挂官方 SIFMA URL。"
+      },
+      {
+       "id": "F4",
+       "severity": "major",
+       "category": "引用/数字",
+       "symptom": "① chains[0].news[10] 引 mcall.com（AP 旧稿 'Roughly 92% … were in the red'，无 86%）支撑 '86% of stocks closed lower'（86% 出自 AP 4:19 PM 收盘稿）。② chains[3] 网络安全涨幅沿用午后旧稿，与收盘差 0.3–0.9pp：CRWD 3.1%（实收 +3.41%）、PANW 2.6%（3.00%）、FTNT 2.4%（3.27%）、AKAM 3%（2.72%）。",
+       "evidence": "P.today.chains[0].news[10]/[15]、chains[3].steps[2]/d/news[7]；Yahoo 收盘 CRWD 272.10 vs 263.13 (+3.41%)、PANW 522.92 vs 507.71 (+3.00%)、FTNT 214.82 vs 208.01 (+3.27%)、AKAM 125.32 vs 122.00 (+2.72%)。",
+       "rule": "URL 换 AP 4:19 PM 收盘稿 apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad；steps[2]/d/news[7].fact 改收盘口径（3.4% / 3.0% / 3.3% / 2.7%）。"
+      },
+      {
+       "id": "F5",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "today ③ news[3..6] 的 RY/TD/CNQ/ENB 挂美股代码 Yahoo history（如 /quote/RY/history 为 USD），与 C$ 事实不符。",
+       "evidence": "P.today.chains[2].news[3..6].u。",
+       "rule": "改为 RY.TO、TD.TO、CNQ.TO、ENB.TO。"
+      },
+      {
+       "id": "F6",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "mtd/qtd/ytd chains[2] 的 ryzm.app 页内无 90.44/81.42/89.36/87.53/57.53/57.42 任一基期值，且属小型聚合站。",
+       "evidence": "P.mtd.chains[2].news[1..2]、P.qtd.chains[2].news[0..1]、P.ytd.chains[2].news[2]。",
+       "rule": "12/30 结算改挂 Yahoo 数据页（BZ=F / CL=F history）；自算基期只留在 data/foot。"
+      },
+      {
+       "id": "F7",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "窗口档 BTC news time '12/30 16:00 ET' 有误：Yahoo BTC-USD 1h K 线 16:00 ET 收 $48,245.66，$49,938.20 是 UTC 日线收盘（~19:00 ET）。",
+       "evidence": "P.mtd.chains[2].news[3]、P.qtd.chains[2].news[3]、P.ytd.chains[2].news[1]。",
+       "rule": "改标 '12/30 UTC close'。"
+      },
+      {
+       "id": "F8",
+       "severity": "minor",
+       "category": "数字",
+       "symptom": "ytd ① news[0].fact 写 'the 30-year is 5.47%, 62bp higher than 4.84%'，实算 63bp。",
+       "evidence": "P.ytd.chains[1].news[0].fact；steps/AUTO 已写 63bp。",
+       "rule": "改为 63bp。"
+      },
+      {
+       "id": "F9",
+       "severity": "minor",
+       "category": "渲染",
+       "symptom": "mtd/qtd/ytd 的 chains[0] 缺 \"main\": 1（12/23 有），页面不显示 MAIN 徽章。",
+       "evidence": "P.mtd.chains[0].main / P.qtd.chains[0].main / P.ytd.chains[0].main 为 undefined。",
+       "rule": "三档 chains[0] 补 \"main\": 1。"
+      },
+      {
+       "id": "F10",
+       "severity": "minor",
+       "category": "引用",
+       "symptom": "① today ① news[16] 用 HY OAS 的 FRED URL 兼背书 IG OAS 0.96%（应分开挂 BAMLC0A0CM）；② today ② steps[2] 'held at 85% after the minutes' 由 06:43 盘前 CNBC 稿支撑。",
+       "evidence": "P.today.chains[0].news[16]、P.today.chains[1].steps[2]/news[3]。",
+       "rule": "news[16].fact 只留 HY OAS（IG 已由 chains[1].news[7] BAMLC0A0CM 背书）；steps[2] 改为 'were 85% after the minutes … up from 63% a month earlier'，news[3] 换 AP 收盘稿。"
+      },
+      {
+       "id": "F11",
+       "severity": "minor",
+       "category": "文案",
+       "symptom": "THESIS[0] 'the PHLX semiconductor index {{sox.day|abs}} and Nvidia {{nvda.day|abs}}' 缺方向词；THESIS[2] 隔夜反弹未注明是 March 合约。",
+       "evidence": "drafts/2026-12-30.json THESIS[0].evidence、THESIS[2].evidence。",
+       "rule": "补 fell；写明 February 合约下跌、March 合约隔夜反弹。"
+      },
+      {
+       "id": "F12",
+       "severity": "minor",
+       "category": "文案",
+       "symptom": "c1 与 today ① d 的 'rates-and-AI repricing' 与当日 10Y/2Y 分别 −1bp/−2bp 不符（收益率没动）。",
+       "evidence": "P.today.c1、P.today.chains[0].d。",
+       "rule": "改为 'Fed-and-AI repricing'。"
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "verdict": "PASS",
+     "findings": []
+    }
+   ],
+   "resolved": true,
+   "note": "reviewer 05:30 轮的复核已含：lint 0 error / 1 warn（2026-12-29 无 ledger 记录，已登记 known-gaps.unreviewed）；Treasury par CSV、FRED OAS/实际利率/breakeven、Yahoo 指数/板块/ETF/超大盘/TSX 银行能源/商品结算价全部与 data 对上；Fed 纪要原文逐句核过 fomcminutes20261209.htm；窗口序列 Dec 21 日/Q4 63 日/YTD 峰值独立复算一致；print 1 页。未修 advisory：chains[0] 与 [1]/[3] 重复 news 与步骤的精简、speak 的 6,893/7,300 参考点位、BTC +3.97% 与 SpaceX −2.3% 未提、THESIS[1] 措辞。",
+   "fixedAt": "2026-12-31T11:14:31.572Z",
+   "fixNote": "fixer 06:00 按 reviewer REVISE 修完 F1–F12（改 drafts/2026-12-30.json；修 scripts/premarket.mjs + universe.mjs：fulldayChange 缺失时用报价跟踪的月份合约（BZH27.NYM）的 12/30 收市 $84.32 作 bz 的 ref，06:09 ET 刷新后 Brent +5.43% @ 88.90、ES −0.33%、NQ −0.28%，speak 'down about 0.3%' 与新数字同向；fill → print 1 页 11pt → lint 0 error / 0 warning → build-shell → verify 通过）。F1 spx.qtd|abs→spx.qtd（渲染 -4.18%）；F2 steps[0]/steps[1]/news[0][1][3] 标 Feb 到期 / March 合约，新增 BZH27 结算 $84.32 一条；F3 calendar 加 14:00 SIFMA 提前收市行、steps[3]/news[7] 改写、c4 加第 4 条、新增 SIFMA 官方 news；F4 mcall→AP 收盘稿（news[10]/[15]、chains[3].news[7]），cyber 改收盘 3.4/3.0/3.3/2.7；F5 .TO URL；F6 ryzm→Yahoo BZ=F/CL=F 并把 ytd 一条拆两条；F7 UTC close；F8 63bp；F9 三档 main:1；F10 news[16] 只留 HY、chain1 steps[2] 改 'up from 63%' + news[3] 换 AP；F11 THESIS[0] 补 fell、THESIS[2] 写 March；F12 Fed-and-AI。known-gaps.unreviewed 补 2026-12-29。"
   }
  ]
 }

@@ -454,6 +454,18 @@
 | 2026-12-14 | 渲染 | 交付未完成（12/04、12/07、12/09 同型复发）：writer 05:25 前未 commit/push，snapshots/2026-12-14.json、data/2026-12-14.json、data/2026-12-14.premarket.json、drafts/2026-12-14.json、print/2026-12-14.* 均 untracked，index.html、snapshots/index.json 只在工作区，origin/main 仍停 12/11（0b5475b） | fixer 06:00 完整收尾并入库：fill → print（1 页）→ lint 0 → build-shell → verify → git add drafts/<DATE>.json data/<DATE>.json data/<DATE>.premarket.json snapshots/<DATE>.json snapshots/index.json index.html print/ → commit → push origin main → git log --oneline -1 与 git rev-parse origin/main 双确认 |
 | 2026-12-21 | 渲染 | 交付未完成（12/14 同型复发）：writer 用尽工具额度，未跑 build-shell/verify、未 commit/push；HEAD 仍 29d3883，index.html 内嵌的仍是 12/18 快照；drafts/data/snapshots/print 当天 6 个文件全 untracked，snapshots/index.json 被整文件重排成多行 | fixer 补齐收尾：fill → print → lint → build-shell → verify → git add drafts/<DATE>.json data/<DATE>.json data/<DATE>.premarket.json snapshots/<DATE>.json snapshots/index.json index.html print/<DATE>.html print/<DATE>.pdf review/ → commit → push → git log --oneline -2 与 git status --short 双确认；snapshots/index.json 用 JSON.stringify(arr) 写回单行 |
 
+| 2026-12-30 | 逻辑 | today ③ steps[3]「against {{spx.qtd|abs}} for the S&P」抹掉负号（标普 Q4 实为 −4.18%，渲染成 +4.18%） | `|abs` 只配明确方向词（fell/lower/down）；比较句「against X for the S&P」用带符号 token（{{spx.qtd}}），改后 grep 同一 token 的每处出现确认都有方向词 |
+| 2026-12-30 | 取数 | 换月次日盘前 Brent ref 用了连续序列已到期二月合约结算 $87.03（Yahoo 已不提供 meta.fulldayChange），得 +2.14%；同合约三月 84.32→88.90 应 +5.43% | premarket.mjs 的 FUTURE ref：fulldayChange 缺失时用「报价实际跟踪的月份合约」（候选月份里日线尾 bar 与连续序列同日同价者 = BZH27.NYM）的 closeDate 收市做 ref；换月日再与通讯社 % 核一次 `[auto]` |
+| 2026-12-30 | 逻辑 | 漏掉 12/31 美国债市 14:00 ET 提前收市（SIFMA 12/11 公告）；草稿自引 stocktitan 已写 Bonds early close 2 p.m.，calendar/c4/Outlook 却只提周五休市 | 长假前最后交易日的提前收市（NYSE 1:00 / SIFMA 2:00）与休市安排逐项写进 calendar 或 Outlook 链并挂官方出处；自引来源里已列的市场结构行不能漏 |
+| 2026-12-30 | 引用 | chains[0].news[10]/[15] 与 chains[3].news[7] 挂 mcall.com 的 AP 午后旧稿（92%、CRWD 3.1%），正文却用收盘口径 86% 与 Yahoo 收盘涨幅（3.41/3.00/3.27/2.72），差 0.3–0.9pp | 午后稿与收盘稿数字不同：fact 用哪个口径就挂哪个稿（AP 4:19 PM 收盘稿），个股涨幅用 Yahoo 收盘重算后 step/d/news 全节统一 |
+| 2026-12-30 | 引用 | today ③ news[3..6] 用美股代码 URL（RY/TD/CNQ/ENB）支撑 C$ 报价 | 加拿大标的挂 .TO 的 Yahoo history（RY.TO…） |
+| 2026-12-30 | 取数 | 窗口档 ③ 用 ryzm.app 聚合站（页内无自算基期值）作结算出处 | 自算/回补基期只留在 data/foot；结算价挂 Yahoo 行情页（BZ=F/CL=F）或通讯社结算稿，不用聚合站 |
+| 2026-12-30 | 数字 | BTC 窗口 news 标 '12/30 16:00 ET'，而 $49,938.20 是 UTC 日线收盘（16:00 ET 实收 $48,245.66） | Yahoo BTC-USD 日线是 UTC bar：写 '12/30 UTC close'，不写 16:00 ET |
+| 2026-12-30 | 数字 | ytd ① news[0].fact 写 30Y '62bp higher than 4.84%'，实算 63bp（steps/AUTO 已是 63bp） | 派生 bp 现算并全文件一致（5.47−4.84=63bp） |
+| 2026-12-30 | schema | mtd/qtd/ytd 的 chains[0] 缺 main:1（12/23 有），页面不显示 MAIN 徽章 | 四档每档恰好一条 main:1 |
+| 2026-12-30 | 引用 | chains[1] step2 用 06:43 盘前 CNBC 稿支撑「minutes 后 odds 仍 85%」；chains[0].news[16] 用 HY OAS 的 FRED URL 兼背书 IG OAS 0.96% | 盘后事实挂盘后稿（AP 收盘稿）；一条 URL 只背书一个 series（IG OAS 用 BAMLC0A0CM，已另有 news） |
+| 2026-12-30 | 文案 | THESIS[0]「the PHLX semiconductor index 1.49% and Nvidia 2.46%」缺方向词（|abs 去号） | |abs 的句子必须带 fell/lower 等方向词；隔夜反弹写清是哪个月合约 |
+| 2026-12-30 | 内容 | c1/① d 写 'rates-and-AI repricing'，当日 10Y/2Y 却 −1/−2bp（收益率没动） | 定调用词与当日资产方向一致：写 Fed-and-AI（纪要主导）而非 rates 上行 |
 
 
 ## 待补充

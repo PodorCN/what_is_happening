@@ -9,7 +9,7 @@
    "thesis": "AI capex has outrun the financing that supports it, so every credit scare in the buildout is an equity event",
    "since": "2026-10",
    "status": "unchanged",
-   "evidence": "Chip stocks slid before the Jan 1 export law — the PHLX semiconductor index 1.49% and Nvidia 2.46% — while HY OAS held at 351bp; the AI hit stayed an equity event."
+   "evidence": "Chip stocks slid before the Jan 1 export law — the PHLX semiconductor index fell 1.49% and Nvidia 2.46% — while HY OAS held at 351bp; the AI hit stayed an equity event."
   },
   {
    "id": "fed-2027",
@@ -23,7 +23,7 @@
    "thesis": "Brent's war premium, not OPEC supply, is what has held crude up since March",
    "since": "2026-11",
    "status": "unchanged",
-   "evidence": "Brent fell 2.62% to $87.03 on a 5-million-barrel US crude build, then bounced overnight on reports Trump is weighing new strikes on Iran — the war premium is still the swing factor."
+   "evidence": "Brent's February contract fell 2.62% to $87.03 on a 5-million-barrel US crude build, then the March contract bounced overnight on reports Trump is weighing new strikes on Iran — the war premium is still the swing factor."
   },
   {
    "id": "toronto-ai-weight",
@@ -52,7 +52,7 @@
     "10Y 5.06% -1bp",
     "WTI $76.36 -3.26%"
    ],
-   "c1": "<p><b>Risk-off for a third straight day:</b> the Fed's December minutes showed almost all officials expect more hikes. Chip stocks slid ahead of the new China export law. The S&amp;P 500 fell 0.8%, the Nasdaq 0.8% and the TSX 0.6%. Nvidia fell 2% and Meta 2%, while the small-cap Russell 2000 lost 1.5%. Cybersecurity rallied after the Gemini code theft, but every sector fell, with health care the least bad. For other desks: the ten-year closed at 5.06% and the dollar rose to 107.00. That was a rates-and-AI repricing, not a growth scare.</p>",
+   "c1": "<p><b>Risk-off for a third straight day:</b> the Fed's December minutes showed almost all officials expect more hikes. Chip stocks slid ahead of the new China export law. The S&amp;P 500 fell 0.8%, the Nasdaq 0.8% and the TSX 0.6%. Nvidia fell 2% and Meta 2%, while the small-cap Russell 2000 lost 1.5%. Cybersecurity rallied after the Gemini code theft, but every sector fell, with health care the least bad. For other desks: the ten-year closed at 5.06% and the dollar rose to 107.00. That was a Fed-and-AI repricing, not a growth scare.</p>",
    "kpi": [
     [
      "S&P",
@@ -164,7 +164,7 @@
     7331.44
    ],
    "earnings": [],
-   "speak": "Futures are down about 0.5% and crude is jumping on reports that Trump is weighing new strikes on Iran. The test is jobless claims at 8:30: 188K expected, and anything above 200K would pull the 2-year lower. The line is the S&amp;P's December low, near 6,893.",
+   "speak": "Futures are down about 0.3% and crude is jumping on reports that Trump is weighing new strikes on Iran. The test is jobless claims at 8:30: 188K expected, and anything above 200K would pull the 2-year lower. The line is the S&amp;P's December low, near 6,893.",
    "overseas": false,
    "calendar": [
     {
@@ -175,9 +175,16 @@
      "why": "The week's only top-tier release: a print above 200K would put the January hike in doubt and pull the 2-year lower; a number near 180K keeps the 85% odds in place.",
      "src": "Investing.com",
      "u": "https://www.investing.com/news/stock-market-news/initial-jobless-claims-headline-thursdays-economic-calendar-on-new-years-eve-93CH-5107724"
+    },
+    {
+     "time": "14:00",
+     "event": "US bond market early close (SIFMA)",
+     "why": "SIFMA recommends a 2 p.m. ET close for US dollar fixed income on New Year's Eve; Treasury and credit trading thins out after that, so any late-day move in the 2-year or HY OAS comes on light volume.",
+     "src": "SIFMA",
+     "u": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026"
     }
    ],
-   "c4": "<ul class='play'><li><b>Jobless claims, 8:30 ET.</b> Consensus 188K after 181K; a print above 200K would put the January hike in doubt and pull the 2-year lower, while a number near 180K keeps the 85% odds intact.</li><li><b>The Fed's 2027 path.</b> The minutes showed almost all participants expect further hikes, and a couple saw merit in 50 basis points; with January odds at 85% and the 2-year at 4.83%, the next repricing has to come from the data.</li><li><b>The chip law at midnight.</b> The Export Controls Modernization Act takes effect Jan 1 and bars advanced AI-chip sales to China without a license; Nvidia fell 2% Wednesday ahead of it, and another chip slide would put the S&amp;P's December 15 low at 6,893 in play, while a reclaim of 7,400 would steady the tape.</li></ul>",
+   "c4": "<ul class='play'><li><b>Jobless claims, 8:30 ET.</b> Consensus 188K after 181K; a print above 200K would put the January hike in doubt and pull the 2-year lower, while a number near 180K keeps the 85% odds intact.</li><li><b>The Fed's 2027 path.</b> The minutes showed almost all participants expect further hikes, and a couple saw merit in 50 basis points; with January odds at 85% and the 2-year at 4.83%, the next repricing has to come from the data.</li><li><b>The chip law at midnight.</b> The Export Controls Modernization Act takes effect Jan 1 and bars advanced AI-chip sales to China without a license; Nvidia fell 2% Wednesday ahead of it, and another chip slide would put the S&amp;P's December 15 low at 6,893 in play, while a reclaim of 7,400 would steady the tape.</li><li><b>Bonds close early, 2 p.m. ET.</b> SIFMA recommends a 2 p.m. ET close for US dollar fixed income on New Year's Eve; trading thins after that, so any late-day move in the 2-year or credit comes on light volume.</li></ul>",
    "chains": [
     {
      "t": "① Fed Minutes Show Almost All See More Hikes, and Chips Slide Into 2027",
@@ -190,7 +197,7 @@
       "Treasuries barely moved: the 10-year par yield 5.06% (-1bp), the 2-year 4.83% (-2bp) and the 30-year 5.47% (+1bp); 2s10s is 23bp, and January hike odds held near 85%.",
       "Credit stayed calm: HY OAS 351bp as of 12/29, HYG -0.26% and LQD -0.11%; the dollar index rose 0.18% to 107.00 and gold fell 0.86% to $3,533.60."
      ],
-     "d": "Almost all Fed officials expect more hikes and chips fell before the Jan 1 export law, pulling the S&amp;P 500 down 0.84% for a third straight day — but credit stayed calm and the dollar firmed, so this was a rates-and-AI repricing.",
+     "d": "Almost all Fed officials expect more hikes and chips fell before the Jan 1 export law, pulling the S&amp;P 500 down 0.84% for a third straight day — but credit stayed calm and the dollar firmed, so this was a Fed-and-AI repricing.",
      "news": [
       {
        "time": "12/30 close",
@@ -254,8 +261,8 @@
       },
       {
        "time": "12/30",
-       "src": "AP via The Morning Call",
-       "u": "https://mcall.com/2026/12/30/financial-markets-fed-minutes?mrfcid=202612306b324f4232f30a31a7db84f8",
+       "src": "AP",
+       "u": "https://apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad",
        "fact": "Roughly 86% of stocks in the S&P 500 closed lower, with big technology companies among the heaviest weights on the market."
       },
       {
@@ -284,15 +291,15 @@
       },
       {
        "time": "12/30",
-       "src": "AP via The Morning Call",
-       "u": "https://mcall.com/2026/12/30/financial-markets-fed-minutes?mrfcid=202612306b324f4232f30a31a7db84f8",
+       "src": "AP",
+       "u": "https://apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad",
        "fact": "Wall Street traders expect the Fed will raise its short-term rate at its next policy meeting in January, with the odds of a quarter of a percentage point increase at 85%, up from 63% a month earlier."
       },
       {
        "time": "12/29",
        "src": "FRED",
        "u": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-       "fact": "The ICE BofA US high-yield OAS was 3.51% on 12/29, down 1bp from 3.52%; the investment-grade OAS was 0.96%."
+       "fact": "The ICE BofA US high-yield OAS was 3.51% on 12/29, down 1bp from 3.52%."
       },
       {
        "time": "12/30 close",
@@ -325,7 +332,7 @@
      "steps": [
       "The 10-year par yield was 5.06% (-1bp), the 2-year 4.83% (-2bp), the 5-year 4.87% (-2bp) and the 30-year 5.47% (+1bp); 2s10s is 23bp and 2s30s 64bp.",
       "The Fed’s December statement raised the target range to 4.00%–4.25% on a 12-0 vote; the minutes said most participants saw progress on inflation as stalled and several raised their estimates of the neutral rate.",
-      "January odds held at 85% after the minutes (CME FedWatch), little changed from before the release; the next meeting is Jan 26–27.",
+      "January odds were 85% after the minutes (CME FedWatch), up from 63% a month earlier; the next meeting is Jan 26–27.",
       "The dollar index rose 0.18% to 107.00 while gold fell 0.86% to $3,533.60.",
       "Credit: HY OAS 351bp (12/29), IG OAS 96bp, 10-year real yield 2.89% (12/29) and breakeven 2.16%."
      ],
@@ -351,9 +358,9 @@
       },
       {
        "time": "12/30",
-       "src": "CNBC",
-       "u": "https://www.cnbc.com/amp/2026/12/30/briefing-room-fed-reserve-minutes-rates.html",
-       "fact": "Traders are currently pricing in an 85% probability of a 25-basis-point hike at the Fed’s Jan. 26-27 interest rate meeting, according to CME’s FedWatch tool."
+       "src": "AP",
+       "u": "https://apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad",
+       "fact": "Wall Street traders expect the Fed will raise its short-term rate at its next policy meeting in January, with the odds of a quarter of a percentage point increase at 85%, up from 63% a month earlier."
       },
       {
        "time": "12/30",
@@ -399,7 +406,7 @@
       "The S&amp;P/TSX Composite fell 0.60% to 35,318.90 after reversing earlier gains; energy and materials led the decline.",
       "Energy stocks fell with crude. Brent dropped more than 2.5% on the surprise US crude build; Suncor fell 0.8% to C$98.85 and Canadian Natural 0.65% to C$66.81.",
       "Banks slipped: RBC -0.63% to C$262.64 and TD -0.22% to C$157.94; Enbridge -0.59% to C$71.13.",
-      "The TSX is +11.37% for the year against +7.10% for the S&amp;P 500, and +0.24% in Q4 against 4.18% for the S&amp;P."
+      "The TSX is +11.37% for the year against +7.10% for the S&amp;P 500, and +0.24% in Q4 against -4.18% for the S&amp;P."
      ],
      "d": "Toronto fell 0.60% to 35,318.90 as energy slid 0.7% and financials 0.34% with oil and gold lower.",
      "news": [
@@ -424,25 +431,25 @@
       {
        "time": "12/30 close",
        "src": "Yahoo Finance",
-       "u": "https://finance.yahoo.com/quote/RY/history",
+       "u": "https://finance.yahoo.com/quote/RY.TO/history",
        "fact": "RBC closed at C$262.64 on 12/30, down 0.63% from C$264.31."
       },
       {
        "time": "12/30 close",
        "src": "Yahoo Finance",
-       "u": "https://finance.yahoo.com/quote/TD/history",
+       "u": "https://finance.yahoo.com/quote/TD.TO/history",
        "fact": "TD closed at C$157.94 on 12/30, down 0.22% from C$158.29."
       },
       {
        "time": "12/30 close",
        "src": "Yahoo Finance",
-       "u": "https://finance.yahoo.com/quote/CNQ/history",
+       "u": "https://finance.yahoo.com/quote/CNQ.TO/history",
        "fact": "Canadian Natural Resources closed at C$66.81 on 12/30, down 0.65% from C$67.25."
       },
       {
        "time": "12/30 close",
        "src": "Yahoo Finance",
-       "u": "https://finance.yahoo.com/quote/ENB/history",
+       "u": "https://finance.yahoo.com/quote/ENB.TO/history",
        "fact": "Enbridge closed at C$71.13 on 12/30, down 0.59% from C$71.55."
       }
      ]
@@ -452,11 +459,11 @@
      "steps": [
       "All 11 S&amp;P sectors fell: materials -1.70% ($49.13) and utilities -1.35% ($43.00) led the decline, and health care -0.56% ($180.70) and consumer discretionary -0.62% ($117.68) were the least bad.",
       "The equal-weight S&amp;P 500 ETF fell 0.92% against 0.90% for SPY, and the small-cap ETF -1.55% ($262.45); nothing rotated to safety.",
-      "Cybersecurity rallied after Google said a hacker stole code from two Gemini models: CrowdStrike rose 3.1%, Palo Alto Networks 2.6%, Fortinet 2.4% and Akamai 3%.",
+      "Cybersecurity rallied after Google said a hacker stole code from two Gemini models: CrowdStrike rose 3.4%, Palo Alto Networks 3.0%, Fortinet 3.3% and Akamai 2.7%.",
       "Factor ETFs: momentum -0.34% ($67.24), value -1.08% ($179.41), quality -0.90% ($53.94) and min volatility -0.59% ($102.75).",
       "Megacaps: Microsoft +0.07% to $462.17, Apple -1.00% to $339.98, Alphabet -1.23% to $282.05, Amazon -0.78% to $271.84 and Tesla +0.86% to $387.54."
      ],
-     "d": "All 11 sectors fell and the average stock fell as much as the megacaps, but cybersecurity rallied on the Gemini code theft: CrowdStrike rose 3.1% and Palo Alto 2.6%.",
+     "d": "All 11 sectors fell and the average stock fell as much as the megacaps, but cybersecurity rallied on the Gemini code theft: CrowdStrike rose 3.4% and Palo Alto 3.0%.",
      "news": [
       {
        "time": "12/30 close",
@@ -502,9 +509,9 @@
       },
       {
        "time": "12/30",
-       "src": "AP via The Morning Call",
-       "u": "https://mcall.com/2026/12/30/financial-markets-fed-minutes?mrfcid=202612306b324f4232f30a31a7db84f8",
-       "fact": "Stocks in cybersecurity and related companies rallied a day after Google said code for its Gemini AI models was stolen in a cyber intrusion by a hacker last week. CrowdStrike Holdings rose 3.1%, Palo Alto Networks gained 2.6%, Fortinet rose 2.4% and Akamai Technologies gained 3%."
+       "src": "AP",
+       "u": "https://apnews.com/article/stock-markets-ai-earnings-oil-0251181728131a5f5d53b2f2fbecf9ad",
+       "fact": "Stocks in cybersecurity and related companies rallied a day after Google said code for its Gemini AI models was stolen in a cyber intrusion by a hacker last week. CrowdStrike Holdings rose 3.4%, Palo Alto Networks gained 3.0%, Fortinet rose 3.3% and Akamai Technologies gained 2.7%."
       },
       {
        "time": "12/30 close",
@@ -565,10 +572,10 @@
     {
      "t": "⑤ Today’s Setup: Oil Jumps on Iran Strike Report as Futures Slip",
      "steps": [
-      "Oil fell Wednesday after the EIA reported a 5 million barrel build in US crude stocks against a 2.1 million draw expected: WTI settled 3.26% lower at $76.36 and Brent 2.62% lower at $87.03.",
-      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was 5.6% higher at $80.64 and Brent 2.1% higher at $88.89.",
-      "At 4:31 ET, S&amp;P 500 E-minis were down 0.47% and Nasdaq 100 E-minis were down 0.51%; the 10-year note future was 0.52% lower and gold was up 1.2%.",
-      "Today is the last session of 2026: jobless claims for the week to 12/26 at 8:30 ET (188K expected after 181K) is the only top-tier data; US markets are closed Friday for New Year’s Day.",
+      "Oil fell Wednesday after the EIA reported a 5 million barrel build in US crude stocks against a 2.1 million draw expected: WTI settled 3.26% lower at $76.36 and Brent's February contract expired 2.62% lower at $87.03.",
+      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was 5.5% higher at $80.55 and March Brent 5.4% higher at $88.90.",
+      "At 4:31 ET, S&amp;P 500 E-minis were down 0.33% and Nasdaq 100 E-minis were down 0.28%; the 10-year note future was 0.55% lower and gold was up 1.2%.",
+      "Today is the last session of 2026: jobless claims for the week to 12/26 at 8:30 ET (188K expected after 181K) is the only top-tier data; US bond trading closes early at 2 p.m. ET under SIFMA's recommendation and US stock markets are closed Friday for New Year’s Day.",
       "The Export Controls Modernization Act takes effect Jan 1, the last scheduled catalyst before the January 26–27 FOMC."
      ],
      "d": "Setup: futures point lower after a third US loss, oil jumped on reports Trump is weighing new strikes on Iran, and jobless claims at 8:30 is the last top-tier data of 2026.",
@@ -577,13 +584,13 @@
        "time": "12/30 settle",
        "src": "RYZM",
        "u": "https://ryzm.app/articles/us-close-december-30-2026",
-       "fact": "Brent (February) settled at $87.03, down $2.34 or 2.62%, and WTI (February) settled at $76.36, down $2.57 or 3.26%."
+       "fact": "Brent (February) settled at $87.03, down $2.34 or 2.62%, on the day the contract expired, and WTI (February) settled at $76.36, down $2.57 or 3.26%."
       },
       {
        "time": "12/31",
        "src": "Investing.com",
        "u": "https://ph.investing.com/news/commodities-news/oil-prices-jump-4-as-houthi-threats-and-iran-strike-risk-revive-supply-fears-2772377",
-       "fact": "Oil prices jumped nearly 4% on Thursday after reports that U.S. President Donald Trump was considering renewed military action against Iran. At 23:51 ET, U.S. crude futures rose 3.86% to $79.31 a barrel and Brent gained 3.69% to $87.43."
+       "fact": "Oil prices jumped nearly 4% on Thursday after reports that U.S. President Donald Trump was considering renewed military action against Iran. At 23:51 ET, U.S. crude futures rose 3.86% to $79.31 a barrel and Brent, now the March contract, gained 3.69% to $87.43."
       },
       {
        "time": "12/30",
@@ -595,7 +602,7 @@
        "time": "12/31",
        "src": "CNBC",
        "u": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-       "fact": "Oil prices jumped on Thursday after the New York Times reported President Donald Trump was considering a fresh wave of major strikes on Iran. Front-month Brent crude oil futures added 4.3% to trade at $87.88 per barrel by 2:30 a.m. ET, and U.S. West Texas Intermediate futures gained 4.4% to trade at $79.75 a barrel."
+       "fact": "Oil prices jumped on Thursday after the New York Times reported President Donald Trump was considering a fresh wave of major strikes on Iran. Front-month Brent, now the March contract, added 4.3% to trade at $87.88 per barrel by 2:30 a.m. ET, and U.S. West Texas Intermediate futures gained 4.4% to trade at $79.75 a barrel."
       },
       {
        "time": "12/30",
@@ -619,7 +626,19 @@
        "time": "12/31",
        "src": "StockTitan",
        "u": "https://stocktitan.net/articles/stock-market-open-christmas-eve-new-years-eve-2026",
-       "fact": "The regular stock session on December 31 runs from 9:30 a.m. to 4 p.m. ET; markets are closed Jan. 1 for New Year’s Day."
+       "fact": "The regular stock session on December 31 runs from 9:30 a.m. to 4 p.m. ET, while bonds close early at 2 p.m. ET under SIFMA's recommendation; markets are closed Jan. 1 for New Year’s Day."
+      },
+      {
+       "time": "12/30",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BZH27.NYM/history",
+       "fact": "Brent's March contract (BZH27), the front month from 12/31, settled at $84.32 on 12/30, down 3.28% from $87.18 on 12/29."
+      },
+      {
+       "time": "12/11",
+       "src": "SIFMA",
+       "u": "https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026",
+       "fact": "SIFMA recommends an early close at 2:00 p.m. EST on Thursday, December 31, 2026, and a full market close on Friday, January 1, 2027, for the trading of U.S. dollar-denominated fixed income securities."
       }
      ]
     }
@@ -875,7 +894,8 @@
        "u": "https://finance.yahoo.com/quote/%5EGSPC/history",
        "fact": "The S&P 500 closed at 7,046.57 on 12/10, down 2.91% from 7,258.07 the day before, its worst session of December; it rose 3.19% on 12/17, its best."
       }
-     ]
+     ],
+     "main": 1
     },
     {
      "t": "② December's Curve Steepened and the Dollar Did the Work",
@@ -925,18 +945,18 @@
       },
       {
        "time": "12/30 settle",
-       "src": "RYZM",
-       "u": "https://ryzm.app/articles/us-close-december-30-2026",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BZ=F/history",
        "fact": "Brent's February contract settled at $87.03, down 3.77% from its 11/30 base of $90.44."
       },
       {
        "time": "12/30 settle",
-       "src": "RYZM",
-       "u": "https://ryzm.app/articles/us-close-december-30-2026",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CL=F/history",
        "fact": "WTI's February contract settled at $76.36, down 6.21% from its 11/30 base of $81.42."
       },
       {
-       "time": "12/30 16:00 ET",
+       "time": "12/30 UTC close",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/BTC-USD/history",
        "fact": "Bitcoin traded at $49,938.20, down 15.21% from its 11/30 level of $58,898.77."
@@ -1274,7 +1294,8 @@
        "u": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
        "fact": "The Federal Reserve released the minutes of its December 8-9 meeting on 12/30 at 2:00 p.m. ET; the next meeting is Jan 26-27, 2027."
       }
-     ]
+     ],
+     "main": 1
     },
     {
      "t": "② Q4's Bond Rally Left the Curve Flatter",
@@ -1312,14 +1333,14 @@
      "news": [
       {
        "time": "12/30 settle",
-       "src": "RYZM",
-       "u": "https://ryzm.app/articles/us-close-december-30-2026",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BZ=F/history",
        "fact": "Brent's February contract settled at $87.03, down 2.61% from the quarter's roll-adjusted 9/30 base of $89.36."
       },
       {
        "time": "12/30 settle",
-       "src": "RYZM",
-       "u": "https://ryzm.app/articles/us-close-december-30-2026",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CL=F/history",
        "fact": "WTI's February contract settled at $76.36, down 12.76% from the quarter's roll-adjusted base of $87.53."
       },
       {
@@ -1329,7 +1350,7 @@
        "fact": "The February COMEX gold contract settled at $3,533.60, down 16.21% from the quarter's roll-adjusted base of $4,217.01."
       },
       {
-       "time": "12/30 16:00 ET",
+       "time": "12/30 UTC close",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/BTC-USD/history",
        "fact": "Bitcoin traded at $49,938.20, down 40.23% from its 9/30 level of $83,553.85."
@@ -1645,7 +1666,8 @@
        "u": "https://finance.yahoo.com/quote/%5ERUT/history",
        "fact": "The Russell 2000 closed at 2,645.17, up 6.58% this year."
       }
-     ]
+     ],
+     "main": 1
     },
     {
      "t": "② The Year's Bill Is at the Front End",
@@ -1661,7 +1683,7 @@
        "time": "12/30 close",
        "src": "U.S. Treasury",
        "u": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-       "fact": "The 10-year Treasury par yield is 5.06%, 88bp higher than its 4.18% base; the 2-year is 4.83%, 136bp higher than 3.47%, and the 30-year is 5.47%, 62bp higher than 4.84%."
+       "fact": "The 10-year Treasury par yield is 5.06%, 88bp higher than its 4.18% base; the 2-year is 4.83%, 136bp higher than 3.47%, and the 30-year is 5.47%, 63bp higher than 4.84%."
       },
       {
        "time": "12/09",
@@ -1688,16 +1710,16 @@
        "fact": "The February COMEX gold contract settled at $3,533.60, down 19.19% from its 2025 close of $4,372.53."
       },
       {
-       "time": "12/30 16:00 ET",
+       "time": "12/30 UTC close",
        "src": "Yahoo Finance",
        "u": "https://finance.yahoo.com/quote/BTC-USD/history",
        "fact": "Bitcoin traded at $49,938.20, down 42.93% from its 2025 close of $87,508.83."
       },
       {
        "time": "12/30 settle",
-       "src": "RYZM",
-       "u": "https://ryzm.app/articles/us-close-december-30-2026",
-       "fact": "Brent's February contract settled at $87.03, up 51.28% from the 2025 roll-adjusted close of $57.53; WTI settled at $76.36, up 32.99% from $57.42."
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/BZ=F/history",
+       "fact": "Brent's February contract settled at $87.03, up 51.28% from the 2025 roll-adjusted close of $57.53."
       },
       {
        "time": "12/30 close",
@@ -1716,6 +1738,12 @@
        "src": "Reuters",
        "u": "https://www.reuters.com/world/asia-pacific/bitcoin-hits-all-time-high-above-125000-2025-10-05",
        "fact": "Bitcoin hit a record high above $125,000 on 5 October 2025, trading at $125,245.57."
+      },
+      {
+       "time": "12/30 settle",
+       "src": "Yahoo Finance",
+       "u": "https://finance.yahoo.com/quote/CL=F/history",
+       "fact": "WTI's February contract settled at $76.36, up 32.99% from the 2025 roll-adjusted close of $57.42."
       }
      ]
     }
@@ -2414,7 +2442,7 @@
  },
  "v": 2,
  "mode": "daily",
- "updatedAt": "2026-12-31T09:43:12.214Z",
+ "updatedAt": "2026-12-31T11:12:43.705Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-30",
@@ -3082,8 +3110,8 @@
    }
   ],
   "premarket": {
-   "asOf": "2026-12-31T09:31:47.309Z",
-   "asOfET": "2026-12-31 04:31",
+   "asOf": "2026-12-31T11:11:02.967Z",
+   "asOfET": "2026-12-31 06:09",
    "src": "Yahoo Finance (futures last trade vs the close-date daily bar; overnight indexes vs prior local close); FRED EFFR; CME 30-day fed funds futures via Yahoo",
    "futures": [
     {
@@ -3091,36 +3119,36 @@
      "name": "S&P 500 fut",
      "sym": "ES=F",
      "group": "na",
-     "last": 7357,
+     "last": 7367.25,
      "ref": 7391.5,
      "refDate": "2026-12-30",
-     "chg": -34.5,
-     "pct": -0.47,
-     "time": "12/31, 04:04"
+     "chg": -24.25,
+     "pct": -0.33,
+     "time": "12/31, 05:04"
     },
     {
      "id": "nq",
      "name": "Nasdaq 100 fut",
      "sym": "NQ=F",
      "group": "na",
-     "last": 27676.5,
+     "last": 27741,
      "ref": 27819.25,
      "refDate": "2026-12-30",
-     "chg": -142.75,
-     "pct": -0.51,
-     "time": "12/31, 04:04"
+     "chg": -78.25,
+     "pct": -0.28,
+     "time": "12/31, 05:04"
     },
     {
      "id": "rty",
      "name": "Russell 2000 fut",
      "sym": "RTY=F",
      "group": "na",
-     "last": 2650.9,
+     "last": 2654.4,
      "ref": 2663.5,
      "refDate": "2026-12-30",
-     "chg": -12.6,
-     "pct": -0.47,
-     "time": "12/31, 04:04"
+     "chg": -9.1,
+     "pct": -0.34,
+     "time": "12/31, 05:04"
     },
     {
      "id": "zn",
@@ -3128,84 +3156,85 @@
      "sym": "ZN=F",
      "group": "cross",
      "note": "price; up = yields down",
-     "last": 105.265625,
+     "last": 105.234375,
      "ref": 105.8125,
      "refDate": "2026-12-30",
-     "chg": -0.5469,
-     "pct": -0.52,
-     "time": "12/31, 04:04"
+     "chg": -0.5781,
+     "pct": -0.55,
+     "time": "12/31, 05:04"
     },
     {
      "id": "cl",
      "name": "WTI",
      "sym": "CL=F",
      "group": "cross",
-     "last": 80.64,
+     "last": 80.55,
      "ref": 76.36,
      "refDate": "2026-12-30",
-     "chg": 4.28,
-     "pct": 5.61,
-     "time": "12/31, 04:04"
+     "chg": 4.19,
+     "pct": 5.49,
+     "time": "12/31, 05:04"
     },
     {
      "id": "gc",
      "name": "Gold",
      "sym": "GC=F",
      "group": "cross",
-     "last": 3575.3,
+     "last": 3574.9,
      "ref": 3533.6001,
      "refDate": "2026-12-30",
-     "chg": 41.6999,
-     "pct": 1.18,
-     "time": "12/31, 04:04"
+     "chg": 41.2999,
+     "pct": 1.17,
+     "time": "12/31, 05:04"
     },
     {
      "id": "usdcad",
      "name": "USD/CAD",
      "sym": "CAD=X",
      "group": "cross",
-     "last": 1.4425,
+     "last": 1.4431,
      "ref": 1.4411,
      "refDate": "2026-12-30",
-     "chg": 0.0014,
-     "pct": 0.1,
-     "time": "12/31, 04:31"
+     "chg": 0.002,
+     "pct": 0.14,
+     "time": "12/31, 06:10"
     },
     {
      "id": "dxy",
      "name": "DXY",
      "sym": "DX-Y.NYB",
      "group": "cross",
-     "last": 107.013,
+     "last": 106.999,
      "ref": 107,
      "refDate": "2026-12-30",
-     "chg": 0.013,
-     "pct": 0.01,
-     "time": "12/31, 04:21"
+     "chg": -0.001,
+     "pct": 0,
+     "time": "12/31, 06:00"
     },
     {
      "id": "bz",
      "name": "Brent",
      "sym": "BZ=F",
      "group": "other",
-     "last": 88.89,
-     "ref": 87.03,
+     "last": 88.9,
+     "ref": 84.32,
      "refDate": "2026-12-30",
-     "chg": 1.86,
-     "pct": 2.14,
-     "time": "12/31, 04:04"
+     "chg": 4.58,
+     "pct": 5.43,
+     "time": "12/31, 05:04",
+     "contract": "BZH27.NYM"
     },
     {
      "id": "btc",
      "name": "Bitcoin",
      "sym": "BTC-USD",
      "group": "other",
-     "last": 50736.02,
+     "last": 51024.8,
      "ref": 49938.2031,
      "refDate": "2026-12-30",
-     "chg": 797.8169,
-     "pct": 1.6,
-     "time": "12/31, 04:31"
+     "chg": 1086.5969,
+     "pct": 2.18,
+     "time": "12/31, 06:10"
     }
    ],
    "overnight": [
@@ -3262,7 +3291,7 @@
      "prev": 6311.3198,
      "pct": 0,
      "state": "trading",
-     "time": "12/31, 04:16"
+     "time": "12/31, 05:55"
     },
     {
      "id": "dax",
@@ -3280,11 +3309,11 @@
      "name": "FTSE 100",
      "region": "Europe",
      "date": "2026-12-31",
-     "last": 10956.45,
+     "last": 10947.31,
      "prev": 10948.5996,
-     "pct": 0.07,
+     "pct": -0.01,
      "state": "trading",
-     "time": "12/31, 04:16"
+     "time": "12/31, 05:55"
     }
    ],
    "fed": {
@@ -3295,8 +3324,8 @@
      {
       "month": "2026-12",
       "sym": "ZQZ26.CBT",
-      "price": 95.935,
-      "implied": 4.065,
+      "price": 95.933,
+      "implied": 4.067,
       "dayBp": 0,
       "vsEffrBp": -7
      },
@@ -3319,34 +3348,34 @@
      {
       "month": "2027-03",
       "sym": "ZQH27.CBT",
-      "price": 95.56,
-      "implied": 4.44,
+      "price": 95.555,
+      "implied": 4.445,
       "dayBp": 1,
-      "vsEffrBp": 30
+      "vsEffrBp": 31
      },
      {
       "month": "2027-04",
       "sym": "ZQJ27.CBT",
-      "price": 95.45,
-      "implied": 4.55,
+      "price": 95.445,
+      "implied": 4.555,
       "dayBp": 1,
-      "vsEffrBp": 41
+      "vsEffrBp": 42
      },
      {
       "month": "2027-05",
       "sym": "ZQK27.CBT",
-      "price": 95.36,
-      "implied": 4.64,
-      "dayBp": 1,
-      "vsEffrBp": 50
+      "price": 95.35,
+      "implied": 4.65,
+      "dayBp": 3,
+      "vsEffrBp": 51
      },
      {
       "month": "2027-06",
       "sym": "ZQM27.CBT",
-      "price": 95.285,
-      "implied": 4.715,
-      "dayBp": 2,
-      "vsEffrBp": 58
+      "price": 95.275,
+      "implied": 4.725,
+      "dayBp": 3,
+      "vsEffrBp": 59
      }
     ]
    }

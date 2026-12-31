@@ -6,6 +6,7 @@
     "2026-12-28": "交易日无快照：12-28 美股正常开市（TSX 因节礼日休市）。cron 执行库无当天 writer 运行记录（12-29 凌晨 Windows 重置），快照未生成；data/2026-12-28.json 已补拉，未补写快照。"
   },
   "unreviewed": {
-    "2026-11-10": "快照已发布，但 review/ledger.json 无该日记录（reviewer job 当天未运行或未写入）。"
+    "2026-11-10": "快照已发布，但 review/ledger.json 无该日记录（reviewer job 当天未运行或未写入）。",
+    "2026-12-29": "快照已发布（fae88f6 / 59758f0），但 review/ledger.json 无该日记录：12-29 凌晨 Windows 重置后补跑，reviewer 未写入 ledger。未补审。"
   }
 }
