@@ -584,6 +584,12 @@ if (snap.v >= 2) {
   if (DOUBLE.test(plain(T.speak))) dbl.push("today.speak");
   for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) if (DOUBLE.test(txt)) dbl.push(`${tier}.${k}`);
   if (dbl.length) W("双重正负号", `方向词后面又带了 +/−（如 "up +1.46%"）：${dbl.slice(0, 8).join(", ")}——token 加 |abs，例 up {{x.day|abs}}`);
+  // ---------- 28c-2. 带 |abs 的句子必须有方向词（否则负号悄悄消失：review 12-15 F2 / 12-22 F8 / 12-30 F1）----------
+  const DIRW = /\b(fell|fall|falls|falling|dropped|drop|drops|declined|decline|declines|declining|lost|lose|loses|lower|down|below|slid|slide|slides|slipped|slip|slipping|gained|gain|gains|rose|rise|rises|rising|higher|up|above|added|adds|climbed|climb|jumped|jump|advanced|advance|rallied|rally|rallies|surged|surge|tumbled|tumble|plunged|plunge|sank|sink|sinks|eased|ease|eases|firmed|firm|weakened|strengthened|pushed|pulled|cut|cuts|retreated|rebounded|bounce|bounced|grew|grow|increased|increase|decreased|decrease|shrank|widened|narrowed|flattened|steepened|led|lagged|behind|worst|best)\b/i;
+  const absMiss = [];
+  for (const tier of ["today", ...WIN]) for (const [k, txt] of authored(snap.P[tier])) for (const s of String(txt).split(/(?<=[.!?])\s+/))
+    if (/\|abs/.test(s) && !DIRW.test(s.replace(/\{\{[^}]+\}\}/g, " "))) absMiss.push(`${tier}.${k}「${cut(s.replace(/\{\{[^}]+\}\}/g, "X"), 50)}」`);
+  if (absMiss.length) W("|abs 缺方向词", `${[...new Set(absMiss)].slice(0, 8).join(", ")}——带 |abs 的句子必须有 fell/lower/down 之类方向词；比较句用带符号 token（against {{spx.qtd}}）`);
   const SAYABLE = new Set(["TSX", "VIX", "AI", "US", "UK", "EU", "CPI", "PPI", "GDP", "PCE", "ISM", "PMI", "FOMC", "Fed", "BoC", "ECB", "BoJ", "BoE", "OPEC", "IEA", "ET", "CEO", "CFO", "EPS", "SEC", "DOJ", "ETF", "IPO", "WTI", "LNG", "EV", "IBM", "AMD", "GE", "HP", "GM", "UPS", "AT&T", "NYSE", "PHLX", "OK", "YTD"]);
   for (const [k, txt] of [["c1", T.c1], ["speak", T.speak]]) {
     const t = plain(txt).replace(/\b(rating to|rated)\s+(?:AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|CCC[+-]?|CC|C|D)(?![A-Za-z])/g, "$1");
