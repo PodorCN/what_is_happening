@@ -460,8 +460,8 @@
      "t": "⑤ Today’s Setup: Oil Jumps on Iran Strike Report as Futures Slip",
      "steps": [
       "Oil fell Wednesday after the EIA reported a 5 million barrel build in US crude stocks against a 2.1 million draw expected: WTI settled {{wti.day|abs}} lower at {{wti.close}} and Brent {{brent.day|abs}} lower at {{brent.close}}.",
-      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was {{pm.cl|abs|1}} higher at {{pm.cl.last}} and Brent {{pm.bz|abs|1}} at {{pm.bz.last}}.",
-      "At 4:31 ET, S&amp;P 500 E-minis were down {{pm.es|abs|2}} and Nasdaq 100 E-minis {{pm.nq|abs|2}}; the 10-year note future was {{pm.zn|abs|2}} lower and gold was up {{pm.gc|abs|1}}.",
+      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was {{pm.cl|abs|1}} higher at ${{pm.cl.last}} and Brent {{pm.bz|abs|1}} higher at ${{pm.bz.last}}.",
+      "At 4:31 ET, S&amp;P 500 E-minis were down {{pm.es|abs|2}} and Nasdaq 100 E-minis were down {{pm.nq|abs|2}}; the 10-year note future was {{pm.zn|abs|2}} lower and gold was up {{pm.gc|abs|1}}.",
       "Today is the last session of 2026: jobless claims for the week to 12/26 at 8:30 ET (188K expected after 181K) is the only top-tier data; US markets are closed Friday for New Year’s Day.",
       "The Export Controls Modernization Act takes effect Jan 1, the last scheduled catalyst before the January 26–27 FOMC."
      ],

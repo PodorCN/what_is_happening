@@ -566,8 +566,8 @@
      "t": "⑤ Today’s Setup: Oil Jumps on Iran Strike Report as Futures Slip",
      "steps": [
       "Oil fell Wednesday after the EIA reported a 5 million barrel build in US crude stocks against a 2.1 million draw expected: WTI settled 3.26% lower at $76.36 and Brent 2.62% lower at $87.03.",
-      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was 5.6% higher at 80.64 and Brent 2.1% at 88.89.",
-      "At 4:31 ET, S&amp;P 500 E-minis were down 0.47% and Nasdaq 100 E-minis 0.51%; the 10-year note future was 0.52% lower and gold was up 1.2%.",
+      "Overnight it reversed: after The New York Times reported Trump is weighing a fresh wave of major strikes on Iran, WTI was 5.6% higher at $80.64 and Brent 2.1% higher at $88.89.",
+      "At 4:31 ET, S&amp;P 500 E-minis were down 0.47% and Nasdaq 100 E-minis were down 0.51%; the 10-year note future was 0.52% lower and gold was up 1.2%.",
       "Today is the last session of 2026: jobless claims for the week to 12/26 at 8:30 ET (188K expected after 181K) is the only top-tier data; US markets are closed Friday for New Year’s Day.",
       "The Export Controls Modernization Act takes effect Jan 1, the last scheduled catalyst before the January 26–27 FOMC."
      ],
@@ -2414,7 +2414,7 @@
  },
  "v": 2,
  "mode": "daily",
- "updatedAt": "2026-12-31T09:42:37.706Z",
+ "updatedAt": "2026-12-31T09:43:12.214Z",
  "AUTO": {
   "v": 2,
   "closeDate": "2026-12-30",
